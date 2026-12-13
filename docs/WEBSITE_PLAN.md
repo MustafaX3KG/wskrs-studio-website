@@ -63,11 +63,13 @@ The home page stays a single scroll story because the studio's strongest asset i
 - [ ] Studio: staggered portrait reveal
 - [x] News ticker: pauses on hover
 
-### Phase 3 — Routes and content
-- [ ] `/work` grid with filters
-- [ ] Case study template driven by `data.ts` (replace Madonna placeholders with confirmed copy, credits, and festival data)
-- [ ] `/contact` with a form (server route, rate-limited) and a fallback `mailto:`
-- [ ] SEO: per-route `head()`, JSON-LD (Organization, CreativeWork), sitemap, OG images per project
+### Phase 3 — Routes and content (in progress)
+- [x] `/work` grid with All / Feature / Documentary / Short filters
+- [x] Case-study template: dynamic `/work/$slug` route driven by `data.ts` (`CaseStudy.tsx`); old one-off `work/madonna.tsx` removed
+- [x] `/contact` — enquiry form composing a `mailto:` draft (no backend yet), studio status and direct details
+- [x] Nav, footer and home rails now link to the real routes
+- [ ] SEO: JSON-LD (Organization, CreativeWork), sitemap, OG images per project
+- [ ] Replace placeholder copy in case studies when WSKRS confirms credits, years and festivals
 
 ### Phase 4 — Quality
 - [ ] Accessibility: AA contrast on every section, keyboard paths for the rail and the grade slider, reduced-motion checks
