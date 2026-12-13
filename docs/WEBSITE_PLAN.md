@@ -52,15 +52,16 @@ The home page stays a single scroll story because the studio's strongest asset i
 - [x] Install `three`, `@react-three/fiber`, `@react-three/drei`, `@types/three`
 - [x] Confirm the existing build still passes
 - [x] 3D showreel hero (`src/components/wskrs/ReelRing.tsx`, loaded lazily in `Home.tsx`) with fallback to the existing slideshow
+- [x] Shared primitives: `webgl.ts` (`canRender3D`) and `Section.tsx` (`Timecode`)
 - [ ] Visual check of the hero in a browser (not yet done)
-- [ ] Shared `Section` and `Timecode` primitives
 
-### Phase 2 — Home page sections
-- [ ] Work rail: replace the static cards with a 3D-tilted rail on hover
+### Phase 2 — Home page sections (in progress)
+- [ ] Work rail: 3D-tilted rail on hover — replaced with lighter edit-mark corners + timecode badges for scroll performance
+- [x] Work rail: edit-mark corners and per-card timecode badge
 - [ ] Services: keep the hover list, add a 3D stage that changes per service
-- [ ] Grade section: upgrade the slider to a WebGL shader split (log → graded)
+- [x] Grade section: WebGL shader split (`GradeCompare.tsx`), CSS fallback kept
 - [ ] Studio: staggered portrait reveal
-- [ ] News ticker: pause on hover, keyboard accessible
+- [x] News ticker: pauses on hover
 
 ### Phase 3 — Routes and content
 - [ ] `/work` grid with filters

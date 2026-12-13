@@ -3,16 +3,13 @@ import { lazy, Suspense, useEffect, useState } from "react";
 import { projects } from "./data";
 import { img } from "./assets";
 import { Rail } from "./Rail";
+import { canRender3D } from "./webgl";
+import { Timecode } from "./Section";
 
 const ReelRing = lazy(() => import("./ReelRing"));
+const GradeCompare = lazy(() => import("./GradeCompare"));
 
 const reel = [img.reel_1, img.reel_2, img.reel_6, img.madonna_still, img.reel_3, img.reel_4];
-
-function canRender3D() {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
-  const c = document.createElement("canvas");
-  return !!(c.getContext("webgl2") || c.getContext("webgl"));
-}
 
 function Hero() {
   const [i, setI] = useState(0);
@@ -70,8 +67,9 @@ function Work() {
         {projects.map((p) => {
           const card = (
             <>
-              <div className="card-round aspect-[23/24] bg-muted">
+              <div className="card-round edit-marks relative aspect-[23/24] bg-muted">
                 <img src={p.image} alt={`Still from ${p.title}`} loading="lazy" draggable={false} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                <Timecode t={`${p.slug.toUpperCase()} · ${p.format.toUpperCase()}`} className="absolute bottom-3 left-3 z-10 rounded-full bg-screen/70 px-3 py-1 text-paper" />
               </div>
               <div className="mt-4 flex items-baseline justify-between gap-4">
                 <h3 className="font-display text-4xl md:text-5xl">{p.title}</h3>
@@ -127,20 +125,31 @@ function Services() {
 
 function Magic() {
   const [v, setV] = useState(55);
+  const [use3D, setUse3D] = useState(false);
+  useEffect(() => setUse3D(canRender3D()), []);
   return (
     <section className="bg-screen px-5 py-24 text-paper md:px-10 md:py-36" aria-labelledby="magic-h">
       <div className="mx-auto max-w-[1800px]">
         <div className="relative">
+          <Timecode t="SC 12 · TK 03 · 23.976" className="mb-3 block text-paper-dim" />
           <h2 id="magic-h" className="relative z-10 font-display text-[22vw] md:text-[14vw]">WSKRS <span className="font-soft text-amber">×</span> Magic</h2>
           <p className="max-w-md text-xl text-paper/80 md:absolute md:bottom-6 md:right-0">A color-grading collaboration. Drag across the frame—from log scan to final grade.</p>
         </div>
         <div className="card-round relative mt-6 aspect-[4/5] select-none md:-mt-[4vw] md:aspect-[2.39/1]">
-          <img src={img.reel_2} alt="Frame before grading" className="absolute inset-0 h-full w-full object-cover saturate-[0.2] contrast-[0.75] brightness-110" />
-          <img src={img.reel_2} alt="Same frame after grading" className="absolute inset-0 h-full w-full object-cover saturate-[1.25] contrast-[1.08]" style={{ clipPath: `inset(0 0 0 ${v}%)` }} />
-          <div className="absolute inset-y-0 w-1 -translate-x-1/2 bg-amber" style={{ left: `${v}%` }} />
-          <span className="absolute left-4 top-4 rounded-full bg-screen/70 px-3 py-1">Before</span>
-          <span className="absolute right-4 top-4 rounded-full bg-amber px-3 py-1 text-screen">After</span>
-          <input type="range" min={0} max={100} value={v} onChange={(e) => setV(+e.target.value)} aria-label="Before and after split position" className="absolute inset-0 h-full w-full cursor-ew-resize opacity-0" />
+          {use3D ? (
+            <Suspense fallback={null}>
+              <GradeCompare src={img.reel_2} v={v} />
+            </Suspense>
+          ) : (
+            <>
+              <img src={img.reel_2} alt="Frame before grading" className="absolute inset-0 h-full w-full object-cover saturate-[0.2] contrast-[0.75] brightness-110" />
+              <img src={img.reel_2} alt="Same frame after grading" className="absolute inset-0 h-full w-full object-cover saturate-[1.25] contrast-[1.08]" style={{ clipPath: `inset(0 0 0 ${v}%)` }} />
+            </>
+          )}
+          <div className="absolute inset-y-0 z-10 w-1 -translate-x-1/2 bg-amber" style={{ left: `${v}%` }} />
+          <span className="absolute left-4 top-4 z-10 rounded-full bg-screen/70 px-3 py-1">Before</span>
+          <span className="absolute right-4 top-4 z-10 rounded-full bg-amber px-3 py-1 text-screen">After</span>
+          <input type="range" min={0} max={100} value={v} onChange={(e) => setV(+e.target.value)} aria-label="Before and after split position" className="absolute inset-0 z-20 h-full w-full cursor-ew-resize opacity-0" />
         </div>
         <p className="mt-4 text-sm text-paper-dim">Grade demo is illustrative; still from the WSKRS portfolio.</p>
       </div>
@@ -210,8 +219,8 @@ const news = [
 function InTheWorld() {
   return (
     <section className="overflow-hidden bg-amber py-24 text-screen md:py-32" aria-labelledby="news-h">
-      <div className="border-y-2 border-screen py-4" aria-hidden>
-        <div className="anim-ticker flex w-max gap-10 whitespace-nowrap font-soft text-5xl md:text-7xl">
+      <div className="group border-y-2 border-screen py-4" aria-hidden>
+        <div className="anim-ticker flex w-max gap-10 whitespace-nowrap font-soft text-5xl md:text-7xl group-hover:[animation-play-state:paused]">
           {Array.from({ length: 8 }).map((_, i) => <span key={i}>Now showing <span className="text-cue">●</span> In the world <span className="text-cue">●</span></span>)}
         </div>
       </div>
