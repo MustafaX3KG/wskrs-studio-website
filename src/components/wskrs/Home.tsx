@@ -1,21 +1,35 @@
 import { Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { projects } from "./data";
 import { img } from "./assets";
 import { Rail } from "./Rail";
 
+const ReelRing = lazy(() => import("./ReelRing"));
+
 const reel = [img.reel_1, img.reel_2, img.reel_6, img.madonna_still, img.reel_3, img.reel_4];
+
+function canRender3D() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
+  const c = document.createElement("canvas");
+  return !!(c.getContext("webgl2") || c.getContext("webgl"));
+}
 
 function Hero() {
   const [i, setI] = useState(0);
+  const [use3D, setUse3D] = useState(false);
   useEffect(() => {
+    setUse3D(canRender3D());
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const id = setInterval(() => setI((x) => (x + 1) % reel.length), 3200);
     return () => clearInterval(id);
   }, []);
   return (
     <section className="relative h-[100svh] overflow-hidden bg-screen text-paper" aria-label="Showreel">
-      {reel.map((src, k) => (
+      {use3D ? (
+        <Suspense fallback={null}>
+          <ReelRing urls={reel} />
+        </Suspense>
+      ) : reel.map((src, k) => (
         <img key={src} src={src} alt="" aria-hidden className={`absolute inset-0 h-full w-full object-cover ${k === i ? "anim-kenburns opacity-100" : "opacity-0"}`} />
       ))}
       <div className="absolute inset-0 bg-gradient-to-b from-screen/40 via-transparent to-screen/70" />
