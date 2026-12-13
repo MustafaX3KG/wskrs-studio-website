@@ -1,0 +1,23 @@
+import a_19b from "@/assets/wskrs/19b.jpg.asset.json";
+import a_adham from "@/assets/wskrs/adham.jpg.asset.json";
+import a_alaa from "@/assets/wskrs/alaa.jpg.asset.json";
+import a_attar from "@/assets/wskrs/attar.jpg.asset.json";
+import a_ayman from "@/assets/wskrs/ayman.jpg.asset.json";
+import a_east_of_noon from "@/assets/wskrs/east_of_noon.jpg.asset.json";
+import a_jai_le_cafard from "@/assets/wskrs/jai_le_cafard.jpg.asset.json";
+import a_lift_like_a_girl from "@/assets/wskrs/lift_like_a_girl.jpg.asset.json";
+import a_madonna_detail_a from "@/assets/wskrs/madonna_detail_a.jpg.asset.json";
+import a_madonna_detail_b from "@/assets/wskrs/madonna_detail_b.jpg.asset.json";
+import a_madonna_poster from "@/assets/wskrs/madonna_poster.jpg.asset.json";
+import a_madonna_still from "@/assets/wskrs/madonna_still.jpg.asset.json";
+import a_matchmaker from "@/assets/wskrs/matchmaker.jpg.asset.json";
+import a_reel_1 from "@/assets/wskrs/reel_1.jpg.asset.json";
+import a_reel_2 from "@/assets/wskrs/reel_2.jpg.asset.json";
+import a_reel_3 from "@/assets/wskrs/reel_3.jpg.asset.json";
+import a_reel_4 from "@/assets/wskrs/reel_4.jpg.asset.json";
+import a_reel_5 from "@/assets/wskrs/reel_5.jpg.asset.json";
+import a_reel_6 from "@/assets/wskrs/reel_6.jpg.asset.json";
+import a_sara from "@/assets/wskrs/sara.jpg.asset.json";
+import a_zeina from "@/assets/wskrs/zeina.jpg.asset.json";
+export const img = {"19b": a_19b.url, "adham": a_adham.url, "alaa": a_alaa.url, "attar": a_attar.url, "ayman": a_ayman.url, "east_of_noon": a_east_of_noon.url, "jai_le_cafard": a_jai_le_cafard.url, "lift_like_a_girl": a_lift_like_a_girl.url, "madonna_detail_a": a_madonna_detail_a.url, "madonna_detail_b": a_madonna_detail_b.url, "madonna_poster": a_madonna_poster.url, "madonna_still": a_madonna_still.url, "matchmaker": a_matchmaker.url, "reel_1": a_reel_1.url, "reel_2": a_reel_2.url, "reel_3": a_reel_3.url, "reel_4": a_reel_4.url, "reel_5": a_reel_5.url, "reel_6": a_reel_6.url, "sara": a_sara.url, "zeina": a_zeina.url} as const;
+
