@@ -5,11 +5,25 @@ import { img } from "./assets";
 import { Rail } from "./Rail";
 import { canRender3D } from "./webgl";
 import { Timecode } from "./Section";
+import { CanvasBoundary } from "./CanvasBoundary";
 
 const ReelRing = lazy(() => import("./ReelRing"));
 const GradeCompare = lazy(() => import("./GradeCompare"));
 
 const reel = [img.reel_1, img.reel_2, img.reel_6, img.madonna_still, img.reel_3, img.reel_4];
+
+/** Still-image slideshow the hero falls back to (also preferred with reduced motion). */
+function reelFallback(i: number) {
+  return reel.map((src, k) => (
+    <img
+      key={src}
+      src={src}
+      alt=""
+      aria-hidden
+      className={`absolute inset-0 h-full w-full object-cover ${k === i ? "anim-kenburns opacity-100" : "opacity-0"}`}
+    />
+  ));
+}
 
 function Hero() {
   const [i, setI] = useState(0);
@@ -26,19 +40,13 @@ function Hero() {
       aria-label="Showreel"
     >
       {use3D ? (
-        <Suspense fallback={null}>
-          <ReelRing urls={reel} />
-        </Suspense>
+        <CanvasBoundary fallback={reelFallback(i)}>
+          <Suspense fallback={null}>
+            <ReelRing urls={reel} />
+          </Suspense>
+        </CanvasBoundary>
       ) : (
-        reel.map((src, k) => (
-          <img
-            key={src}
-            src={src}
-            alt=""
-            aria-hidden
-            className={`absolute inset-0 h-full w-full object-cover ${k === i ? "anim-kenburns opacity-100" : "opacity-0"}`}
-          />
-        ))
+        reelFallback(i)
       )}
       <div className="absolute inset-0 bg-gradient-to-b from-screen/40 via-transparent to-screen/70" />
       <div className="relative z-10 flex h-full flex-col justify-end px-3 pb-8 md:px-6">
@@ -217,9 +225,27 @@ function Magic() {
         </div>
         <div className="card-round relative mt-6 aspect-[4/5] select-none md:-mt-[4vw] md:aspect-[2.39/1]">
           {use3D ? (
-            <Suspense fallback={null}>
-              <GradeCompare src={img.reel_2} v={v} />
-            </Suspense>
+            <CanvasBoundary
+              fallback={
+                <>
+                  <img
+                    src={img.reel_2}
+                    alt="Frame before grading"
+                    className="absolute inset-0 h-full w-full object-cover saturate-[0.2] contrast-[0.75] brightness-110"
+                  />
+                  <img
+                    src={img.reel_2}
+                    alt="Same frame after grading"
+                    className="absolute inset-0 h-full w-full object-cover saturate-[1.25] contrast-[1.08]"
+                    style={{ clipPath: `inset(0 0 0 ${v}%)` }}
+                  />
+                </>
+              }
+            >
+              <Suspense fallback={null}>
+                <GradeCompare src={img.reel_2} v={v} />
+              </Suspense>
+            </CanvasBoundary>
           ) : (
             <>
               <img
