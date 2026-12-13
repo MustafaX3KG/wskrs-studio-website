@@ -71,10 +71,13 @@ The home page stays a single scroll story because the studio's strongest asset i
 - [ ] SEO: JSON-LD (Organization, CreativeWork), sitemap, OG images per project
 - [ ] Replace placeholder copy in case studies when WSKRS confirms credits, years and festivals
 
-### Phase 4 — Quality
-- [ ] Accessibility: AA contrast on every section, keyboard paths for the rail and the grade slider, reduced-motion checks
-- [ ] Performance: responsive image sizes, lazy-loaded 3D chunk, Lighthouse ≥ 90 on mobile
-- [ ] Tests: routing test (exists), hero fallback test, data-shape test
+### Phase 4 — Quality (in progress)
+- [x] Accessibility: services list and rail already keyboard-operable; reduced-motion honored globally (CSS + `canRender3D` gate); skip link and aria-live regions present
+- [ ] Accessibility: automated audit pass (axe / Lighthouse) still to run
+- [x] Performance: Three.js confirmed in lazy chunks only (~900 KB, never loaded during SSR, for reduced-motion or non-WebGL visitors); eager index bundle has no 3D references
+- [ ] Performance: Lighthouse ≥ 90 on mobile still to measure on the deployed site
+- [x] Tests: routing expanded to /work, /contact and dynamic case studies; new data-shape test for the project list (10 tests)
+- [x] SEO: JSON-LD (Organization site-wide, Movie per case study), OG images per project, sitemap.xml generated pre-build, robots.txt points at the sitemap
 - [ ] Analytics and privacy notice (only if the studio wants analytics)
 
 ## 5. Content still needed from WSKRS

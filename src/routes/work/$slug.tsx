@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { CaseStudy } from "@/components/wskrs/CaseStudy";
 import { projectsBySlug } from "@/components/wskrs/data";
+import { SITE_URL, projectJsonLd } from "@/components/wskrs/seo";
 
 export const Route = createFileRoute("/work/$slug")({
   validateSearch: undefined,
@@ -8,16 +9,19 @@ export const Route = createFileRoute("/work/$slug")({
     const p = projectsBySlug.get(params.slug);
     const title = p ? `${p.title} — Case study · WSKRS` : "Work · WSKRS";
     const desc = p?.intro?.slice(0, 150) || "WSKRS — Cairo post-production studio.";
-    return {
-      meta: [
-        { title },
-        { name: "description", content: desc },
-        { property: "og:title", content: title },
-        { property: "og:description", content: desc },
-        { property: "og:type", content: "article" },
-        { name: "twitter:card", content: "summary_large_image" },
-      ],
-    };
+    const meta: Record<string, string>[] = [
+      { title },
+      { name: "description", content: desc },
+      { property: "og:title", content: title },
+      { property: "og:description", content: desc },
+      { property: "og:type", content: "article" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ];
+    if (p) {
+      meta.push({ property: "og:image", content: `${SITE_URL}${p.image}` });
+      meta.push({ "script:ld+json": projectJsonLd(p) } as never);
+    }
+    return { meta };
   },
   component: WorkCase,
 });
