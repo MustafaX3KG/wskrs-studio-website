@@ -1,11 +1,11 @@
 import { Canvas, useFrame } from "@react-three/fiber";
-import { useTexture } from "@react-three/drei";
+import { Edges, useTexture } from "@react-three/drei";
 import { Fragment, useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 
-const FRAME_ASPECT = 16 / 9;
-const FRAME_W = 2.6;
-const RADIUS = 4.4;
+const FRAME_ASPECT = 2.65 / 1.65;
+const FRAME_W = 2.65;
+const RADIUS = 3.55;
 
 function coverFit(tex: THREE.Texture) {
   const img = tex.image as { width: number; height: number };
@@ -22,7 +22,7 @@ function coverFit(tex: THREE.Texture) {
   tex.needsUpdate = true;
 }
 
-function Ring({ urls }: { urls: string[] }) {
+function Ring({ urls, turn }: { urls: string[]; turn: number }) {
   const textures = useTexture(urls);
   const group = useRef<THREE.Group>(null);
   const mats = useRef<(THREE.MeshBasicMaterial | null)[]>([]);
@@ -45,22 +45,24 @@ function Ring({ urls }: { urls: string[] }) {
     return () => window.removeEventListener("pointermove", on);
   }, []);
 
-  useFrame((_, dt) => {
+  useFrame(({ camera, size }, dt) => {
+    camera.position.z = size.width < 600 ? 10.6 : size.width < 960 ? 9.2 : 8.2;
     const g = group.current;
     if (!g) return;
-    g.rotation.y += dt * 0.12;
+    g.rotation.y = THREE.MathUtils.damp(g.rotation.y, (-turn * Math.PI * 2) / n, 5, dt);
     g.rotation.x += (pointer.current.y * 0.08 - g.rotation.x) * 0.05;
-    g.rotation.z += (-pointer.current.x * 0.05 - g.rotation.z) * 0.05;
+    g.position.x += (-pointer.current.x * 0.25 - g.position.x) * 0.05;
     angles.forEach((a, i) => {
       const m = mats.current[i];
       if (!m) return;
-      const facing = Math.max(0, Math.cos(a + g.rotation.y));
-      m.color.setScalar(0.3 + 0.7 * facing);
+      const facing = Math.cos(a + g.rotation.y);
+      m.opacity = 0.45 + (facing + 1) * 0.275;
+      g.children[i]?.scale.setScalar(0.88 + Math.max(0, facing) * 0.16);
     });
   });
 
   return (
-    <group ref={group}>
+    <group ref={group} position={[0, 0.32, 0]}>
       {textures.map((tex, i) => {
         const a = angles[i]!;
         return (
@@ -71,9 +73,12 @@ function Ring({ urls }: { urls: string[] }) {
                 ref={(m) => {
                   mats.current[i] = m;
                 }}
+                transparent
+                side={THREE.DoubleSide}
                 map={tex}
                 toneMapped={false}
               />
+              <Edges color="#e85d24" transparent opacity={0.45} />
             </mesh>
           </Fragment>
         );
@@ -82,16 +87,18 @@ function Ring({ urls }: { urls: string[] }) {
   );
 }
 
-export default function ReelRing({ urls }: { urls: string[] }) {
+export default function ReelRing({ urls, turn }: { urls: string[]; turn: number }) {
   return (
     <Canvas
       className="absolute inset-0"
       dpr={[1, 1.75]}
-      camera={{ position: [0, 0, 11], fov: 35 }}
-      gl={{ antialias: true, alpha: false }}
+      camera={{
+        position: [0, 0, 8.2],
+        fov: 42,
+      }}
+      gl={{ antialias: true, alpha: true }}
     >
-      <color attach="background" args={["#14120f"]} />
-      <Ring urls={urls} />
+      <Ring urls={urls} turn={turn} />
     </Canvas>
   );
 }

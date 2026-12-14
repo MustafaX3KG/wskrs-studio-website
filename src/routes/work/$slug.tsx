@@ -31,12 +31,12 @@ function WorkCase() {
   const project = projectsBySlug.get(slug);
   if (!project) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center gap-6 bg-paper px-4 text-center text-ink">
+      <div className="flex min-h-screen flex-col items-center justify-center gap-6 bg-background px-4 text-center text-ink">
         <h1 className="font-display text-7xl">404</h1>
         <p className="text-xl">That film isn’t in our reel.</p>
         <Link
           to="/"
-          className="rounded-full border-2 border-ink px-5 py-2 hover:bg-ink hover:text-paper"
+          className="rounded-full border-2 border-ink px-5 py-2 hover:bg-ink hover:text-screen"
         >
           Back home
         </Link>

@@ -1,0 +1,334 @@
+.cinema {
+  --gap: clamp(14px, 2.5svh, 30px);
+  --edge: var(--gutter);
+  --head: clamp(66px, 10svh, 110px);
+  position: relative;
+  background: var(--background);
+  color: #ffffff;
+  font-family: var(--font-sans);
+}
+.cinema header,
+.cinema nav,
+.film-step,
+.film-ticket,
+.festival,
+.film-info dl div {
+  display: flex;
+  align-items: center;
+}
+.cinema header {
+  height: var(--head);
+  justify-content: space-between;
+  padding: 0 var(--edge);
+}
+.cinema header .wordmark {
+  width: clamp(70px, 5.84vw, 108px);
+}
+.cinema nav {
+  gap: clamp(14px, 3vw, 60px);
+  font-size: clamp(12px, 0.92vw, 16px);
+  font: 600 clamp(12px, 0.92vw, 16px) var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.cinema a:hover {
+  color: var(--amber);
+}
+.film-track {
+  position: relative;
+  height: calc(100svh - var(--head));
+  min-height: 420px;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+  padding: 0 var(--edge) calc(2 * var(--gap));
+}
+.film-frame {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: clamp(22px, 3vw, 62px);
+  height: calc(100% - var(--gap));
+  min-height: 370px;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  --inset: var(--gutter);
+  text-transform: uppercase;
+}
+.film-frame + .film-frame {
+  margin-top: var(--gap);
+}
+.film-frame:focus {
+  outline: none;
+}
+.film-photo,
+.film-frame:before,
+.film-frame:after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.film-frame:before,
+.film-frame:after {
+  content: "";
+  z-index: -1;
+  pointer-events: none;
+}
+.film-frame:before {
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.78), transparent 55%),
+    linear-gradient(0deg, rgba(0, 0, 0, 0.72), transparent 50%, rgba(0, 0, 0, 0.18));
+}
+
+.festival,
+.film-info,
+.film-step,
+.film-ticket {
+  position: absolute;
+}
+.festival,
+.film-info {
+  left: var(--inset);
+  text-align: center;
+}
+.festival,
+.film-step {
+  top: var(--inset);
+}
+.festival {
+  line-height: 1.08;
+  text-shadow: 0 2px 8px #0008;
+}
+.festival svg:last-child {
+  transform: scaleX(-1);
+}
+.festival div {
+  width: clamp(136px, 12vw, 226px);
+}
+.festival strong,
+.festival span {
+  display: block;
+  text-wrap: balance;
+}
+.festival strong {
+  font: 600 clamp(20px, 1.7vw, 32px)/1 var(--font-display);
+  letter-spacing: -0.045em;
+  margin: 5px 0;
+}
+.festival span {
+  font-size: clamp(10px, 0.83vw, 16px);
+  font-weight: 600;
+}
+.cinema small,
+.film-step,
+.film-ticket {
+  font: 500 clamp(10px, 0.8vw, 15px)/1.3 var(--font-mono);
+  letter-spacing: 0.14em;
+}
+.film-info,
+.film-ticket {
+  bottom: var(--inset);
+}
+.film-info {
+  text-align: left;
+  width: clamp(285px, 23.3vw, 520px);
+}
+.film-info h2 {
+  font: 600 clamp(64px, 6.4vw, 120px)/0.86 var(--font-display);
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+  margin: 1rem 0 clamp(20px, 3.5vh, 48px);
+}
+.film-info dl div {
+  justify-content: space-between;
+  border-top: 1px solid #ffffff99;
+  padding: 4px 0;
+  font: 600 clamp(12px, 0.92vw, 16px) var(--font-mono);
+  line-height: 1.1;
+  font-weight: 600;
+}
+.film-info dl {
+  border-bottom: 1px solid #ffffff99;
+}
+.film-step,
+.film-ticket {
+  right: var(--inset);
+}
+.film-step {
+  gap: 10px;
+}
+.film-step button,
+.film-ticket {
+  border: 1px solid #ffffffaa;
+  cursor: pointer;
+  background: #0008;
+}
+.film-step button {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font: 22px var(--font-sans);
+}
+.film-ticket {
+  border-radius: 40px;
+  padding-left: 20px;
+  gap: 20px;
+}
+.film-ticket span {
+  margin-left: -12px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  font: 22px var(--font-sans);
+}
+.cinema .film-ticket:hover,
+.film-step button:hover {
+  background: #ffffff;
+  color: #111;
+}
+@media (max-width: 680px) {
+  .cinema nav {
+    font-size: 11px;
+    gap: 12px;
+  }
+  .cinema header .wordmark {
+    width: 70px;
+  }
+  .film-frame {
+    --inset: 20px;
+  }
+  .film-photo {
+    object-position: 53% center;
+  }
+  .film-frame:before {
+    background: linear-gradient(#000c, #0007 13%, transparent 34%, #0003 48%, #000e 88%);
+  }
+  .film-info {
+    width: calc(100% - 40px);
+    bottom: 88px;
+  }
+  .film-info h2 {
+    font-size: clamp(44px, 13vw, 70px);
+    max-width: 6em;
+    margin: 10px 0 18px;
+  }
+  .festival {
+    transform: scale(0.82);
+    transform-origin: top left;
+  }
+  .film-step {
+    top: auto;
+    bottom: 20px;
+    left: 20px;
+    right: auto;
+    gap: 5px;
+  }
+  .film-ticket {
+    padding-left: 12px;
+    gap: 12px;
+  }
+  .film-ticket span {
+    width: 36px;
+  }
+}
+@media (max-height: 610px) {
+  .festival {
+    transform: scale(0.74);
+    transform-origin: top left;
+  }
+  .film-info h2 {
+    font-size: 42px;
+    margin: 6px auto 12px;
+  }
+  .film-frame {
+    --inset: 16px;
+  }
+  .film-info dl div {
+    padding: 2px;
+  }
+}
+
+.film-info em,
+.film-info dt,
+.festival strong,
+.festival svg,
+.film-ticket {
+  color: var(--amber);
+  font-style: normal;
+}
+.film-ticket {
+  border-color: var(--amber);
+  gap: 10px;
+  font-size: 12px;
+}
+.film-step {
+  background: #0009;
+  border-radius: 40px;
+  padding-left: 18px;
+}
+.film-step button {
+  background: none;
+  border: none;
+}
+.film-photo {
+  object-position: center 42%;
+}
+.film-step button:hover,
+.cinema .film-ticket:hover {
+  background: var(--amber);
+}
+@media (max-width: 680px) {
+  .cinema nav {
+    letter-spacing: 0;
+    gap: clamp(7px, 2.8vw, 16px);
+  }
+  .film-step {
+    padding-left: 10px;
+    gap: 0;
+  }
+  .film-step button {
+    width: 34px;
+  }
+  .film-ticket {
+    font-size: 10px;
+    padding-left: 10px;
+  }
+  .film-info h2 {
+    font-size: clamp(52px, 15vw, 74px);
+  }
+}
+@media (max-width: 370px) {
+  .cinema header .wordmark {
+    width: 56px;
+  }
+  .cinema nav {
+    font-size: 10px;
+  }
+  .film-step span {
+    display: none;
+  }
+  .film-step {
+    padding: 0;
+  }
+  .film-step button {
+    width: 42px;
+  }
+}
+
+.cinema nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+@media (max-width: 680px) {
+  .film-step button {
+    width: 44px;
+  }
+  .film-photo {
+    object-position: 53% 42%;
+  }
+}

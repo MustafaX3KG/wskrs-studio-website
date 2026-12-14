@@ -24,7 +24,7 @@ const FRAG = /* glsl */ `
   void main() {
     vec3 graded = texture2D(map, vUv).rgb;
     vec3 col = vUv.x < split ? log2Lin(graded) : graded;
-    if (abs(vUv.x - split) < 0.0015) col = vec3(1.0, 0.72, 0.3);
+    if (abs(vUv.x - split) < 0.0015) col = vec3(1.0);
     gl_FragColor = vec4(col, 1.0);
   }
 `;

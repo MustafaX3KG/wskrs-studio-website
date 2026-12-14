@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
-import { Nav, Footer, useReveal } from "@/components/wskrs/Nav";
+import { Nav, Footer } from "@/components/wskrs/Nav";
 import { Timecode } from "@/components/wskrs/Section";
 import { EMAIL, PHONE, PHONE_HREF } from "@/components/wskrs/data";
 
@@ -32,7 +32,6 @@ const services = [
 ];
 
 function Contact() {
-  useReveal();
   const [done, setDone] = useState(false);
   const submit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -53,8 +52,8 @@ function Contact() {
       <Nav tone="dark" />
       <main id="main" className="px-5 pb-24 pt-28 md:px-10 md:pt-36">
         <Timecode t="SLATE IN · REC" className="mb-3 block" />
-        <h1 className="font-soft text-[17vw] leading-[0.9] md:text-[10vw]">
-          Have a film that needs its <span className="text-amber">final shape?</span>
+        <h1 className="slate-heading">
+          Tell us about <span className="text-amber">your film.</span>
         </h1>
         <div className="mt-14 grid gap-10 md:grid-cols-2 md:gap-6">
           <form onSubmit={submit} className="space-y-6">
@@ -65,7 +64,7 @@ function Contact() {
                   name="name"
                   required
                   autoComplete="name"
-                  className="w-full rounded-2xl border-2 border-ink bg-paper px-4 py-3 text-lg"
+                  className="w-full rounded-2xl border-2 border-ink bg-background px-4 py-3 text-lg"
                 />
               </label>
               <label className="block">
@@ -73,7 +72,7 @@ function Contact() {
                 <input
                   name="production"
                   autoComplete="organization"
-                  className="w-full rounded-2xl border-2 border-ink bg-paper px-4 py-3 text-lg"
+                  className="w-full rounded-2xl border-2 border-ink bg-background px-4 py-3 text-lg"
                 />
               </label>
             </div>
@@ -95,7 +94,7 @@ function Contact() {
               <input
                 name="timeline"
                 placeholder="e.g. picture lock in March"
-                className="w-full rounded-2xl border-2 border-ink bg-paper px-4 py-3 text-lg"
+                className="w-full rounded-2xl border-2 border-ink bg-background px-4 py-3 text-lg"
               />
             </label>
             <label className="block">
@@ -104,7 +103,7 @@ function Contact() {
                 name="message"
                 rows={5}
                 required
-                className="w-full rounded-2xl border-2 border-ink bg-paper px-4 py-3 text-lg"
+                className="w-full rounded-2xl border-2 border-ink bg-background px-4 py-3 text-lg"
               />
             </label>
             <button
@@ -127,17 +126,6 @@ function Contact() {
             </p>
           </form>
           <aside className="space-y-6">
-            <div className="card-round flex min-h-40 flex-col justify-between bg-screen p-8 text-paper">
-              <span className="flex items-center gap-2 text-lg">
-                <span className="anim-bob h-2.5 w-2.5 rounded-full bg-amber" /> Studio status
-              </span>
-              <span className="font-display text-4xl">
-                Booking Q1 projects{" "}
-                <span className="block text-base font-normal text-paper-dim">
-                  [placeholder availability]
-                </span>
-              </span>
-            </div>
             <div className="card-round bg-muted p-8">
               <span className="text-lg text-ink-soft">Or directly</span>
               <a

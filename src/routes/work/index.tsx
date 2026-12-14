@@ -1,6 +1,7 @@
+import { WorkCard } from "@/components/wskrs/WorkCard";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { Nav, Footer, useReveal } from "@/components/wskrs/Nav";
+import { Nav, Footer } from "@/components/wskrs/Nav";
 import { Timecode } from "@/components/wskrs/Section";
 import { projects, type Project } from "@/components/wskrs/data";
 
@@ -29,7 +30,6 @@ const filters: Filter[] = ["All", "Feature", "Documentary", "Short"];
 const isMatch = (p: Project, f: Filter) => f === "All" || p.format === f;
 
 function WorkIndex() {
-  useReveal();
   const [f, setF] = useState<Filter>("All");
   const shown = projects.filter((p) => isMatch(p, f));
   return (
@@ -38,45 +38,25 @@ function WorkIndex() {
       <main id="main" className="px-5 pt-28 md:px-10 md:pt-36">
         <Timecode t="SEQ 01 · ALL TAKES" className="mb-3 block" />
         <div className="flex flex-wrap items-end justify-between gap-6">
-          <h1 className="font-soft text-[19vw] leading-[0.9] md:text-[11vw]">
+          <h1 className="slate-heading">
             The latest <span className="text-amber">cut</span>
           </h1>
-          <div className="flex gap-2 pb-3" role="group" aria-label="Filter by format">
+          <div className="flex flex-wrap gap-2 pb-3" role="group" aria-label="Filter by format">
             {filters.map((x) => (
               <button
                 key={x}
                 onClick={() => setF(x)}
                 aria-pressed={f === x}
-                className={`rounded-full border-2 px-4 py-1.5 text-lg transition-colors ${f === x ? "border-amber bg-amber text-screen" : "border-ink hover:bg-ink hover:text-paper"}`}
+                className={`rounded-full border-2 px-4 py-1.5 text-lg transition-colors ${f === x ? "border-amber bg-amber text-screen" : "border-ink hover:bg-ink hover:text-screen"}`}
               >
                 {x}
               </button>
             ))}
           </div>
         </div>
-        <div className="mt-12 grid gap-x-6 gap-y-14 pb-28 sm:grid-cols-2 lg:grid-cols-3">
-          {shown.map((p, i) => (
-            <article key={p.slug} className={`reveal group ${i % 3 === 1 ? "lg:mt-16" : ""}`}>
-              <div className="card-round edit-marks relative aspect-[23/24] bg-muted">
-                <img
-                  src={p.image}
-                  alt={`Still from ${p.title}`}
-                  loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-                <Timecode
-                  t={`${p.slug.toUpperCase()} · ${p.format.toUpperCase()}`}
-                  className="absolute bottom-3 left-3 rounded-full bg-screen/70 px-3 py-1 text-paper"
-                />
-              </div>
-              <div className="mt-4 flex items-baseline justify-between gap-4">
-                <h2 className="font-display text-4xl">{p.title}</h2>
-                <span className="text-ink-soft">{p.year}</span>
-              </div>
-              <p className="mt-1 text-lg text-ink-soft">
-                {p.contribution} · {p.format}
-              </p>
-            </article>
+        <div className="work-grid mt-12 pb-28">
+          {shown.map((p) => (
+            <WorkCard key={p.slug} slug={p.slug} />
           ))}
         </div>
       </main>
