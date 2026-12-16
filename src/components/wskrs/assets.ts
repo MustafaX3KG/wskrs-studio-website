@@ -1,6 +1,7 @@
+import { asset } from "./preview";
 const stills = "/assets/wskrs/stills";
 
-export const img = {
+const originals = {
   "19b": `${stills}/19b-poster.jpg`,
   adham: `${stills}/reel_3.webp`,
   ayman: `${stills}/reel_4.webp`,
@@ -26,3 +27,7 @@ export const img = {
   sara: `${stills}/sara.jpg`,
   zeina: `${stills}/zeina.png`,
 } as const;
+
+export const img = Object.fromEntries(
+  Object.entries(originals).map(([k, v]) => [k, asset(v)]),
+) as Record<keyof typeof originals, string>;

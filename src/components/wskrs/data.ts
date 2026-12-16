@@ -1,3 +1,4 @@
+import { draft, asset } from "./preview";
 import { img } from "./assets";
 export type Project = {
   slug: string;
@@ -13,7 +14,7 @@ export type Project = {
 };
 
 // Project summaries and editorial credits adapted from the WSKRS portfolio.
-export const projects: Project[] = [
+const originals: Project[] = [
   {
     slug: "madonna",
     title: "Madonna",
@@ -86,12 +87,21 @@ export const projects: Project[] = [
     credits: "Editor · Sara Abdallah",
   },
 ];
+export const projects: Project[] = draft
+  ? draft.Projects.map((row) => {
+      const original = originals.find((item) => item.slug === row.slug);
+      return { ...original, ...row, image: asset(row.image) } as Project;
+    })
+  : originals;
+export const selected = draft?.Projects.filter((p) => Number(p.selected) > 0)
+  .sort((a, b) => Number(a.selected) - Number(b.selected))
+  .map((p) => p.slug) ?? ["east-of-noon", "lift-like-a-girl", "madonna"];
 export const projectsBySlug = new Map(projects.map((p) => [p.slug, p]));
-export const EMAIL = "whiskit@wskrs.studio";
-export const PHONE = "+20 112 553 7701";
-export const PHONE_HREF = "tel:+201125537701";
+export const EMAIL = draft?.Contact[0]?.email ?? "whiskit@wskrs.studio";
+export const PHONE = draft?.Contact[0]?.phone ?? "+20 112 553 7701";
+export const PHONE_HREF = "tel:" + PHONE.replace(/[^+0-9]/g, "");
 
-export const films = [
+const originalFilms = [
   {
     slug: "lift-like-a-girl",
     director: "Mayye Zayed",
@@ -107,3 +117,25 @@ export const films = [
     status: "Selection",
   },
 ];
+
+export const awards =
+  draft?.Awards.map((r) => ({
+    slug: r.slug,
+    distinction: r.title,
+    festival: r.festival,
+    status: r.status,
+  })) ?? originalFilms;
+export const films =
+  draft?.["Featured films"].map((r) => ({
+    slug: r.slug,
+    director: r.director,
+    ...awardFor(r.slug),
+  })) ?? originalFilms;
+function awardFor(slug: string) {
+  const { distinction, festival, status } = awards.find((a) => a.slug === slug) ?? {
+    distinction: "",
+    festival: "",
+    status: "",
+  };
+  return { distinction, festival, status };
+}

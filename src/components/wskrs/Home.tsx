@@ -1,3 +1,5 @@
+import { draft } from "./preview";
+import { services, serviceImage } from "./catalog";
 import { Team } from "./Team";
 import { Collaborations } from "./Collaborations";
 import { WorkCard } from "./WorkCard";
@@ -6,13 +8,14 @@ import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Hero } from "./Hero";
 import { Chapter } from "./Chapter";
 import { img } from "./assets";
-import { films, projectsBySlug } from "./data";
+import { awards, selected, projectsBySlug } from "./data";
 import { CanvasBoundary } from "./CanvasBoundary";
 import { canRender3D } from "./webgl";
 import { useMotion } from "./motion";
 
 const Frame = lazy(() => import("./FilmFrame"));
 function Intro() {
+  const about = draft?.["About studio"][0];
   const ref = useRef<HTMLSpanElement>(null);
   const [active, setActive] = useState(false);
   useEffect(() => {
@@ -27,30 +30,36 @@ function Intro() {
     <section id="welcome" className="sheet">
       <Chapter label="The studio" number={2} />
       <h2 className="statement">
-        Everything
-        <br />
-        after{" "}
-        <span
-          className="window-frame"
-          ref={ref}
-          aria-hidden="true"
-          style={{ backgroundImage: "url(" + img.stage + ")" }}
-        >
-          {active && (
-            <CanvasBoundary fallback={null}>
-              <Suspense fallback={null}>
-                <Frame src={img.stage} />
-              </Suspense>
-            </CanvasBoundary>
-          )}
-        </span>{" "}
-        <em>“Cut.”</em>
+        {about && about.title !== "Everything after “Cut.”" ? (
+          about.title
+        ) : (
+          <>
+            Everything
+            <br />
+            after{" "}
+            <span
+              className="window-frame"
+              ref={ref}
+              aria-hidden="true"
+              style={{ backgroundImage: "url(" + img.stage + ")" }}
+            >
+              {active && (
+                <CanvasBoundary fallback={null}>
+                  <Suspense fallback={null}>
+                    <Frame src={img.stage} />
+                  </Suspense>
+                </CanvasBoundary>
+              )}
+            </span>{" "}
+            <em>“Cut.”</em>
+          </>
+        )}
       </h2>
       <div className="intro-row">
-        <small>↓&emsp;Based in Cairo, Egypt</small>
+        <small>↓&emsp;Based in {draft?.Contact[0]?.location ?? "Cairo, Egypt"}</small>
         <p>
-          WSKRS is a Cairo post-production studio. We work with filmmakers from the first assembly
-          to the final cinema master.
+          {about?.description ??
+            "WSKRS is a Cairo post-production studio. We work with filmmakers from the first assembly to the final cinema master."}
         </p>
         <a className="ticket" href="#studio">
           Meet the team ↗
@@ -73,7 +82,7 @@ function Work() {
         </Link>
       </div>
       <div className="work-grid">
-        {["east-of-noon", "lift-like-a-girl", "madonna"].map((slug) => (
+        {selected.map((slug) => (
           <WorkCard key={slug} slug={slug} />
         ))}
       </div>
@@ -81,16 +90,8 @@ function Work() {
   );
 }
 
-const services = [
-  ["Editorial", "editorial", "From the first assembly to picture lock."],
-  ["Color", "color", "Shot matching, look development and final grading."],
-  ["VFX & GFX", "vfx", "Compositing, clean-up, titles and motion graphics."],
-  ["Sound finishing", "sound", "Dialogue editing, sound design and final mix."],
-  ["Mastering", "mastering", "Frame-by-frame quality control and final masters."],
-  ["DCP & delivery", "delivery", "Cinema packaging and delivery to the festival."],
-] as const;
 function Services() {
-  const [active, setActive] = useState(1);
+  const [active, setActive] = useState(Math.min(1, services.length - 1));
   const [paused, setPaused] = useState(true);
   useEffect(() => {
     const q = matchMedia("(prefers-reduced-motion: reduce)");
@@ -100,6 +101,7 @@ function Services() {
     return () => q.removeEventListener("change", update);
   }, []);
   const [name, file, note] = services[active]!;
+  const loop = !file.startsWith("data:") && !!file;
   return (
     <section id="services" className="sheet">
       <Chapter label="Services" number={4} />
@@ -125,18 +127,16 @@ function Services() {
           </div>
         </div>
         <figure>
-          <img
-            src={`/assets/wskrs/services/${file}.${paused ? "png" : "gif"}`}
-            alt=""
-            width="640"
-            height="440"
-            loading="lazy"
-          />
+          {file && (
+            <img src={serviceImage(file, paused)} alt="" width="640" height="440" loading="lazy" />
+          )}
           <figcaption>
             <small>{name}</small>
-            <button onClick={() => setPaused(!paused)}>
-              {paused ? "Play" : "Pause"} loop&emsp;/&emsp;02.34 s
-            </button>
+            {loop && (
+              <button onClick={() => setPaused(!paused)}>
+                {paused ? "Play" : "Pause"} loop&emsp;/&emsp;02.34 s
+              </button>
+            )}
           </figcaption>
           <p>{note}</p>
         </figure>
@@ -154,10 +154,10 @@ function Festivals() {
         </h2>
         <small>Selections & awards&emsp;/&emsp;2020 — 2024</small>
       </div>
-      {[...films].reverse().map((f) => {
+      {[...awards].reverse().map((f, i) => {
         const p = projectsBySlug.get(f.slug)!;
         return (
-          <Link key={p.slug} to="/work/$slug" params={{ slug: p.slug }} className="award">
+          <Link key={p.slug + i} to="/work/$slug" params={{ slug: p.slug }} className="award">
             <small>{p.year}</small>
             <img src={p.image} alt="" loading="lazy" />
             <div>

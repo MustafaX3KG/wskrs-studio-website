@@ -1,3 +1,4 @@
+import { draft } from "./preview";
 import { Chapter } from "./Chapter";
 import { Wordmark } from "./Wordmark";
 import { Link } from "@tanstack/react-router";
@@ -94,7 +95,7 @@ export function Footer() {
         </div>
       </div>
       <div className="endline">
-        <small>Cairo, Egypt</small>
+        <small>{draft?.Contact[0]?.location ?? "Cairo, Egypt"}</small>
         <a href="#main">Back to top ↑</a>
       </div>
       <Link className="closing-logo" to="/" aria-label="WSKRS home">

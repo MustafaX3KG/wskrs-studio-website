@@ -1,0 +1,65 @@
+﻿export const versionLimit = 20;
+const fields = {
+  Projects: "title slug image format year intro credits contribution selected",
+  "Featured films": "slug director",
+  Services: "title description image",
+  Team: "title role bio image founder",
+  Collaborations: "title role bio credit gallery",
+  Awards: "title slug festival status",
+  "About studio": "title description",
+  Contact: "email phone location",
+  Appearance: "accent red image",
+  SEO: "title description",
+};
+// Explicitly allow only website fields. History and editor metadata never enter releases.
+export function publicContent(data) {
+  const result = {};
+  for (const [section, names] of Object.entries(fields)) {
+    const rows = data[section];
+    if (!Array.isArray(rows) || !rows.length) throw Error("Missing section " + section);
+    result[section] = rows.map((row) =>
+      Object.fromEntries(
+        names.split(" ").map((name) => {
+          const value = row[name] ?? "";
+          if (typeof value !== "string") throw Error("Invalid field in " + section);
+          return [name, value];
+        }),
+      ),
+    );
+  }
+  const slugs = new Set(result.Projects.map((p) => p.slug));
+  if (
+    slugs.size !== result.Projects.length ||
+    result.Projects.some((p) => !p.title.trim() || !p.image || !/^[a-z0-9-]+$/i.test(p.slug))
+  )
+    throw Error("Give each project a title, unique slug and image before publishing.");
+  if ([...result.Awards, ...result["Featured films"]].some((r) => !slugs.has(r.slug)))
+    throw Error("Choose a project for every award and featured film.");
+  return result;
+}
+export function checkpoint(history, content, revision, label) {
+  return [{ revision, content, label, at: new Date().toISOString() }, ...history].slice(
+    0,
+    versionLimit,
+  );
+}
+export async function prepareRelease(data, download) {
+  const result = publicContent(data);
+  for (const row of Object.values(result).flat()) {
+    if (!row.image) continue;
+    if (row.image.startsWith("media:")) row.image = await download(row.image.slice(6));
+    if (
+      !/^\/assets\/wskrs\/[a-z0-9_.\/-]+$/i.test(row.image) &&
+      !/^data:image\/(png|jpeg|gif|webp);base64,/i.test(row.image)
+    )
+      throw Error("Unsupported image for publication.");
+  }
+  return result;
+}
+const encode = (value) => JSON.stringify(value).replaceAll("<", "\\u003c");
+const escapeHtml = (s) =>
+  s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll('"', "&quot;");
+export function renderRelease(content, { siteScript, siteStyle, art }) {
+  const seo = content.SEO[0];
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(seo.title)}</title><meta name="description" content="${escapeHtml(seo.description)}"><style>${siteStyle.replaceAll("/assets/wskrs/grain.svg", art["/assets/wskrs/grain.svg"])}</style></head><body><div id="site"></div><script>window.isRelease=true;window.studioDraft=${encode(publicContent(content))};window.art=${encode(art)}</script><script type="module">${siteScript.replaceAll("</script", "<\\/script")}</script></body></html>`;
+}

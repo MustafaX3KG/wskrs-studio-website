@@ -1,3 +1,4 @@
+import { draft } from "@/components/wskrs/preview";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { Nav, Footer } from "@/components/wskrs/Nav";
@@ -22,7 +23,7 @@ export const Route = createFileRoute("/contact")({
   component: Contact,
 });
 
-const services = [
+const services = draft?.Services.map((s) => s.title) ?? [
   "Editorial",
   "Color",
   "VFX & GFX",
@@ -140,7 +141,9 @@ function Contact() {
               >
                 {PHONE}
               </a>
-              <p className="mt-4 text-lg text-ink-soft">Cairo, Egypt</p>
+              <p className="mt-4 text-lg text-ink-soft">
+                {draft?.Contact[0]?.location ?? "Cairo, Egypt"}
+              </p>
             </div>
           </aside>
         </div>

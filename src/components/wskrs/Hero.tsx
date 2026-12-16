@@ -77,6 +77,9 @@ export function Hero() {
       >
         {films.map(({ slug, director, distinction, festival, status }, i) => {
           const film = projectsBySlug.get(slug)!;
+          const words = film.title.trim().split(/\s+/);
+          const split = Math.ceil(words.length / 2);
+
           return (
             <article key={slug} tabIndex={-1} className="film-frame" aria-label={film.title}>
               <img
@@ -85,30 +88,26 @@ export function Hero() {
                 alt=""
                 fetchPriority={i ? "auto" : "high"}
               />
-              <div className="festival">
-                <Laurel />
-                <div>
-                  <small>
-                    {status} · {film.year}
-                  </small>
-                  <strong>{distinction}</strong>
-                  <span>{festival}</span>
+              {distinction && (
+                <div className="festival">
+                  <Laurel />
+                  <div>
+                    <small>
+                      {status} · {film.year}
+                    </small>
+                    <strong>{distinction}</strong>
+                    <span>{festival}</span>
+                  </div>
+                  <Laurel />
                 </div>
-                <Laurel />
-              </div>
+              )}
               <div className="film-info">
                 <h2>
-                  {i === 0 ? (
+                  {words.slice(0, split).join(" ")}
+                  {words.length > 1 && (
                     <>
-                      Lift Like
                       <br />
-                      <em>a Girl</em>
-                    </>
-                  ) : (
-                    <>
-                      East of
-                      <br />
-                      <em>Noon</em>
+                      <em>{words.slice(split).join(" ")}</em>
                     </>
                   )}
                 </h2>

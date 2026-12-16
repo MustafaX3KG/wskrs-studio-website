@@ -1,3 +1,4 @@
+import { asset } from "./preview";
 import { Link } from "@tanstack/react-router";
 import { projectsBySlug } from "./data";
 import { img } from "./assets";
@@ -7,7 +8,15 @@ export function WorkCard({ slug }: { slug: string }) {
   return (
     <Link className="work-card" to="/work/$slug" params={{ slug }}>
       <div>
-        <img src={slug === "east-of-noon" ? img.cast : p.image} alt="" loading="lazy" />
+        <img
+          src={
+            slug === "east-of-noon" && p.image === asset("/assets/wskrs/stills/noon-film.jpg")
+              ? img.cast
+              : p.image
+          }
+          alt=""
+          loading="lazy"
+        />
       </div>
       <h3>
         {p.title} <span>↗</span>

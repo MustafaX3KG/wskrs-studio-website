@@ -1,27 +1,9 @@
+import { draft, asset } from "./preview";
+import { collaborators } from "./catalog";
 import { useState } from "react";
 import { Chapter } from "./Chapter";
 import "./collaborations.css";
 
-const collaborators = [
-  {
-    name: "Magic",
-    role: "Color grading",
-    credit: "Ahmed Ali · Colorist",
-    bio: "Ahmed Ali, known as Magic, grades features, shorts, commercials and music videos. He works with WSKRS on the look of each film, from the first color tests to matching skin tones and light across cuts.",
-  },
-  {
-    name: "Micheal Youssef",
-    role: "Editing consultation",
-    credit: "Micheal Youssef · Consulting editor",
-    bio: "Micheal brings an editor’s eye to independent films and documentaries. He trained at Cairo’s Jesuit Film School and worked on Mother of the Unborn and Roshmia.",
-  },
-  {
-    name: "Moustafa Shaaban",
-    role: "Sound design",
-    credit: "Moustafa Shaaban · Sound designer",
-    bio: "Moustafa records sound on set and builds the mix in post. He brings dialogue, footsteps, room tone and effects together for stereo and 5.1 screenings.",
-  },
-] as const;
 const credits = [
   ["One More Show", "2025"],
   ["The Brink of Dreams", "2024"],
@@ -59,7 +41,7 @@ function Gallery({ editing }: { editing: boolean }) {
             return (
               <img
                 key={i}
-                src={media + "poster-" + i + ".webp"}
+                src={asset(media + "poster-" + i + ".webp")}
                 loading="lazy"
                 alt={offset === 0 ? posters[i] : ""}
               />
@@ -67,7 +49,7 @@ function Gallery({ editing }: { editing: boolean }) {
           })
         ) : (
           <img
-            src={media + "grade-" + id + (motion && !playing ? "-still.webp" : ".webp")}
+            src={asset(media + "grade-" + id + (motion && !playing ? "-still.webp" : ".webp"))}
             alt={"Color grading sample " + (index + 1) + " by Magic"}
             loading="lazy"
           />
@@ -98,6 +80,7 @@ function Gallery({ editing }: { editing: boolean }) {
 export function Collaborations() {
   const [active, setActive] = useState(0);
   const person = collaborators[active]!;
+  const gallery = draft?.Collaborations[active]?.gallery ?? ["Color", "Editing", "Sound"][active];
   return (
     <section className="sheet partners" id="collaborations" aria-label="Collaborations">
       <Chapter label="Collaborations" number={6} />
@@ -119,9 +102,9 @@ export function Collaborations() {
           <small>{person.credit}</small>
           <p>{person.bio}</p>
         </div>
-        {active === 2 ? (
+        {gallery === "Sound" ? (
           <div className="sound-credits">
-            <img src="/assets/wskrs/services/sound.png" loading="lazy" alt="" />
+            <img src={asset("/assets/wskrs/services/sound.png")} loading="lazy" alt="" />
             <small>Selected sound credits</small>
             {credits.map(([title, year]) => (
               <div key={title}>
@@ -130,8 +113,8 @@ export function Collaborations() {
               </div>
             ))}
           </div>
-        ) : (
-          <Gallery key={active} editing={active === 1} />
+        ) : gallery === "None" ? null : (
+          <Gallery key={active} editing={gallery === "Editing"} />
         )}
       </div>
     </section>

@@ -1,49 +1,8 @@
+import { team } from "./catalog";
 import { useState, useRef, useEffect } from "react";
 import { Chapter } from "./Chapter";
-import { img } from "./assets";
-import "./team.css";
 
-const team = [
-  {
-    name: "Sara Abdallah",
-    role: "Lead editor / Post producer",
-    photo: img.sara,
-    founder: true,
-    bio: "Sara edits fiction and documentary films. Her first film, In the Shadow of a Man, premiered in Berlin in 2012. Her editing credits include 19B and Lift Like a Girl.",
-  },
-  {
-    name: "Adham Yehia",
-    role: "Editing lead",
-    photo: img.adham,
-    founder: true,
-    bio: "Based in Cairo, Adham works across fiction, documentary and experimental film. He edited East of Noon, Memento Mare and Hani.",
-  },
-  {
-    name: "Ayman Shabrawy",
-    role: "Creative director",
-    photo: img.ayman,
-    founder: true,
-    bio: "Ayman brings design, filmmaking and creative direction to WSKRS. His early collaborations included the BBC, Universal Sports and independent filmmakers.",
-  },
-  {
-    name: "Zeina Belasy",
-    role: "Editor",
-    photo: img.zeina,
-    bio: "Zeina directs, shoots and edits fiction, documentaries and video art. Her film Sharbat won the audience award at the two.five competition in 2024.",
-  },
-  {
-    name: "Alaa Ehab",
-    role: "Editor",
-    photo: img.alaa,
-    bio: "Alaa is a visual artist and editor. Her work spans theatre, advertising and branded films, alongside assistant editing for cinema.",
-  },
-  {
-    name: "Muhammad Al Attar",
-    role: "VFX compositor",
-    photo: null,
-    bio: "Muhammad works on visual effects compositing at WSKRS, bringing separate image layers together into a finished shot.",
-  },
-];
+import "./team.css";
 
 export function Team() {
   const [preview, setPreview] = useState<number | null>(null);
@@ -153,7 +112,15 @@ export function Team() {
                 }}
               >
                 <span className="portrait">
-                  {photo ? <img src={photo} alt="" loading="lazy" /> : "MA"}
+                  {photo ? (
+                    <img src={photo} alt="" loading="lazy" />
+                  ) : (
+                    name
+                      .split(" ")
+                      .slice(0, 2)
+                      .map((part) => part[0])
+                      .join("")
+                  )}
                 </span>
                 <span className="member-name">{name}</span>
                 <small>{role}</small>
