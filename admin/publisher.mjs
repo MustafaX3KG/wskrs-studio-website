@@ -2,9 +2,10 @@ import { createServer } from "node:http";
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { randomUUID } from "node:crypto";
+import { randomUUID, randomBytes } from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
 import { prepareRelease, renderRelease } from "./releases.mjs";
+import { readGate, verifyPasscode } from "./passcode.mjs";
 
 export function editor(config, authorization) {
   if (!authorization?.startsWith("Bearer ")) throw Error("Unauthorized");
@@ -33,7 +34,8 @@ export function editor(config, authorization) {
     },
   };
 }
-export function publisher({ folder, admin, assets, authorize }) {
+
+export function publisher({ folder, admin, assets, authorize, gateFile }) {
   let publishing = false;
   const current = join(folder, "current.json");
   const readActive = async () =>
@@ -51,8 +53,39 @@ export function publisher({ folder, admin, assets, authorize }) {
       res.writeHead(status, { "Content-Type": type });
       res.end(body);
     };
+    const setCookie = (value) => res.setHeader("Set-Cookie", value);
     try {
       const path = new URL(req.url, "http://localhost").pathname;
+      const passcode = gateFile && (await readGate(gateFile));
+      const gated = Boolean(passcode?.hash);
+
+      // POST /api/enter checks the local passcode and grants the entry cookie.
+      if (req.method === "POST" && path === "/api/enter") {
+        let raw = "";
+        for await (const chunk of req) raw += chunk;
+        let attempt = "";
+        try {
+          attempt = JSON.parse(raw).passcode ?? "";
+        } catch {
+          attempt = "";
+        }
+        if (!gated || !verifyPasscode(String(attempt), passcode)) {
+          if (attempt) await new Promise((r) => setTimeout(r, 400));
+          return send(401, "{}");
+        }
+        setCookie(
+          "studio-entered=" + randomBytes(16).toString("hex") +
+            "; Max-Age=43200; Path=/; HttpOnly; SameSite=Strict",
+        );
+        return send(200, "{}");
+      }
+
+      // When a passcode is set, everything requires the entry cookie.
+      if (gated) {
+        const cookie = req.headers.cookie || "";
+        if (!/(?:^|;\s*)studio-entered=[^;]+(?:;|$)/.test(cookie)) return send(401, "{}");
+      }
+
       if (req.method === "GET") {
         if (path === "/admin/" || path === "/admin")
           return send(200, admin, "text/html; charset=utf-8");
@@ -114,21 +147,26 @@ export function publisher({ folder, admin, assets, authorize }) {
     }
   });
 }
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const dist = fileURLToPath(new URL("./dist/", import.meta.url));
   const config = JSON.parse(await readFile(join(dist, "publisher.json"), "utf8"));
   if (!config.url || !config.key)
     throw Error("Build the dashboard with browser configuration first.");
+  const gateFile = fileURLToPath(new URL("./local-auth.json", import.meta.url));
+  const gate = await readGate(gateFile);
   const server = publisher({
     folder:
       process.env.WSKRS_RELEASE_DIR || fileURLToPath(new URL("./releases.local/", import.meta.url)),
     admin: await readFile(join(dist, "index.html")),
     assets: config,
     authorize: (auth) => editor(config, auth),
+    gateFile,
   });
-  server.listen(Number(process.env.PORT || 4179), "127.0.0.1", () =>
-    console.log(
-      "Studio publisher running at http://127.0.0.1:" + server.address().port + "/admin/",
-    ),
-  );
+  server.listen(Number(process.env.PORT || 4179), "127.0.0.1", () => {
+    const port = server.address().port;
+    console.log("Studio publisher running at http://127.0.0.1:" + port + "/admin/");
+    if (gate?.hash) console.log("Passcode protection is ON for this dashboard.");
+    else console.log("No local passcode set — run: node admin/passcode.mjs <new-passcode>");
+  });
 }

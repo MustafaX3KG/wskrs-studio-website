@@ -34,3 +34,6 @@ dist-ssr
 
 # Local dashboard release archives
 /admin/releases.local/
+
+# Dashboard local passcode hash
+/admin/local-auth.json

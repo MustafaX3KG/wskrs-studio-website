@@ -6,7 +6,16 @@ export function Workspace({ children, initial }) {
     [error, fail] = useState(""),
     [pending, wait] = useState(false),
     [mode, setMode] = useState("form"),
-    [note, setNote] = useState("");
+    [note, setNote] = useState(""),
+    [gate, setGate] = useState("checking"),
+    [file, setFile] = useState(window.location.pathname.startsWith("/admin"));
+  useEffect(() => {
+    // Detect the local passcode gate when served by the publisher.
+    if (!file || window.studioConfig.demo) return;
+    fetch(window.location, { method: "GET", cache: "no-store" })
+      .then((r) => setGate(r.status === 401 ? "locked" : "open"))
+      .catch(() => setGate("open"));
+  }, [file]);
   useEffect(() => {
     if (!client) return;
     const { data } = client.auth.onAuthStateChange((event) => {
@@ -19,6 +28,25 @@ export function Workspace({ children, initial }) {
     });
     return () => data.subscription.unsubscribe();
   }, []);
+  async function enter(event) {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    wait(true);
+    fail("");
+    try {
+      const res = await fetch("/api/enter", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ passcode: form.get("passcode") }),
+      });
+      if (!res.ok) throw Error("That passcode is not right.");
+      setGate("open");
+    } catch (e) {
+      fail(e.message);
+    } finally {
+      wait(false);
+    }
+  }
   async function signIn(event) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
@@ -91,6 +119,34 @@ export function Workspace({ children, initial }) {
       wait(false);
     }
   }
+  if (gate === "locked")
+    return (
+      <div className="gate">
+        <form className="box" onSubmit={enter}>
+          <img width="136" src={window.art["/assets/wskrs/logo-colored.webp"]} alt="WSKRS" />
+          <h1>Studio dashboard</h1>
+          <p>This dashboard is protected by a passcode.</p>
+          <fieldset disabled={pending}>
+            <label>
+              Passcode
+              <input type="password" name="passcode" required autoComplete="current-password" />
+            </label>
+            <button className="gold">{pending ? "Checking…" : "Enter"}</button>
+          </fieldset>
+          {error && <p role="alert">{error}</p>}
+        </form>
+      </div>
+    );
+  if (gate === "checking" && file && !window.studioConfig.demo)
+    return (
+      <div className="gate">
+        <form className="box">
+          <img width="136" src={window.art["/assets/wskrs/logo-colored.webp"]} alt="WSKRS" />
+          <h1>Studio dashboard</h1>
+          <p>Checking protection…</p>
+        </form>
+      </div>
+    );
   return (
     <div className="gate">
       {mode === "recovery" ? (
