@@ -1,4 +1,3 @@
-import { Scissors, Palette, Layers, AudioLines, SlidersHorizontal, HardDrive } from "lucide-react";
 import { Team } from "./Team";
 import { Collaborations } from "./Collaborations";
 import { WorkCard } from "./WorkCard";
@@ -83,35 +82,68 @@ function Work() {
 }
 
 const services = [
-  ["Editorial", Scissors],
-  ["Color", Palette],
-  ["VFX & GFX", Layers],
-  ["Sound finishing", AudioLines],
-  ["Mastering", SlidersHorizontal],
-  ["DCP & delivery", HardDrive],
+  ["Editorial", "editorial", "From the first assembly to picture lock."],
+  ["Color", "color", "Shot matching, look development and final grading."],
+  ["VFX & GFX", "vfx", "Compositing, clean-up, titles and motion graphics."],
+  ["Sound finishing", "sound", "Dialogue editing, sound design and final mix."],
+  ["Mastering", "mastering", "Frame-by-frame quality control and final masters."],
+  ["DCP & delivery", "delivery", "Cinema packaging and delivery to the festival."],
 ] as const;
-
 function Services() {
+  const [active, setActive] = useState(1);
+  const [paused, setPaused] = useState(true);
+  useEffect(() => {
+    const q = matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setPaused(q.matches);
+    update();
+    q.addEventListener("change", update);
+    return () => q.removeEventListener("change", update);
+  }, []);
+  const [name, file, note] = services[active]!;
   return (
     <section id="services" className="sheet">
       <Chapter label="Services" number={4} />
       <div className="service-layout">
-        <h2>
-          What we <em>do</em>
-        </h2>
-        <ul className="service-list">
-          {services.map(([title, Icon]) => (
-            <li key={title} tabIndex={0}>
-              {title}
-              <Icon aria-hidden="true" strokeWidth={1.6} />
-            </li>
-          ))}
-        </ul>
+        <div>
+          <h2>
+            What we <em>do</em>
+          </h2>
+          <div className="service-list">
+            {services.map(([title], i) => (
+              <button
+                key={title}
+                type="button"
+                aria-pressed={i === active}
+                onMouseEnter={() => setActive(i)}
+                onFocus={() => setActive(i)}
+                onClick={() => setActive(i)}
+              >
+                {title}
+                <small>0{i + 1}</small>
+              </button>
+            ))}
+          </div>
+        </div>
+        <figure>
+          <img
+            src={`/assets/wskrs/services/${file}.${paused ? "png" : "gif"}`}
+            alt=""
+            width="640"
+            height="440"
+            loading="lazy"
+          />
+          <figcaption>
+            <small>{name}</small>
+            <button onClick={() => setPaused(!paused)}>
+              {paused ? "Play" : "Pause"} loop&emsp;/&emsp;02.34 s
+            </button>
+          </figcaption>
+          <p>{note}</p>
+        </figure>
       </div>
     </section>
   );
 }
-
 function Festivals() {
   return (
     <section id="festivals" className="sheet">
