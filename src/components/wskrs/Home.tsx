@@ -1,3 +1,4 @@
+import { Scissors, Palette, Layers, AudioLines, SlidersHorizontal, HardDrive } from "lucide-react";
 import { Team } from "./Team";
 import { Collaborations } from "./Collaborations";
 import { WorkCard } from "./WorkCard";
@@ -66,7 +67,7 @@ function Work() {
       <Chapter label="Portfolio" number={3} />
       <div className="sheet-title">
         <h2>
-          WSKRS <em>Work</em>
+          Selected <em>work</em>
         </h2>
         <Link className="ticket" to="/work">
           All films ↗
@@ -82,41 +83,31 @@ function Work() {
 }
 
 const services = [
-  ["Editorial", "editorial"],
-  ["Color", "color"],
-  ["VFX & GFX", "vfx"],
-  ["Sound finishing", "sound"],
-  ["Mastering", "mastering"],
-  ["DCP & delivery", "delivery"],
+  ["Editorial", Scissors],
+  ["Color", Palette],
+  ["VFX & GFX", Layers],
+  ["Sound finishing", AudioLines],
+  ["Mastering", SlidersHorizontal],
+  ["DCP & delivery", HardDrive],
 ] as const;
 
 function Services() {
   return (
     <section id="services" className="sheet">
       <Chapter label="Services" number={4} />
-      <h2>
-        What we <em>do</em>
-      </h2>
-      <ul className="service-list">
-        {services.map(([title, art]) => (
-          <li key={title} tabIndex={0}>
-            {title}
-            <picture>
-              <source
-                media="(prefers-reduced-motion: reduce)"
-                srcSet={`/assets/wskrs/services/${art}.png`}
-              />
-              <img
-                src={`/assets/wskrs/services/${art}.gif`}
-                alt=""
-                width="640"
-                height="440"
-                loading="lazy"
-              />
-            </picture>
-          </li>
-        ))}
-      </ul>
+      <div className="service-layout">
+        <h2>
+          What we <em>do</em>
+        </h2>
+        <ul className="service-list">
+          {services.map(([title, Icon]) => (
+            <li key={title} tabIndex={0}>
+              {title}
+              <Icon aria-hidden="true" strokeWidth={1.6} />
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }

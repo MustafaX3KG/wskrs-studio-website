@@ -184,12 +184,13 @@ html.lenis {
 .work-card:hover h3 {
   color: var(--amber);
 }
-.service-list {
-  margin-top: clamp(24px, 3vw, 60px);
+.service-layout {
+  display: grid;
+  grid-template-columns: 40% 56%;
+  justify-content: space-between;
+  align-items: start;
 }
 .service-list li {
-  justify-content: flex-start;
-  gap: 0.45em;
   padding: clamp(16px, 1.38vw, 30px) 0;
   font-size: clamp(30px, 3.25vw, 66px);
   line-height: 1;
@@ -199,16 +200,9 @@ html.lenis {
 .service-list li:last-child {
   border-bottom: 1px solid #fff5;
 }
-.service-list img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-.service-list picture {
-  flex: 0 0 2em;
-  margin-block: -0.1875em;
-  overflow: hidden;
-  border-radius: 0.12em;
+.service-list svg {
+  width: 0.88em;
+  height: 0.88em;
   opacity: 0;
   transform: translateX(-0.28em);
   transition:
@@ -218,7 +212,7 @@ html.lenis {
 .service-list li:is(:hover, :focus-visible) {
   color: var(--amber);
 }
-.service-list li:is(:hover, :focus-visible) picture {
+.service-list li:is(:hover, :focus-visible) svg {
   opacity: 1;
   transform: none;
 }
@@ -226,7 +220,7 @@ html.lenis {
   .service-list li:focus {
     color: var(--amber);
   }
-  .service-list li:focus picture {
+  .service-list li:focus svg {
     opacity: 1;
     transform: none;
   }
@@ -409,6 +403,14 @@ html.lenis {
   .work-card h3,
   .team-rail .member-name {
     margin-top: 12px;
+  }
+  .service-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .service-list {
+    width: 100%;
   }
   .team-rail .member-name {
     font-size: 18px;
