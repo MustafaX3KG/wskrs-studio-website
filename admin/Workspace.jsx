@@ -4,11 +4,18 @@ const client = clientFor(window.studioConfig);
 export function Workspace({ children, initial }) {
   const [session, setSession] = useState(null),
     [error, fail] = useState(""),
-    [pending, wait] = useState(false);
+    [pending, wait] = useState(false),
+    [mode, setMode] = useState("form"),
+    [note, setNote] = useState("");
   useEffect(() => {
     if (!client) return;
     const { data } = client.auth.onAuthStateChange((event) => {
       if (event === "SIGNED_OUT") setSession(null);
+      if (event === "PASSWORD_RECOVERY") {
+        setMode("recovery");
+        setNote("");
+        fail("");
+      }
     });
     return () => data.subscription.unsubscribe();
   }, []);
@@ -41,29 +48,124 @@ export function Workspace({ children, initial }) {
     }
   }
   if (session) return children(session);
+  async function sendReset(event) {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    wait(true);
+    fail("");
+    setNote("");
+    try {
+      const { error } = await client.auth.resetPasswordForEmail(form.get("email").trim(), {
+        redirectTo: window.location.origin + window.location.pathname,
+      });
+      if (error) throw Error("Could not send the reset email. Try again.");
+      setNote(
+        "Reset link sent. Open the latest email from the studio backend and follow it — it returns here to set a new password.",
+      );
+    } catch (e) {
+      fail(e.message);
+    } finally {
+      wait(false);
+    }
+  }
+  async function setNewPassword(event) {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    if (form.get("password") !== form.get("confirm")) {
+      fail("The two passwords do not match.");
+      return;
+    }
+    wait(true);
+    fail("");
+    try {
+      const { error } = await client.auth.updateUser({
+        password: form.get("password"),
+      });
+      if (error) throw Error("Could not set the password. Ask for a fresh reset link.");
+      setMode("form");
+      setNote("Password updated. Sign in with your email and new password.");
+      await client.auth.signOut({ scope: "local" });
+    } catch (e) {
+      fail(e.message);
+    } finally {
+      wait(false);
+    }
+  }
   return (
     <div className="gate">
-      <form className="box" onSubmit={signIn}>
-        <img width="136" src={window.art["/assets/wskrs/logo-colored.webp"]} alt="WSKRS" />
-        <h1>Studio sign in</h1>
-        <p>
-          {client
-            ? "Use your studio editor account."
-            : "Cloud setup pending. Sign-in is disabled until the studio backend is connected."}
-        </p>
-        <fieldset disabled={pending || !client}>
-          <label>
-            Email
-            <input type="email" name="email" required autoComplete="username" />
-          </label>
-          <label>
-            Password
-            <input type="password" name="password" required autoComplete="current-password" />
-          </label>
-          <button className="gold">{pending ? "Checking access…" : "Sign in"}</button>
-        </fieldset>
-        {error && <p role="alert">{error}</p>}
-      </form>
+      {mode === "recovery" ? (
+        <form className="box" onSubmit={setNewPassword}>
+          <img width="136" src={window.art["/assets/wskrs/logo-colored.webp"]} alt="WSKRS" />
+          <h1>Set a new password</h1>
+          <p>You opened a signed reset link. Choose a password for your editor account.</p>
+          <fieldset disabled={pending}>
+            <label>
+              New password
+              <input type="password" name="password" required minLength={8} autoComplete="new-password" />
+            </label>
+            <label>
+              Repeat it
+              <input type="password" name="confirm" required minLength={8} autoComplete="new-password" />
+            </label>
+            <button className="gold">{pending ? "Saving…" : "Save password"}</button>
+          </fieldset>
+          <p className="swap">
+            <button type="button" onClick={() => setMode("form")}>
+              Back to sign in
+            </button>
+          </p>
+          {error && <p role="alert">{error}</p>}
+          {note && <p className="matched">{note}</p>}
+        </form>
+      ) : mode === "reset" ? (
+        <form className="box" onSubmit={sendReset}>
+          <img width="136" src={window.art["/assets/wskrs/logo-colored.webp"]} alt="WSKRS" />
+          <h1>Reset your password</h1>
+          <p>Enter your editor email and the studio backend will email a reset link.</p>
+          <fieldset disabled={pending}>
+            <label>
+              Email
+              <input type="email" name="email" required autoComplete="username" />
+            </label>
+            <button className="gold">{pending ? "Sending…" : "Email me a reset link"}</button>
+          </fieldset>
+          <p className="swap">
+            <button type="button" onClick={() => setMode("form")}>
+              Back to sign in
+            </button>
+          </p>
+          {error && <p role="alert">{error}</p>}
+          {note && <p className="matched">{note}</p>}
+        </form>
+      ) : (
+        <form className="box" onSubmit={signIn}>
+          <img width="136" src={window.art["/assets/wskrs/logo-colored.webp"]} alt="WSKRS" />
+          <h1>Studio sign in</h1>
+          <p>
+            {client
+              ? "Use your studio editor account."
+              : "Cloud setup pending. Sign-in is disabled until the studio backend is connected."}
+          </p>
+          <fieldset disabled={pending || !client}>
+            <label>
+              Email
+              <input type="email" name="email" required autoComplete="username" />
+            </label>
+            <label>
+              Password
+              <input type="password" name="password" required autoComplete="current-password" />
+            </label>
+            <button className="gold">{pending ? "Checking access…" : "Sign in"}</button>
+          </fieldset>
+          <p className="swap">
+            <button type="button" onClick={() => setMode("reset")}>
+              Forgot password?
+            </button>
+          </p>
+          {error && <p role="alert">{error}</p>}
+          {note && <p className="matched">{note}</p>}
+        </form>
+      )}
     </div>
   );
 }
