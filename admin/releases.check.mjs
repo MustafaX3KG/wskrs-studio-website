@@ -91,3 +91,32 @@ test("publish, reject stale edits, preserve last release on failure and reinstat
   assert.equal(await page(), original);
   assert.equal((await fetch(url + "/api/status")).status, 403);
 });
+test("publish edited site sections and gallery images without private fields", async () => {
+  const draft = sample();
+  draft.Homepage = [
+    {
+      title: "Screening",
+      id: "custom-one",
+      visible: "Yes",
+      image: "media:screening",
+      private: "hidden",
+    },
+  ];
+  draft["Film gallery"] = [{ title: "Frame", slug: "a", usage: "Gallery", image: "media:still" }];
+  draft["Festival logos"] = [];
+  draft["Website text"] = [{ title: "Menu", value: "Browse" }];
+  draft.Projects[0].trailer = "https://example.com/video";
+  draft.Services[0].snippet = "Sound design";
+  const result = await prepareRelease(
+    draft,
+    async (path) => "data:image/png;base64," + Buffer.from(path).toString("base64"),
+  );
+  assert.match(result["Film gallery"][0].image, /^data:image/);
+  assert.equal(result.Homepage[0].private, undefined);
+  assert.deepEqual(result["Festival logos"], []);
+  assert.equal(result["Website text"][0].value, "Browse");
+  assert.equal(result.Services[0].snippet, "Sound design");
+  assert.equal(result.Projects[0].trailer, draft.Projects[0].trailer);
+  draft["Film gallery"][0].slug = "missing";
+  await assert.rejects(prepareRelease(draft), /gallery image/);
+});

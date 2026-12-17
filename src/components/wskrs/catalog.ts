@@ -87,5 +87,7 @@ export const services =
 export function serviceImage(file: string, paused: boolean) {
   if (file.startsWith("data:")) return file;
   const src = file.startsWith("/") ? file : "/assets/wskrs/services/" + file + ".png";
-  return asset(paused ? src : src.replace(/\.png$/, ".gif"));
+  return asset(
+    paused || !src.startsWith("/assets/wskrs/services/") ? src : src.replace(/\.png$/, ".gif"),
+  );
 }

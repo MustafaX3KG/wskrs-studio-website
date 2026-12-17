@@ -1,3 +1,5 @@
+import { copy } from "@/components/wskrs/settings";
+import { safeLink } from "./settings";
 import { useReveal } from "./useReveal";
 import { Link } from "@tanstack/react-router";
 import type { Project } from "./data";
@@ -20,7 +22,7 @@ export function CaseStudy({ project }: { project: Project }) {
             src={project.image}
             alt={`Still from ${project.title}`}
             className={
-              project.poster
+              (project.framing ? project.framing === "Contain" : project.poster)
                 ? "absolute inset-0 h-full w-full object-contain"
                 : "anim-kenburns absolute inset-0 h-full w-full object-cover"
             }
@@ -41,24 +43,24 @@ export function CaseStudy({ project }: { project: Project }) {
           </p>
           <dl className="space-y-6 text-lg md:col-span-3 md:col-start-10">
             <div>
-              <dt className="text-ink-soft">WSKRS did</dt>
+              <dt className="text-ink-soft">{copy("WSKRS did")}</dt>
               <dd className="font-display text-3xl">{project.contribution}</dd>
             </div>
             <div>
-              <dt className="text-ink-soft">Format</dt>
+              <dt className="text-ink-soft">{copy("Format")}</dt>
               <dd>
                 {project.format} {project.year !== "TBC" && "· " + project.year}
               </dd>
             </div>
             <div className="flex flex-wrap gap-5 text-amber">
               {project.imdb && (
-                <a href={project.imdb} target="_blank" rel="noreferrer">
-                  IMDb ↗
+                <a href={safeLink(project.imdb)} target="_blank" rel="noreferrer">
+                  {copy("IMDb ↗")}
                 </a>
               )}
               {project.trailer && (
-                <a href={project.trailer} target="_blank" rel="noreferrer">
-                  Watch video ↗
+                <a href={safeLink(project.trailer)} target="_blank" rel="noreferrer">
+                  {copy("Watch video ↗")}
                 </a>
               )}
             </div>
@@ -67,15 +69,15 @@ export function CaseStudy({ project }: { project: Project }) {
 
         {project.stills?.map((src, i) => (
           <img
-            key={src}
+            key={i}
             src={src}
-            alt={`${project.title}, frame ${i + 1}`}
+            alt={project.captions?.[i] || `${project.title}, frame ${i + 1}`}
             className="reveal mb-6 max-h-[95svh] w-full object-contain"
             loading="lazy"
           />
         ))}
         <section className="mx-auto max-w-[1800px] px-5 py-20 text-sm md:px-10">
-          <h2 className="font-display text-5xl mb-4">Credits</h2>
+          <h2 className="font-display text-5xl mb-4">{copy("Credits")}</h2>
           <p className="whitespace-pre-line text-lg leading-relaxed">{project.credits}</p>
         </section>
 
@@ -85,12 +87,12 @@ export function CaseStudy({ project }: { project: Project }) {
           className="group relative block h-[60svh] overflow-hidden bg-screen text-paper"
         >
           <img
-            src={next.image}
+            src={next.artwork?.["Next film"] || next.image}
             alt=""
             className="absolute inset-0 h-full w-full object-cover opacity-70 transition-transform duration-1000 group-hover:scale-105"
           />
           <div className="relative flex h-full flex-col justify-end p-5 md:p-10">
-            <span className="text-xl">Next film →</span>
+            <span className="text-xl">{copy("Next film →")}</span>
             <span className="font-display text-[14vw] leading-[0.8] tracking-[-0.05em] group-hover:text-amber md:text-[8vw]">
               {next.title}
             </span>

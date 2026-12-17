@@ -1,3 +1,4 @@
+import { extraFields } from "./releases.mjs";
 import { createClient } from "@supabase/supabase-js";
 
 export const bucket = "studio-media";
@@ -11,7 +12,9 @@ const extensions = {
 
 export function clientFor({ url, key }, passwordLink = false) {
   if (!url || !key) return null;
-  return createClient(url, key, { auth: { persistSession: false, detectSessionInUrl: passwordLink } });
+  return createClient(url, key, {
+    auth: { persistSession: false, detectSessionInUrl: passwordLink },
+  });
 }
 
 export async function readDraft(client, initial) {
@@ -30,14 +33,15 @@ export async function readDraft(client, initial) {
     data.revision < 1 ||
     !Object.keys(initial).every(
       (k) =>
-        Array.isArray(data.content?.[k]) &&
-        (!initial[k].length || data.content[k].length > 0) &&
-        data.content[k].every(
-          (row) =>
-            row &&
-            typeof row === "object" &&
-            Object.values(row).every((v) => typeof v === "string"),
-        ),
+        (k in extraFields && data.content?.[k] === undefined) ||
+        (Array.isArray(data.content?.[k]) &&
+          (k in extraFields || !initial[k].length || data.content[k].length > 0) &&
+          data.content[k].every(
+            (row) =>
+              row &&
+              typeof row === "object" &&
+              Object.values(row).every((v) => typeof v === "string"),
+          )),
     ) ||
     ["Featured films", "Awards"].some(
       (k) =>

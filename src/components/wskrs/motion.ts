@@ -1,3 +1,4 @@
+import { draft } from "./preview";
 import { useEffect } from "react";
 import Lenis from "lenis";
 import gsap from "gsap";
@@ -5,6 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 export function useMotion() {
   useEffect(() => {
+    if (draft?.Appearance[0]?.motion === "Reduced") return;
     gsap.registerPlugin(ScrollTrigger);
     const media = gsap.matchMedia();
     media.add("(prefers-reduced-motion: no-preference)", () => {
@@ -19,6 +21,7 @@ export function useMotion() {
       scroll.on("scroll", ScrollTrigger.update);
       document.querySelectorAll(".sheet").forEach((section) => {
         const titles = section.querySelectorAll("h2");
+        if (!titles.length) return;
         gsap.from(titles, {
           y: 32,
           opacity: 0.15,

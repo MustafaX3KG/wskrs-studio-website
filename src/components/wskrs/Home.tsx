@@ -1,3 +1,5 @@
+import { copy } from "@/components/wskrs/settings";
+import { visible, safeLink } from "./settings";
 import archive from "./archive.json";
 import { draft, asset } from "./preview";
 import { Services } from "./Services";
@@ -6,6 +8,7 @@ import { Collaborations } from "./Collaborations";
 import { WorkCard } from "./WorkCard";
 import { Link } from "@tanstack/react-router";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { Nav } from "./Nav";
 import { Hero } from "./Hero";
 import { Chapter } from "./Chapter";
 import { img } from "./assets";
@@ -17,10 +20,11 @@ import { useMotion } from "./motion";
 const Frame = lazy(() => import("./FilmFrame"));
 function Intro() {
   const about = draft?.["About studio"][0];
+  const stage = about?.image ? asset(about.image) : img.stage;
   const ref = useRef<HTMLSpanElement>(null);
   const [active, setActive] = useState(false);
   useEffect(() => {
-    if (!canRender3D() || !ref.current) return;
+    if (draft?.Appearance[0]?.motion === "Reduced" || !canRender3D() || !ref.current) return;
     const observer = new IntersectionObserver(([entry]) => setActive(!!entry?.isIntersecting), {
       rootMargin: "160px",
     });
@@ -42,12 +46,12 @@ function Intro() {
               className="window-frame"
               ref={ref}
               aria-hidden="true"
-              style={{ backgroundImage: "url(" + img.stage + ")" }}
+              style={{ backgroundImage: "url(" + stage + ")" }}
             >
               {active && (
                 <CanvasBoundary fallback={null}>
                   <Suspense fallback={null}>
-                    <Frame src={img.stage} />
+                    <Frame src={stage} />
                   </Suspense>
                 </CanvasBoundary>
               )}
@@ -57,11 +61,15 @@ function Intro() {
         )}
       </h2>
       <div className="intro-row">
-        <small>↓&emsp;Based in {draft?.Contact[0]?.location ?? "Cairo, Egypt"}</small>
+        <small>
+          ↓&emsp;{copy("Based in")} {draft?.Contact[0]?.location ?? "Cairo, Egypt"}
+        </small>
         <p>{about?.description ?? archive.about}</p>
-        <a className="ticket" href="#studio">
-          Meet the team ↗
-        </a>
+        {visible.some((row) => row.id === "studio") && (
+          <a className="ticket" href="#studio">
+            {copy("Meet the team ↗")}
+          </a>
+        )}
       </div>
     </section>
   );
@@ -73,10 +81,11 @@ function Work() {
       <Chapter label="Portfolio" number={3} />
       <div className="sheet-title">
         <h2>
-          Selected <em>work</em>
+          {copy("Selected ")}
+          <em>{copy("work")}</em>
         </h2>
         <Link className="ticket" to="/work">
-          All films ↗
+          {copy("All films ↗")}
         </Link>
       </div>
       <div className="work-grid">
@@ -84,18 +93,23 @@ function Work() {
           <WorkCard key={slug} slug={slug} />
         ))}
       </div>
-      <div className="sheet-title mt-16">
-        <h2>
-          Coming <em>soon</em>
-        </h2>
-      </div>
-      <div className="work-grid">
-        {Array.from(projectsBySlug.values())
-          .filter((p) => p.format === "Upcoming")
-          .map((p) => (
-            <WorkCard key={p.slug} slug={p.slug} />
-          ))}
-      </div>
+      {draft?.Appearance[0]?.upcoming !== "No" && (
+        <>
+          <div className="sheet-title mt-16">
+            <h2>
+              {copy("Coming ")}
+              <em>{copy("soon")}</em>
+            </h2>
+          </div>
+          <div className="work-grid">
+            {Array.from(projectsBySlug.values())
+              .filter((p) => p.format === "Upcoming")
+              .map((p) => (
+                <WorkCard key={p.slug} slug={p.slug} />
+              ))}
+          </div>
+        </>
+      )}
     </section>
   );
 }
@@ -106,21 +120,26 @@ function Festivals() {
       <Chapter label="Festivals" number={7} />
       <div className="sheet-title">
         <h2>
-          On the <em>circuit</em>
+          {copy("On the ")}
+          <em>{copy("circuit")}</em>
         </h2>
-        <small>Selections & awards&emsp;/&emsp;2020 — 2024</small>
+        <small>
+          {copy("Selections & awards")}&emsp;/&emsp;{copy("2020 — 2024")}
+        </small>
       </div>
       <div className="festival-marks">
-        {archive.festivals.map((f) => (
-          <img
-            width="216"
-            height="98"
-            loading="lazy"
-            key={f.name}
-            alt={f.name}
-            src={asset(f.image)}
-          />
-        ))}
+        {(draft?.["Festival logos"] ?? archive.festivals.map((f) => ({ ...f, title: f.name }))).map(
+          (f) => (
+            <img
+              width="216"
+              height="98"
+              loading="lazy"
+              key={f.title}
+              alt={f.title}
+              src={asset(f.image)}
+            />
+          ),
+        )}
       </div>
       {[...awards].reverse().map((f, i) => {
         const p = projectsBySlug.get(f.slug)!;
@@ -142,35 +161,82 @@ function Festivals() {
     </section>
   );
 }
+function News() {
+  return (
+    <section className="sheet" id="news">
+      <div className="sheet-title">
+        <h2>
+          {visible.find((row) => row.id === "news")?.title !== "Studio news" ? (
+            visible.find((row) => row.id === "news")?.title
+          ) : (
+            <>
+              {copy("Studio ")}
+              <em>{copy("news")}</em>
+            </>
+          )}
+        </h2>
+        <a
+          className="ticket"
+          href={safeLink(draft?.Contact[0]?.instagram ?? "https://www.instagram.com/wskrsstudio/")}
+        >
+          {copy("@wskrsstudio ↗")}
+        </a>
+      </div>
+      <div className="studio-news" data-lenis-prevent-horizontal>
+        {(draft?.["Studio news"] ?? archive.posts).map((post) => (
+          <a href={safeLink(post.url)} key={post.url} target="_blank" rel="noreferrer">
+            <img loading="lazy" alt="" src={asset(post.image)} />
+            <span>{post.caption}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  );
+}
+const sections: Record<string, () => React.JSX.Element> = {
+  welcome: Intro,
+  work: Work,
+  services: Services,
+  studio: Team,
+  collaborations: Collaborations,
+  festivals: Festivals,
+  news: News,
+};
 export function Home() {
   useMotion();
   return (
     <>
-      <Hero />
-      <Intro />
-      <Work />
-      <Services />
-      <Team />
-      <Collaborations />
-      <Festivals />
-      <section className="sheet">
-        <div className="sheet-title">
-          <h2>
-            Studio <em>news</em>
-          </h2>
-          <a className="ticket" href="https://www.instagram.com/wskrsstudio/">
-            @wskrsstudio ↗
-          </a>
-        </div>
-        <div className="studio-news" data-lenis-prevent-horizontal>
-          {archive.posts.map((post) => (
-            <a href={post.url} key={post.url} target="_blank" rel="noreferrer">
-              <img loading="lazy" alt="" src={asset(post.image)} />
-              <span>{post.caption}</span>
-            </a>
-          ))}
-        </div>
-      </section>
+      {draft?.Appearance[0]?.hero === "No" ? <Nav tone="dark" /> : <Hero />}
+      {visible.map(({ id, title, description, url, image, button }) => {
+        if (id.startsWith("custom-"))
+          return (
+            <section key={id} id={id} className="sheet">
+              <div className="sheet-title">
+                <h2>{title}</h2>
+                {url && (
+                  <a className="ticket" href={safeLink(url)}>
+                    {button || title} ↗
+                  </a>
+                )}
+              </div>
+              {image && (
+                <img
+                  src={asset(image)}
+                  alt={title}
+                  loading="lazy"
+                  className="my-8 max-h-[80svh] w-full object-contain"
+                />
+              )}
+              {description && (
+                <p className="max-w-[65ch] whitespace-pre-line text-xl leading-relaxed">
+                  {description}
+                </p>
+              )}
+            </section>
+          );
+        const Section = sections[id];
+        return Section ? <Section key={id} /> : null;
+      })}
     </>
   );
 }

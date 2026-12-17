@@ -3,15 +3,8 @@ import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
 import { Chapter } from "./Chapter";
 import { services, serviceImage } from "./catalog";
 
-const examples = new Map([
-  ["Editorial", "Features · Documentaries · Commercials"],
-  ["Color", "Skin tones · Contrast · Shot continuity"],
-  ["VFX & GFX", "CGI · Object removal · Title sequences"],
-  ["Sound finishing", "Foley · Ambience · Stereo and 5.1 mixes"],
-  ["Mastering", "Streaming · Broadcast · Archive masters"],
-  ["DCP & delivery", "Encoding · Subtitles · Projection tests"],
-]);
-
+import { examples, copy } from "./settings";
+import { draft } from "./preview";
 const count = services.length;
 const number = (n: number) => String(n).padStart(2, "0");
 const smooth = (x: number) => {
@@ -33,7 +26,7 @@ export function Services() {
       frame = 0;
       const rect = root.getBoundingClientRect();
       const range = rect.height - root.firstElementChild!.clientHeight;
-      if (media.matches) {
+      if (media.matches || draft?.Appearance[0]?.motion === "Reduced") {
         root.style.removeProperty("--deal");
         cards.forEach((card) => card.removeAttribute("style"));
         return;
@@ -80,7 +73,7 @@ export function Services() {
       if (!frame) frame = requestAnimationFrame(draw);
     }
     function update() {
-      setReduced(media.matches);
+      setReduced(media.matches || draft?.Appearance[0]?.motion === "Reduced");
       schedule();
     }
     update();
@@ -111,11 +104,22 @@ export function Services() {
   return (
     <section className="sheet" id="services">
       <Chapter label="Services" number={4} />
-      <div ref={stage} className="service-stage" style={{ height: 100 + count * 95 + "svh" }}>
+      <div
+        ref={stage}
+        className={reduced ? "service-stage is-reduced" : "service-stage"}
+        style={{
+          height:
+            100 +
+            count *
+              Math.max(45, Math.min(180, Number(draft?.Appearance[0]?.scrollDistance) || 95)) +
+            "svh",
+        }}
+      >
         <div className="service-scene">
           <div className="service-intro">
             <h2>
-              What we <em>do</em>
+              {copy("What we ")}
+              <em>{copy("do")}</em>
             </h2>
           </div>
           <div className="service-deck">
@@ -144,8 +148,10 @@ export function Services() {
                 )}
                 <strong>{name}</strong>
                 <span>{note}</span>
-                {examples.has(name) && (
-                  <span className="service-examples">{examples.get(name)}</span>
+                {(draft?.Services[i]?.snippet ?? examples.get(name)) && (
+                  <span className="service-examples">
+                    {draft?.Services[i]?.snippet ?? examples.get(name)}
+                  </span>
                 )}
               </button>
             ))}

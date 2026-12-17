@@ -10,9 +10,10 @@ export function WorkCard({ slug }: { slug: string }) {
       <div>
         <img
           src={
-            slug === "east-of-noon" && p.image === asset("/assets/wskrs/stills/noon-film.jpg")
+            p.artwork?.["Work card"] ||
+            (slug === "east-of-noon" && p.image === asset("/assets/wskrs/stills/noon-film.jpg")
               ? img.cast
-              : p.image
+              : p.image)
           }
           alt=""
           loading="lazy"

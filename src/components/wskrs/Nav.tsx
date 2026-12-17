@@ -1,3 +1,4 @@
+import { copy } from "@/components/wskrs/settings";
 import { draft } from "./preview";
 import { Chapter } from "./Chapter";
 import { Wordmark } from "./Wordmark";
@@ -5,13 +6,8 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { EMAIL, PHONE, PHONE_HREF } from "./data";
 
-const items = [
-  ["Work", "/work"],
-  ["Studio", "/#studio"],
-  ["Services", "/#services"],
-  ["Contact", "/contact"],
-] as const;
-
+import { menu, safeLink } from "./settings";
+const items = menu("Primary").map(({ title, url }) => [title, safeLink(url)] as const);
 export function Nav({ tone = "light" }: { tone?: "light" | "dark" }) {
   const [solid, setSolid] = useState(false);
   const [open, setOpen] = useState(false);
@@ -54,7 +50,7 @@ export function Nav({ tone = "light" }: { tone?: "light" | "dark" }) {
           aria-controls="mnav"
           onClick={() => setOpen(!open)}
         >
-          {open ? "Close" : "Menu"}
+          {open ? copy("Close") : copy("Menu")}
         </button>
       </nav>
       {open && (
@@ -77,27 +73,30 @@ export function Nav({ tone = "light" }: { tone?: "light" | "dark" }) {
 }
 
 export function Footer() {
+  if (draft?.Appearance[0]?.footer === "No") return null;
   return (
     <footer className="sheet closing" id="contact">
       <Chapter label="Contact" number={8} />
       <div className="closing-main">
         <h2>
-          Tell us about
+          {copy("Tell us about")}
           <br />
-          <em>your film.</em>
+          <em>{copy("your film.")}</em>
         </h2>
         <div>
           <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
           <a href={PHONE_HREF}>{PHONE}</a>
           <Link className="ticket" to="/contact">
-            Start an enquiry ↗
+            {copy("Start an enquiry ↗")}
           </Link>
         </div>
       </div>
       <div className="endline">
         <small>{draft?.Contact[0]?.location ?? "Cairo, Egypt"}</small>
-        <a href="https://threekg.com">© WSKRS Studio · By 3KG</a>
-        <a href="#main">Back to top ↑</a>
+        <a href={safeLink(draft?.Contact[0]?.agency ?? "https://threekg.com")}>
+          {copy("© WSKRS Studio · By 3KG")}
+        </a>
+        <a href="#main">{copy("Back to top ↑")}</a>
       </div>
       <Link className="closing-logo" to="/" aria-label="WSKRS home">
         <Wordmark />

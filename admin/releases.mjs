@@ -1,25 +1,44 @@
 ﻿export const versionLimit = 20;
+export const extraFields = {
+  Homepage: "id title visible description image button url",
+  Navigation: "title url placement",
+  "Website text": "title value",
+  "Film gallery": "slug title image usage",
+  "Festival logos": "title image",
+  "Partner gallery": "title image gallery",
+  "Studio news": "title caption url image",
+  "Sound credits": "title year",
+};
 const fields = {
-  Projects: "title slug image format year intro credits contribution selected",
+  ...extraFields,
+  Projects: "title slug image format year intro credits contribution selected imdb trailer framing",
   "Featured films": "slug director",
-  Services: "title description image",
+  Services: "title description image snippet",
   Team: "title role bio image founder summary portfolio",
   Collaborations: "title role bio credit gallery",
   Awards: "title slug festival status",
-  "About studio": "title description",
-  Contact: "email phone location",
-  Appearance: "accent red image",
-  SEO: "title description",
+  "About studio": "title description image",
+  Contact: "email phone location careers instagram agency",
+  Appearance:
+    "accent red image background screen text paper scrollDistance hero footer upcoming displayFont bodyFont motion",
+  SEO: "title description workTitle workDescription contactTitle contactDescription image",
 };
 // Explicitly allow only website fields. History and editor metadata never enter releases.
 export function publicContent(data) {
   const result = {};
   for (const [section, names] of Object.entries(fields)) {
     const rows = data[section];
-    if (!Array.isArray(rows) || !rows.length) throw Error("Missing section " + section);
+    if (section in extraFields && rows === undefined) continue;
+    if (!Array.isArray(rows) || (!rows.length && !(section in extraFields)))
+      throw Error("Missing section " + section);
     result[section] = rows.map((row) =>
       Object.fromEntries(
         names.split(" ").map((name) => {
+          if (
+            !(name in row) &&
+            ["imdb", "trailer", "snippet", "agency", "instagram"].includes(name)
+          )
+            return [name, undefined];
           const value = row[name] ?? "";
           if (typeof value !== "string") throw Error("Invalid field in " + section);
           return [name, value];
@@ -35,6 +54,8 @@ export function publicContent(data) {
     throw Error("Give each project a title, unique slug and image before publishing.");
   if ([...result.Awards, ...result["Featured films"]].some((r) => !slugs.has(r.slug)))
     throw Error("Choose a project for every award and featured film.");
+  if (result["Film gallery"]?.some((row) => !slugs.has(row.slug)))
+    throw Error("Select a film for every gallery image.");
   return result;
 }
 export function checkpoint(history, content, revision, label) {

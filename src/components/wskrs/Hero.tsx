@@ -1,3 +1,4 @@
+import { copy } from "@/components/wskrs/settings";
 import { Wordmark } from "./Wordmark";
 import { Link } from "@tanstack/react-router";
 import { useRef } from "react";
@@ -25,6 +26,8 @@ function Laurel() {
   );
 }
 
+import { menu, visible, safeLink } from "./settings";
+const nextId = visible[0]?.id ?? "contact";
 export function Hero() {
   const track = useRef<HTMLDivElement>(null);
   function go(index: number) {
@@ -33,7 +36,7 @@ export function Hero() {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const behavior = reduced ? "instant" : "smooth";
     if (index === films.length) {
-      document.getElementById("welcome")?.scrollIntoView({ behavior });
+      document.getElementById(nextId)?.scrollIntoView({ behavior });
       return;
     }
     const card = el.children[index] as HTMLElement;
@@ -42,18 +45,20 @@ export function Hero() {
   }
   return (
     <section className="cinema" aria-label="Featured films">
-      <a href="#welcome" className="sr-only focus:not-sr-only focus:absolute focus:z-50">
-        Skip films
+      <a href={"#" + nextId} className="sr-only focus:not-sr-only focus:absolute focus:z-50">
+        {copy("Skip films")}
       </a>
       <header>
         <Link to="/" aria-label="WSKRS home">
           <Wordmark />
         </Link>
         <nav aria-label="Primary">
-          <Link to="/work">Work</Link>
-          <a href="#services">Services</a>
-          <a href="#studio">Studio</a>
-          <Link to="/contact">Contact ↗</Link>
+          {menu("Primary").map(({ title, url }, i) => (
+            <a key={i} href={safeLink(url).replace(/^\/#/, "#")}>
+              {title}
+              {url === "/contact" ? " ↗" : ""}
+            </a>
+          ))}
         </nav>
       </header>
       <div
@@ -65,6 +70,13 @@ export function Hero() {
         onKeyDown={(e) => {
           if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
           const el = e.currentTarget;
+          if (el.children.length === 1) {
+            if (e.key === "ArrowDown") {
+              e.preventDefault();
+              go(1);
+            }
+            return;
+          }
           const current = Math.round(
             el.scrollTop /
               ((el.children[1] as HTMLElement).offsetTop -
@@ -84,7 +96,7 @@ export function Hero() {
             <article key={slug} tabIndex={-1} className="film-frame" aria-label={film.title}>
               <img
                 className="film-photo"
-                src={film.image}
+                src={film.artwork?.["Featured film"] || film.image}
                 alt=""
                 fetchPriority={i ? "auto" : "high"}
               />
@@ -113,9 +125,9 @@ export function Hero() {
                 </h2>
                 <dl>
                   {[
-                    ["Director", director],
-                    ["Year", film.year],
-                    ["Category", film.format],
+                    [copy("Director"), director],
+                    [copy("Year"), film.year],
+                    [copy("Category"), film.format],
                   ].map(([label, value]) => (
                     <div key={label}>
                       <dt>{label}</dt>
@@ -148,13 +160,14 @@ export function Hero() {
                 params={{ slug }}
                 aria-label={`Explore ${film.title}`}
               >
-                Explore <span>→</span>
+                {copy("Explore ")}
+                <span>→</span>
               </Link>
             </article>
           );
         })}
       </div>
-      <h1 className="sr-only">WSKRS Studio — Selected films</h1>
+      <h1 className="sr-only">{copy("WSKRS Studio — Selected films")}</h1>
     </section>
   );
 }

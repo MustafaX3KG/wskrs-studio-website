@@ -553,10 +553,8 @@ html.lenis {
     bottom: 1svh;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .service-stage {
-    height: auto !important;
-  }
+.service-stage.is-reduced {
+  height: auto !important;
   .service-scene {
     position: relative;
     height: auto;

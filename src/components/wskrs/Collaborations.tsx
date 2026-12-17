@@ -1,33 +1,21 @@
+import { copy } from "@/components/wskrs/settings";
 import { draft, asset } from "./preview";
 import { collaborators } from "./catalog";
 import { useState } from "react";
 import { Chapter } from "./Chapter";
 import "./collaborations.css";
 
-const credits = [
-  ["One More Show", "2025"],
-  ["The Brink of Dreams", "2024"],
-  ["Soad", "2021"],
-  ["In the Last Days of the City", "2016"],
-];
-const frames = [1, 0, 5, 6, 7, 8, 2, 3, 4];
-const posters = [
-  "Mother of the Unborn",
-  "Roshmia",
-  "Madaniya",
-  "Film poster 4",
-  "Film poster 5",
-  "Film poster 6",
-  "Film poster 7",
-];
-const media = "/assets/wskrs/collaborations/";
-
+import { groups } from "./settings";
+const galleryItems = draft?.["Partner gallery"] ?? groups["Partner gallery"];
+const credits = draft?.["Sound credits"] ?? groups["Sound credits"];
 function Gallery({ editing }: { editing: boolean }) {
   const [index, setIndex] = useState(0);
-  const total = editing ? posters.length : frames.length;
-  const id = frames[index]!;
-  const motion = !editing && id >= 2 && id <= 4;
+  const items = galleryItems.filter((item) => item.gallery === (editing ? "Editing" : "Color"));
+  const total = items.length;
+  const item = items[index];
+  const motion = item?.image.match(/grade-[234]\.webp$/);
   const [playing, setPlaying] = useState(false);
+  if (!item) return null;
   function step(dir: number) {
     setPlaying(false);
     setIndex((i) => (i + total + dir) % total);
@@ -36,33 +24,36 @@ function Gallery({ editing }: { editing: boolean }) {
     <figure className="partner-gallery">
       <div className={editing ? "poster-strip" : "grade-frame"}>
         {editing ? (
-          [total - 1, 0, 1].map((offset) => {
-            const i = (index + offset) % total;
+          [-1, 0, 1].map((offset) => {
+            const i = (index + offset + total) % total;
             return (
               <img
-                key={i}
-                src={asset(media + "poster-" + i + ".webp")}
+                key={i + "-" + offset}
+                src={asset(items[i]!.image)}
                 loading="lazy"
-                alt={offset === 0 ? posters[i] : ""}
+                alt={offset === 0 ? items[i]!.title : ""}
               />
             );
           })
         ) : (
           <img
-            src={asset(media + "grade-" + id + (motion && !playing ? "-still.webp" : ".webp"))}
-            alt={"Color grading sample " + (index + 1) + " by Magic"}
+            src={asset(
+              motion && !playing ? item.image.replace(".webp", "-still.webp") : item.image,
+            )}
+            alt={item.title}
             loading="lazy"
           />
         )}
         {motion && (
           <button className="clip-toggle" onClick={() => setPlaying((v) => !v)}>
-            {playing ? "Stop" : "Play"} clip
+            {playing ? copy("Stop") : copy("Play")} {copy("clip")}
           </button>
         )}
       </div>
       <figcaption>
         <small aria-live="polite">
-          {editing ? "Film posters" : "Color studies"}&emsp;/&emsp;0{index + 1} — 0{total}
+          {editing ? copy("Film posters") : copy("Color studies")}&emsp;/&emsp;0{index + 1} — 0
+          {total}
         </small>
         <div className="paging">
           <button aria-label="Previous sample" onClick={() => step(-1)}>
@@ -104,9 +95,13 @@ export function Collaborations() {
         </div>
         {gallery === "Sound" ? (
           <div className="sound-credits">
-            <img src={asset("/assets/wskrs/services/sound.png")} loading="lazy" alt="" />
-            <small>Selected sound credits</small>
-            {credits.map(([title, year]) => (
+            {galleryItems
+              .filter((it) => it.gallery === "Sound")
+              .map((it, i) => (
+                <img key={i} src={asset(it.image)} loading="lazy" alt={it.title} />
+              ))}
+            <small>{copy("Selected sound credits")}</small>
+            {credits.map(({ title, year }) => (
               <div key={title}>
                 {title}
                 <small>{year}</small>

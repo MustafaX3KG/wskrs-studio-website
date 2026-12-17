@@ -1,3 +1,4 @@
+import { copy } from "@/components/wskrs/settings";
 import { Link } from "@tanstack/react-router";
 import { team } from "./catalog";
 import { useState, useRef, useEffect } from "react";
@@ -51,7 +52,8 @@ export function Team() {
       <Chapter label="People" number={5} />
       <div className="sheet-title">
         <h2>
-          In the <em>cutting room</em>
+          {copy("In the ")}
+          <em>{copy("cutting room")}</em>
         </h2>
         <div className="paging">
           <small aria-live="polite">
@@ -140,7 +142,7 @@ export function Team() {
                 >
                   ×
                 </button>
-                <small>{founder ? "Co-founder" : role}</small>
+                <small>{founder ? copy("Co-founder") : role}</small>
                 <h3>{name}</h3>
                 <p>{summary}</p>
                 <Link
@@ -149,7 +151,7 @@ export function Team() {
                   params={{ member: slug }}
                   aria-label={`View ${name}’s portfolio`}
                 >
-                  View portfolio ↗
+                  {copy("View portfolio ↗")}
                 </Link>
               </div>
             </div>

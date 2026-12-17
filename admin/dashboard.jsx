@@ -1,4 +1,10 @@
 import archive from "../src/components/wskrs/archive.json";
+import {
+  groups as websiteGroups,
+  examples,
+  labels,
+  safeLink,
+} from "../src/components/wskrs/settings";
 import { History } from "lucide-react";
 import { Releases } from "./Releases.jsx";
 import { checkpoint } from "./releases.mjs";
@@ -63,12 +69,20 @@ const groups = [
   [
     "Website",
     [
+      ["Homepage", LayoutDashboard],
+      ["Navigation", Menu],
+      ["Website text", PenLine],
       [featured, Clapperboard],
       [work, Film],
+      ["Film gallery", Images],
       ["Services", Layers],
       ["Team", Users],
       ["Collaborations", Handshake],
+      ["Partner gallery", Images],
+      ["Sound credits", Film],
       ["Awards", Trophy],
+      ["Festival logos", Trophy],
+      ["Studio news", Globe],
       ["About studio", Info],
       ["Contact", Mail],
     ],
@@ -83,21 +97,56 @@ const groups = [
   ],
 ];
 const initial = {
-  [work]: projects.map(({ slug, title, image, format, year, intro, credits, contribution }) => ({
-    title,
-    slug,
+  ...websiteGroups,
+  "Website text": labels.map((title) => ({ title, value: title.trim() })),
+  "Film gallery": projects.flatMap((p) =>
+    (p.stills ?? []).map((image, i) => ({
+      usage: "Gallery",
+      slug: p.slug,
+      title: p.title + " · " + (i + 1),
+      image,
+    })),
+  ),
+  "Festival logos": archive.festivals.map((f) => ({ title: f.name, image: f.image })),
+  "Studio news": archive.posts.map(({ caption, image, url }) => ({
+    title: caption.slice(0, 45),
+    caption,
     image,
-    format,
-    year,
-    intro,
-    credits,
-    contribution,
-    selected: { "east-of-noon": "1", "lift-like-a-girl": "2", madonna: "3" }[slug] || "",
+    url,
   })),
+  [work]: projects.map(
+    ({
+      slug,
+      title,
+      image,
+      format,
+      year,
+      intro,
+      credits,
+      contribution,
+      imdb,
+      trailer,
+      poster,
+    }) => ({
+      imdb: imdb || "",
+      trailer: trailer || "",
+      framing: poster ? "Contain" : "Cover",
+      title,
+      slug,
+      image,
+      format,
+      year,
+      intro,
+      credits,
+      contribution,
+      selected: { "east-of-noon": "1", "lift-like-a-girl": "2", madonna: "3" }[slug] || "",
+    }),
+  ),
   [featured]: films.map(({ slug, director }) => ({ slug, director })),
   Services: services.map(([title, file, description]) => ({
     title,
     description,
+    snippet: examples.get(title) || "",
     image: "/assets/wskrs/services/" + file + ".png",
   })),
   Team: team.map(({ name, role, bio, photo, founder, summary }) => ({
@@ -125,51 +174,136 @@ const initial = {
   "About studio": [
     {
       title: "Everything after “Cut.”",
+      image: "/assets/wskrs/stills/noon-stage.jpg",
       description: archive.about,
     },
   ],
-  Contact: [{ location: "Cairo, Egypt", email: EMAIL, phone: PHONE }],
+  Contact: [
+    {
+      location: "Cairo, Egypt",
+      email: EMAIL,
+      phone: PHONE,
+      careers: "",
+      instagram: "https://www.instagram.com/wskrsstudio/",
+      agency: "https://threekg.com",
+    },
+  ],
   Appearance: [
     {
       accent: "#fbb03c",
       red: "#c1282e",
+      background: "#070707",
+      screen: "#090909",
+      paper: "#fafafa",
+      text: "#f5f5f5",
+      scrollDistance: "95",
+      hero: "Yes",
+      footer: "Yes",
+      upcoming: "Yes",
+      motion: "Full",
+      displayFont: "Teko",
+      bodyFont: "Arial",
       image: "/assets/wskrs/logo-white.webp",
     },
   ],
   SEO: [
     {
       title: "WSKRS — Cairo in the Cutting Room",
+      workTitle: "Work — WSKRS",
+      workDescription: "Films finished by WSKRS in Cairo.",
+      contactTitle: "Contact — WSKRS",
+      contactDescription: "Start a project with WSKRS in Cairo.",
+      image: "",
       description:
         "WSKRS is a Cairo post-production studio shaping films from first assembly to final frame.",
     },
   ],
+};
+const repeatable = [
+  "Homepage",
+  work,
+  featured,
+  "Services",
+  "Awards",
+  "Team",
+  "Collaborations",
+  "Navigation",
+  "Film gallery",
+  "Festival logos",
+  "Studio news",
+  "Sound credits",
+  "Partner gallery",
+];
+const optional = [
+  "Film gallery",
+  "Festival logos",
+  "Studio news",
+  "Partner gallery",
+  "Sound credits",
+  "Navigation",
+];
+const linkFields = ["url", "instagram", "agency", "imdb", "trailer"];
+const colors = ["red", "accent", "background", "paper", "screen", "text"];
+const guidance = {
+  Homepage:
+    "Drag sections to reorder them. Edit a section to rename or hide it. Add an entry for a new section with text, an image and a link.",
+  Appearance:
+    "Change the logo, colors, fonts, motion and visibility of the header, coming soon and footer. Preview both screen sizes before publishing.",
+  Navigation:
+    "Primary links appear in the header. Menu links appear in the chapter menus. Use a path like /work or an HTTPS address.",
+  "Website text":
+    "Find a phrase by its original wording. Changing its value updates every place that uses that phrase.",
+  "Film gallery":
+    "Choose the film and image placement. Drag gallery frames into order. Work card, Featured film and Next film override the film’s main image.",
+  "Studio news":
+    "Add an image, caption and link for each story. The title identifies it here. Stories are curated manually.",
+  "Partner gallery":
+    "Group images by collaboration type. Rearrange the rows to change the order of the samples.",
+  Services:
+    "Edit each card’s name, description, snippet and image. Upload a GIF to replace its animation.",
+  Team: "The summary appears on the card. The biography and selected projects appear on the portfolio page.",
+  Contact:
+    "Set the enquiry address, optional careers address, phone number, location and social links.",
+  SEO: "Edit the homepage, work and contact page metadata and browser icon. Film and team pages use their own titles and descriptions.",
 };
 const key = "wskrs-admin-phase1";
 const art = (src) => window.art[src] || src;
 function changed(row, original) {
   return !original || Object.keys(row).some((k) => row[k] !== original[k]);
 }
-const read = () => {
-  try {
-    const previous = JSON.parse(localStorage.getItem(key));
-    if (!previous) return initial;
-    return Object.fromEntries(
-      Object.entries(initial).map(([name, rows]) => [
-        name,
-        previous[name].map((row, i) => {
-          const seed =
-            name === work
-              ? rows.find((p) => p.slug === row.slug)
-              : (rows.find((r) => r.title === row.title) ?? rows[i]);
-          const merged = { ...seed, ...row };
-          return Object.fromEntries(Object.keys(rows[0]).map((k) => [k, merged[k] ?? ""]));
+// Fill missing controls in legacy drafts and history without changing saved values.
+function upgrade(content) {
+  return Object.fromEntries(
+    Object.entries(initial).map(([section, defaults]) => {
+      const rows =
+        section === "Website text"
+          ? defaults.map(
+              (item) => content?.[section]?.find((saved) => saved.title === item.title) ?? item,
+            )
+          : (content?.[section] ?? defaults);
+      return [
+        section,
+        rows.map((row) => {
+          const seed = ["About studio", "Contact", "SEO", "Appearance"].includes(section)
+            ? defaults[0]
+            : defaults.find((item) =>
+                item.slug ? item.slug === row.slug : item.title === row.title,
+              );
+          return Object.fromEntries(
+            Object.keys(defaults[0]).map((k) => [k, row[k] ?? seed?.[k] ?? ""]),
+          );
         }),
-      ]),
-    );
+      ];
+    }),
+  );
+}
+function read() {
+  try {
+    return JSON.parse(localStorage.getItem(key));
   } catch {
-    return initial;
+    return null;
   }
-};
+}
 function App({ session }) {
   const [history, record] = useState(() => {
     if (session) return session.history ?? [];
@@ -193,7 +327,7 @@ function App({ session }) {
   }, [file]);
   const [thumbnail, setThumbnail] = useState("");
 
-  const [data, setData] = useState(() => session?.content ?? read()),
+  const [data, setData] = useState(() => upgrade(session?.content ?? read())),
     [page, setPage] = useState(home),
     [collapsed, collapse] = useState(false),
     [mobile, open] = useState(false),
@@ -286,9 +420,15 @@ function App({ session }) {
       Object.keys(template).map((k) => [k, data[section][i]?.[k] ?? ""]),
     );
     tell("");
+    uploaded.current = null;
     setFile(null);
     if (section === "Team" && !row.summary)
       row.summary = team.find((m) => m.name === row.title)?.summary || "";
+    if (section === "Film gallery" && !row.usage) row.usage = "Gallery";
+    if (section === "Homepage" && !row.id) {
+      row.id = "custom-" + crypto.randomUUID();
+      row.visible = "Yes";
+    }
     setEdit({ section, i, row: { ...row } });
   }
   function update(k, v) {
@@ -297,7 +437,30 @@ function App({ session }) {
   function submit(e) {
     e.preventDefault();
     const { section, i, row } = edit;
+    for (const k of linkFields)
+      if (row[k] && safeLink(row[k]) === "#")
+        return tell("Use an HTTPS address or a site path starting with /.");
+    if (
+      [
+        "Projects",
+        "Film gallery",
+        "Partner gallery",
+        "Studio news",
+        "Festival logos",
+        "Services",
+        "Appearance",
+      ].includes(section) &&
+      !row.image &&
+      !file
+    )
+      return tell("Choose an image before saving.");
     const list = [...data[section]];
+    if (
+      section === "Film gallery" &&
+      row.usage !== "Gallery" &&
+      list.some((item, j) => i !== j && item.slug === row.slug && item.usage === row.usage)
+    )
+      return tell("That film already has this artwork. Edit the existing entry first.");
     if (
       section === work &&
       row.selected &&
@@ -318,6 +481,27 @@ function App({ session }) {
       return tell("Choose a unique team member name.");
     list[i] = row;
     save({ ...data, [section]: list }, edit);
+  }
+  function removeRow(section, i) {
+    const item = data[section][i];
+    if (
+      section === work &&
+      [...data[featured], ...data.Awards, ...data["Film gallery"]].some((r) => r.slug === item.slug)
+    )
+      return tell("Remove the film from featured films, awards and galleries first.");
+    if (!confirm("Remove this entry from the draft? You can restore it in Versions.")) return;
+    const next = { ...data, [section]: data[section].filter((_, index) => index !== i) };
+    if (section === work)
+      next.Team = data.Team.map((m) => ({
+        ...m,
+        portfolio: m.portfolio
+          ? m.portfolio
+              .split(",")
+              .filter((slug) => slug !== item.slug)
+              .join(",") || "-"
+          : "",
+      }));
+    save(next, null, "Removed " + section + " entry");
   }
   function move(s, i, j) {
     const list = [...data[s]];
@@ -340,7 +524,7 @@ function App({ session }) {
   const overview = page === home && !query;
   const current = overview ? work : page;
   const list = query ? matches : all.filter((x) => x.s === current);
-  const canAdd = [work, featured, "Services", "Awards", "Team", "Collaborations"].includes(current);
+  const canAdd = repeatable.includes(current);
   const close = () => {
     show(false);
     inspect(null);
@@ -437,6 +621,7 @@ function App({ session }) {
               </button>
             )}
           </div>
+          {!query && guidance[page] && <p className="section-help">{guidance[page]}</p>}
           {overview && (
             <>
               <div className="counts">
@@ -481,7 +666,7 @@ function App({ session }) {
                 inspect(version);
                 show(true);
               }}
-              onRestore={(v) => save(v.content, null, "Restored revision " + v.revision)}
+              onRestore={(v) => save(upgrade(v.content), null, "Restored revision " + v.revision)}
             />
           ) : !query && page === "Settings" ? (
             <section className="box">
@@ -535,7 +720,7 @@ function App({ session }) {
                 <span />
               </div>
               {list.slice(0, overview ? 4 : undefined).map(({ s, r, i }) => {
-                const order = !query && !overview && list.length > 1;
+                const order = !query && !overview && current !== "Website text" && list.length > 1;
                 return (
                   <div
                     className="row"
@@ -554,7 +739,19 @@ function App({ session }) {
                       {r.title}
                     </button>
                     <span>
-                      {query ? s : r.format || r.role || r.festival || r.email || r.description}
+                      {query
+                        ? s
+                        : r.usage ||
+                          r.format ||
+                          r.role ||
+                          r.festival ||
+                          r.email ||
+                          r.description ||
+                          r.value ||
+                          r.visible ||
+                          r.url ||
+                          r.gallery ||
+                          r.placement}
                     </span>
                     <span>{r.year}</span>
                     <span>
@@ -618,7 +815,13 @@ function App({ session }) {
             <X />
           </button>
         </div>
-        {preview && <Website data={snapshot?.content ?? data} session={session} phone={phone} />}
+        {preview && (
+          <Website
+            data={snapshot ? upgrade(snapshot.content) : data}
+            session={session}
+            phone={phone}
+          />
+        )}
         {edit && (
           <form onSubmit={submit}>
             <fieldset disabled={busy} style={{ border: 0, padding: 0, minWidth: 0 }}>
@@ -652,7 +855,11 @@ function App({ session }) {
                       );
                     })}
                   </details>
-                ) : k === "slug" && edit.section === work ? null : (
+                ) : (edit.section === "Homepage" &&
+                    !edit.row.id.startsWith("custom-") &&
+                    !["title", "visible"].includes(k)) ||
+                  k === "id" ||
+                  (k === "slug" && edit.section === work) ? null : (
                   <label key={k}>
                     {k === "selected"
                       ? "Selected work position (blank to hide)"
@@ -660,9 +867,51 @@ function App({ session }) {
                         ? "Film"
                         : k === "title" && ["Team", "Collaborations"].includes(edit.section)
                           ? "Name"
-                          : k}
+                          : {
+                              scrollDistance: "Scroll distance per card (45–180%)",
+                              hero: "Show featured films",
+                              upcoming: "Show coming soon",
+                              footer: "Show footer",
+                              careers: "Careers email (optional)",
+                              displayFont: "Heading font",
+                              bodyFont: "Body font",
+                              framing: "Film cover fit",
+                              agency: "Footer credit link",
+                              instagram: "Instagram link",
+                              imdb: "IMDb URL",
+                              trailer: "Trailer URL",
+                              snippet: "Card snippet",
+                            }[k] || (k === "image" && edit.section === "SEO" ? "Browser icon" : k)}
                     {k === "image" ? (
                       <>
+                        <select
+                          aria-label="Reuse media"
+                          value=""
+                          onChange={(e) => {
+                            setFile(null);
+                            update(k, e.target.value);
+                          }}
+                        >
+                          <option value="" disabled>
+                            Reuse an existing image
+                          </option>
+                          {media.map(({ s, r, i }) => (
+                            <option key={s + i} value={r.image}>
+                              {s} · {r.title}
+                            </option>
+                          ))}
+                        </select>
+                        {(v || file) && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setFile(null);
+                              update(k, "");
+                            }}
+                          >
+                            Clear image
+                          </button>
+                        )}
                         {file ? (
                           <img src={thumbnail} alt="Upload preview" />
                         ) : (
@@ -684,12 +933,37 @@ function App({ session }) {
                           }}
                         />
                       </>
-                    ) : ["gallery", "founder"].includes(k) ? (
+                    ) : [
+                        "usage",
+                        "hero",
+                        "footer",
+                        "upcoming",
+                        "motion",
+                        "displayFont",
+                        "bodyFont",
+                        "gallery",
+                        "founder",
+                        "visible",
+                        "placement",
+                        "framing",
+                      ].includes(k) ? (
                       <select required value={v} onChange={(e) => update(k, e.target.value)}>
                         <option value="">Choose</option>
-                        {(k === "gallery"
-                          ? ["Color", "Editing", "Sound", "None"]
-                          : ["Yes", "No"]
+                        {(k === "usage"
+                          ? ["Gallery", "Work card", "Featured film", "Next film"]
+                          : k === "motion"
+                            ? ["Full", "Reduced"]
+                            : ["displayFont", "bodyFont"].includes(k)
+                              ? ["Teko", "Arial", "Georgia", "Impact", "System"]
+                              : k === "placement"
+                                ? ["Primary", "Menu"]
+                                : k === "framing"
+                                  ? ["Cover", "Contain"]
+                                  : k === "gallery"
+                                    ? edit.section === "Partner gallery"
+                                      ? ["Color", "Editing", "Sound"]
+                                      : ["Color", "Editing", "Sound", "None"]
+                                    : ["Yes", "No"]
                         ).map((x) => (
                           <option key={x}>{x}</option>
                         ))}
@@ -703,19 +977,26 @@ function App({ session }) {
                           </option>
                         ))}
                       </select>
-                    ) : ["intro", "description", "bio", "credits"].includes(k) ? (
+                    ) : ["intro", "description", "bio", "credits", "caption", "value"].includes(
+                        k,
+                      ) ? (
                       <textarea value={v} onChange={(e) => update(k, e.target.value)} />
                     ) : (
                       <input
-                        required={k === "title"}
+                        readOnly={edit.section === "Website text" && k === "title"}
+                        required={
+                          ["title", "value"].includes(k) ||
+                          (k === "url" && edit.section !== "Homepage")
+                        }
                         maxLength={k === "summary" ? 95 : undefined}
-                        min={k === "selected" ? 1 : undefined}
+                        min={k === "scrollDistance" ? 45 : k === "selected" ? 1 : undefined}
+                        max={k === "scrollDistance" ? 180 : undefined}
                         type={
-                          k === "selected"
+                          ["selected", "scrollDistance"].includes(k)
                             ? "number"
-                            : k === "email"
+                            : ["careers", "email"].includes(k)
                               ? "email"
-                              : ["accent", "red"].includes(k)
+                              : colors.includes(k)
                                 ? "color"
                                 : "text"
                         }
@@ -736,6 +1017,18 @@ function App({ session }) {
                 <button type="button" disabled={busy} onClick={close}>
                   Cancel
                 </button>
+                {(edit.section !== "Homepage" || edit.row.id.startsWith("custom-")) &&
+                  repeatable.includes(edit.section) &&
+                  edit.i < data[edit.section].length &&
+                  (data[edit.section].length > 1 || optional.includes(edit.section)) && (
+                    <button
+                      type="button"
+                      className="outline"
+                      onClick={() => removeRow(edit.section, edit.i)}
+                    >
+                      Remove entry
+                    </button>
+                  )}
                 <button className="gold">
                   <FilePenLine />
                   {busy ? "Saving…" : "Save draft"}

@@ -94,3 +94,17 @@ test("parallel first logins seed one draft and preserve later edits", async () =
   await writeDraft(client, next, 1);
   assert.deepEqual(await loadOrImport(client, initial), { content: next, revision: 2 });
 });
+test("legacy drafts keep existing rows when new dashboard sections are introduced", async () => {
+  const client = db();
+  const content = { Projects: [{ title: "Original film", slug: "film" }] };
+  await writeDraft(client, content, 0);
+  const initial = {
+    Projects: [],
+    Homepage: [{ title: "Studio" }],
+    "Film gallery": [{ slug: "film" }],
+  };
+  assert.deepEqual((await readDraft(client, initial)).content, content);
+  const empty = { ...content, "Film gallery": [] };
+  await writeDraft(client, empty, 1);
+  assert.deepEqual((await readDraft(client, initial)).content, empty);
+});

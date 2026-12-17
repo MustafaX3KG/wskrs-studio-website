@@ -1,3 +1,4 @@
+import { copy } from "@/components/wskrs/settings";
 import { draft } from "@/components/wskrs/preview";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
@@ -52,15 +53,15 @@ function Contact() {
     <>
       <Nav tone="dark" />
       <main id="main" className="px-5 pb-24 pt-28 md:px-10 md:pt-36">
-        <Timecode t="SLATE IN · REC" className="mb-3 block" />
+        <Timecode t={copy("SLATE IN · REC")} className="mb-3 block" />
         <h1 className="slate-heading">
-          Tell us about <span className="text-amber">your film.</span>
+          {copy("Tell us about")} <span className="text-amber">{copy("your film.")}</span>
         </h1>
         <div className="mt-14 grid gap-10 md:grid-cols-2 md:gap-6">
           <form onSubmit={submit} className="space-y-6">
             <div className="grid gap-6 sm:grid-cols-2">
               <label className="block">
-                <span className="mb-2 block text-lg text-ink-soft">Your name</span>
+                <span className="mb-2 block text-lg text-ink-soft">{copy("Your name")}</span>
                 <input
                   name="name"
                   required
@@ -69,7 +70,9 @@ function Contact() {
                 />
               </label>
               <label className="block">
-                <span className="mb-2 block text-lg text-ink-soft">Production / company</span>
+                <span className="mb-2 block text-lg text-ink-soft">
+                  {copy("Production / company")}
+                </span>
                 <input
                   name="production"
                   autoComplete="organization"
@@ -78,7 +81,7 @@ function Contact() {
               </label>
             </div>
             <fieldset>
-              <legend className="mb-3 text-lg text-ink-soft">What do you need?</legend>
+              <legend className="mb-3 text-lg text-ink-soft">{copy("What do you need?")}</legend>
               <div className="flex flex-wrap gap-2">
                 {services.map((s) => (
                   <label key={s} className="cursor-pointer">
@@ -91,15 +94,17 @@ function Contact() {
               </div>
             </fieldset>
             <label className="block">
-              <span className="mb-2 block text-lg text-ink-soft">Rough timeline</span>
+              <span className="mb-2 block text-lg text-ink-soft">{copy("Rough timeline")}</span>
               <input
                 name="timeline"
-                placeholder="e.g. picture lock in March"
+                placeholder={copy("e.g. picture lock in March")}
                 className="w-full rounded-2xl border-2 border-ink bg-background px-4 py-3 text-lg"
               />
             </label>
             <label className="block">
-              <span className="mb-2 block text-lg text-ink-soft">Tell us about the film</span>
+              <span className="mb-2 block text-lg text-ink-soft">
+                {copy("Tell us about the film")}
+              </span>
               <textarea
                 name="message"
                 rows={5}
@@ -111,11 +116,11 @@ function Contact() {
               type="submit"
               className="rounded-full bg-amber px-8 py-4 font-display text-2xl text-screen transition-transform hover:-rotate-1 hover:scale-[1.02]"
             >
-              Say hello →
+              {copy("Say hello →")}
             </button>
             {done && (
               <p className="text-lg text-ink-soft" role="status">
-                Your mail app should have opened. If not, write to{" "}
+                {copy("Your mail app should have opened. If not, write to")}{" "}
                 <a className="underline" href={`mailto:${EMAIL}`}>
                   {EMAIL}
                 </a>
@@ -123,12 +128,12 @@ function Contact() {
               </p>
             )}
             <p className="text-sm text-ink-soft">
-              This form opens your email app — no message is stored on this site.
+              {copy("This form opens your email app — no message is stored on this site.")}
             </p>
           </form>
           <aside className="space-y-6">
             <div className="card-round bg-muted p-8">
-              <span className="text-lg text-ink-soft">Or directly</span>
+              <span className="text-lg text-ink-soft">{copy("Or directly")}</span>
               <a
                 href={`mailto:${EMAIL}`}
                 className="mt-2 block font-display text-2xl underline-offset-4 hover:text-amber hover:underline"
@@ -146,12 +151,15 @@ function Contact() {
               </p>
             </div>
             <div className="card-round bg-muted p-8">
-              <h2 className="font-display text-4xl">Careers</h2>
+              <h2 className="font-display text-4xl">{copy("Careers")}</h2>
               <p className="my-4">
-                Tell us which position interests you and attach your CV to your email.
+                {copy("Tell us which position interests you and attach your CV to your email.")}
               </p>
-              <a className="text-amber" href={`mailto:${EMAIL}?subject=Career%20enquiry`}>
-                Email your CV ↗
+              <a
+                className="text-amber"
+                href={`mailto:${draft?.Contact[0]?.careers || EMAIL}?subject=Career%20enquiry`}
+              >
+                {copy("Email your CV ↗")}
               </a>
             </div>
           </aside>

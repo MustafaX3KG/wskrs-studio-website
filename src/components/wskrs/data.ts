@@ -10,6 +10,9 @@ export type Project = {
   image: string;
   intro: string;
   poster?: string;
+  framing?: string;
+  artwork?: Record<string, string>;
+  captions?: string[];
   imdb?: string;
   trailer?: string;
   stills?: string[];
@@ -38,7 +41,18 @@ const originals: Project[] = archive.films.map((film) => {
 export const projects: Project[] = draft
   ? draft.Projects.map((row) => {
       const original = originals.find((item) => item.slug === row.slug);
-      return { ...original, ...row, image: asset(row.image) } as Project;
+      const images = draft?.["Film gallery"]?.filter((g) => g.slug === row.slug);
+      const gallery = images?.filter((g) => !g.usage || g.usage === "Gallery");
+      return {
+        ...original,
+        ...row,
+        image: asset(row.image),
+        ...(gallery && {
+          artwork: Object.fromEntries((images ?? []).map((g) => [g.usage, asset(g.image)])),
+          stills: gallery.map((g) => asset(g.image)),
+          captions: gallery.map((g) => g.title),
+        }),
+      } as Project;
     })
   : originals;
 export const selected = draft?.Projects.filter((p) => Number(p.selected) > 0)

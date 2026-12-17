@@ -1,3 +1,4 @@
+import { copy } from "@/components/wskrs/settings";
 import { WorkCard } from "@/components/wskrs/WorkCard";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
@@ -42,10 +43,11 @@ function WorkIndex() {
     <>
       <Nav tone="dark" />
       <main id="main" className="px-5 pt-28 md:px-10 md:pt-36">
-        <Timecode t="SEQ 01 · ALL TAKES" className="mb-3 block" />
+        <Timecode t={copy("SEQ 01 · ALL TAKES")} className="mb-3 block" />
         <div className="flex flex-wrap items-end justify-between gap-6">
           <h1 className="slate-heading">
-            The latest <span className="text-amber">cut</span>
+            {copy("The latest ")}
+            <span className="text-amber">{copy("cut")}</span>
           </h1>
           <div className="flex flex-wrap gap-2 pb-3" role="group" aria-label="Filter by format">
             <select
@@ -54,7 +56,7 @@ function WorkIndex() {
               value={editor}
               onChange={(e) => setEditor(e.target.value)}
             >
-              <option value="">All editors</option>
+              <option value="">{copy("All editors")}</option>
               {editors.map((name) => (
                 <option key={name}>{name}</option>
               ))}
@@ -66,13 +68,13 @@ function WorkIndex() {
                 aria-pressed={f === x}
                 className={`rounded-full border-2 px-4 py-1.5 text-lg transition-colors ${f === x ? "border-amber bg-amber text-screen" : "border-ink hover:bg-ink hover:text-screen"}`}
               >
-                {x}
+                {copy(x)}
               </button>
             ))}
           </div>
         </div>
         <div className="work-grid mt-12 pb-28">
-          {!shown.length && <p>No films match these filters.</p>}
+          {!shown.length && <p>{copy("No films match these filters.")}</p>}
           {shown.map((p) => (
             <WorkCard key={p.slug} slug={p.slug} />
           ))}
