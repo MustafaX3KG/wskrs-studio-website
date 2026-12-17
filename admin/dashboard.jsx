@@ -43,6 +43,7 @@ import {
   FilePenLine,
   Globe,
   Undo2,
+  Upload,
 } from "lucide-react";
 import { projects, films, PHONE, EMAIL } from "../src/components/wskrs/data";
 import { Website } from "./Website";
@@ -608,6 +609,12 @@ function App({ session }) {
             <Eye />
             Preview
           </button>
+          {session && (
+            <button className="gold" onClick={() => go("Versions")}>
+              <Upload />
+              Publish
+            </button>
+          )}
         </header>
         <div className="content">
           {message && !edit && <p role="alert">{message}</p>}
