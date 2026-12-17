@@ -34,6 +34,9 @@ const siteScript = website.output.find((x) => x.isEntry).code;
 const siteStyle = website.output.find(
   (x) => x.fileName.endsWith(".css") && x.source.includes(".cinema"),
 ).source;
+for (const selector of [".film-track", ".member-bio", ".partner-layout", ".service-scene", ".work-grid"]) {
+  if (!siteStyle.includes(selector)) throw Error("Missing website styles for " + selector);
+}
 const output = await build({
   configFile: false,
   publicDir: false,

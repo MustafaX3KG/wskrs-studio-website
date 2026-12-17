@@ -3,7 +3,6 @@ import { draft, asset } from "./preview";
 import { collaborators } from "./catalog";
 import { useState } from "react";
 import { Chapter } from "./Chapter";
-import "./collaborations.css";
 
 import { groups } from "./settings";
 const galleryItems = draft?.["Partner gallery"] ?? groups["Partner gallery"];

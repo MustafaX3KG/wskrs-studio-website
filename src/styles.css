@@ -3,6 +3,9 @@
 @import "tw-animate-css";
 @import "@fontsource/teko/latin-600.css";
 @import "lenis/dist/lenis.css";
+@import "./components/wskrs/team.css";
+@import "./components/wskrs/collaborations.css";
+@import "./components/wskrs/hero.css";
 @import "./components/wskrs/studio.css";
 
 @custom-variant dark (&:is(.dark *));

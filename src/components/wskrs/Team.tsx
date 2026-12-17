@@ -4,7 +4,6 @@ import { team } from "./catalog";
 import { useState, useRef, useEffect } from "react";
 import { Chapter } from "./Chapter";
 
-import "./team.css";
 
 export function Team() {
   const [preview, setPreview] = useState<number | null>(null);

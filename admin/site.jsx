@@ -37,14 +37,16 @@ if (draft?.SEO[0].image) {
 if (draft) document.title = draft.SEO[0].title;
 if (draft) document.querySelector("meta[name=description]").content = draft.SEO[0].description;
 routeTree.options.shellComponent = undefined;
+const basepath = window.siteBase || "";
 const router = createRouter({
+  basepath: basepath || "/",
   routeTree,
   history: window.isRelease && location.protocol !== "file:" ? undefined : createMemoryHistory(),
   context: { queryClient: new QueryClient() },
 });
 if (draft)
   router.subscribe("onResolved", ({ toLocation }) => {
-    const path = toLocation.pathname.replace(/\/$/, "");
+    const path = toLocation.pathname.slice(basepath.length).replace(/\/$/, "");
     const seo = draft.SEO[0];
     const entry = path.startsWith("/work/")
       ? draft.Projects.find((p) => p.slug === path.slice(6))
@@ -60,7 +62,7 @@ if (draft)
 document.addEventListener("click", (e) => {
   const href = e.target.closest("a")?.getAttribute("href");
   if (e.defaultPrevented || !href) return;
-  if (href.startsWith("/")) {
+  if (href.startsWith("/") && !(basepath && href.startsWith(basepath + "/"))) {
     e.preventDefault();
     const [to, hash] = href.split("#");
     router.navigate({ to, hash }).then(() =>

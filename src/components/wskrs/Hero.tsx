@@ -3,7 +3,6 @@ import { Wordmark } from "./Wordmark";
 import { Link } from "@tanstack/react-router";
 import { useRef } from "react";
 import { films, projectsBySlug } from "./data";
-import "./hero.css";
 
 function Laurel() {
   return (
