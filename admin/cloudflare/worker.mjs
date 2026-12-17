@@ -239,7 +239,7 @@ export default {
       }
       if (
         ["/", "/index.html", "/work", "/work/", "/contact", "/contact/"].includes(path) ||
-        /^\/work\/[\w-]+$/.test(path)
+        /^\/(?:work|team)\/[\w%-]+$/.test(path)
       )
         return page(env, false, await ledger.current());
       throw new Failure(404);

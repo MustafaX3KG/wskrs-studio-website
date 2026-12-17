@@ -1,4 +1,5 @@
-import { draft } from "./preview";
+import archive from "./archive.json";
+import { draft, asset } from "./preview";
 import { Services } from "./Services";
 import { Team } from "./Team";
 import { Collaborations } from "./Collaborations";
@@ -57,10 +58,7 @@ function Intro() {
       </h2>
       <div className="intro-row">
         <small>↓&emsp;Based in {draft?.Contact[0]?.location ?? "Cairo, Egypt"}</small>
-        <p>
-          {about?.description ??
-            "WSKRS is a Cairo post-production studio. We work with filmmakers from the first assembly to the final cinema master."}
-        </p>
+        <p>{about?.description ?? archive.about}</p>
         <a className="ticket" href="#studio">
           Meet the team ↗
         </a>
@@ -86,6 +84,18 @@ function Work() {
           <WorkCard key={slug} slug={slug} />
         ))}
       </div>
+      <div className="sheet-title mt-16">
+        <h2>
+          Coming <em>soon</em>
+        </h2>
+      </div>
+      <div className="work-grid">
+        {Array.from(projectsBySlug.values())
+          .filter((p) => p.format === "Upcoming")
+          .map((p) => (
+            <WorkCard key={p.slug} slug={p.slug} />
+          ))}
+      </div>
     </section>
   );
 }
@@ -99,6 +109,18 @@ function Festivals() {
           On the <em>circuit</em>
         </h2>
         <small>Selections & awards&emsp;/&emsp;2020 — 2024</small>
+      </div>
+      <div className="festival-marks">
+        {archive.festivals.map((f) => (
+          <img
+            width="216"
+            height="98"
+            loading="lazy"
+            key={f.name}
+            alt={f.name}
+            src={asset(f.image)}
+          />
+        ))}
       </div>
       {[...awards].reverse().map((f, i) => {
         const p = projectsBySlug.get(f.slug)!;
@@ -131,6 +153,24 @@ export function Home() {
       <Team />
       <Collaborations />
       <Festivals />
+      <section className="sheet">
+        <div className="sheet-title">
+          <h2>
+            Studio <em>news</em>
+          </h2>
+          <a className="ticket" href="https://www.instagram.com/wskrsstudio/">
+            @wskrsstudio ↗
+          </a>
+        </div>
+        <div className="studio-news" data-lenis-prevent-horizontal>
+          {archive.posts.map((post) => (
+            <a href={post.url} key={post.url} target="_blank" rel="noreferrer">
+              <img loading="lazy" alt="" src={asset(post.image)} />
+              <span>{post.caption}</span>
+            </a>
+          ))}
+        </div>
+      </section>
     </>
   );
 }

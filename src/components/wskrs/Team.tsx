@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { team } from "./catalog";
 import { useState, useRef, useEffect } from "react";
 import { Chapter } from "./Chapter";
@@ -82,7 +83,7 @@ export function Team() {
           }
         }}
       >
-        {team.slice(first, last).map(({ name, role, photo, bio, founder }, offset) => {
+        {team.slice(first, last).map(({ name, role, photo, summary, slug, founder }, offset) => {
           const i = first + offset;
           const open = active === i;
           return (
@@ -94,7 +95,7 @@ export function Team() {
               }}
               onPointerLeave={() => setPreview(null)}
               onClick={(e) => {
-                if (open && pinned === null && !(e.target as HTMLElement).closest("button")) {
+                if (open && pinned === null && !(e.target as HTMLElement).closest("button,a")) {
                   setPinned(i);
                   setPreview(null);
                 }
@@ -141,7 +142,15 @@ export function Team() {
                 </button>
                 <small>{founder ? "Co-founder" : role}</small>
                 <h3>{name}</h3>
-                <p>{bio}</p>
+                <p>{summary}</p>
+                <Link
+                  className="portfolio-link"
+                  to="/team/$member"
+                  params={{ member: slug }}
+                  aria-label={`View ${name}’s portfolio`}
+                >
+                  View portfolio ↗
+                </Link>
               </div>
             </div>
           );

@@ -9,9 +9,9 @@ const extensions = {
   "image/gif": "gif",
 };
 
-export function clientFor({ url, key }) {
+export function clientFor({ url, key }, passwordLink = false) {
   if (!url || !key) return null;
-  return createClient(url, key, { auth: { persistSession: false, detectSessionInUrl: false } });
+  return createClient(url, key, { auth: { persistSession: false, detectSessionInUrl: passwordLink } });
 }
 
 export async function readDraft(client, initial) {

@@ -589,3 +589,62 @@ html.lenis {
     display: none;
   }
 }
+.festival-marks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 1rem;
+  margin: 2rem 0 4rem;
+  align-items: center;
+}
+.festival-marks img {
+  width: 100%;
+}
+.studio-news {
+  display: flex;
+  gap: 1.25rem;
+  overflow: auto;
+  scroll-snap-type: x proximity;
+  padding: 1.5rem 0;
+  scrollbar-color: var(--amber) transparent;
+}
+.studio-news a {
+  flex: 0 0 clamp(220px, 22vw, 430px);
+  scroll-snap-align: start;
+}
+.studio-news img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 12px;
+}
+.studio-news span {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-top: 1rem;
+}
+.studio-news a:hover span {
+  color: var(--amber);
+}
+.service-card > .service-examples {
+  border-top: 1px solid #ffffff30;
+  padding-top: min(1.5svh, 14px);
+  min-height: 0;
+  color: #f4c472;
+  font-size: clamp(11px, min(3.2vw, 1.75svh), 18px);
+  text-wrap: balance;
+}
+.service-card img {
+  min-height: 0;
+  object-fit: contain;
+}
+.service-card {
+  gap: min(1.2svh, 10px);
+}
+@media (max-height: 530px) {
+  .service-card > .service-examples {
+    font-size: 10px;
+    padding-top: 4px;
+  }
+}

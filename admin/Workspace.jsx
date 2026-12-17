@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
 import { clientFor, loadOrImport, bucket } from "./cloud.mjs";
-const client = clientFor(window.studioConfig);
+const linkType = new URLSearchParams(window.location.hash.slice(1)).get("type");
+const passwordLink = ["invite", "recovery"].includes(linkType) || /[#&]error=/.test(location.hash);
+const client = clientFor(window.studioConfig, passwordLink);
 export function Workspace({ children, initial }) {
   const [session, setSession] = useState(null),
     [error, fail] = useState(""),
@@ -18,15 +20,27 @@ export function Workspace({ children, initial }) {
   }, [file]);
   useEffect(() => {
     if (!client) return;
+    // Initialization can finish before React subscribes to PASSWORD_RECOVERY.
+    let mounted = true;
+    if (passwordLink) {
+      client.auth.getSession().then(({ data }) => {
+        if (!mounted) return;
+        history.replaceState(history.state, "", location.pathname + location.search);
+        if (data.session && ["invite", "recovery"].includes(linkType)) {
+          setMode("recovery");
+        } else {
+          setMode("reset");
+          fail("This link is invalid or expired. Request a new email and open the latest link.");
+        }
+      });
+    }
     const { data } = client.auth.onAuthStateChange((event) => {
       if (event === "SIGNED_OUT") setSession(null);
-      if (event === "PASSWORD_RECOVERY") {
-        setMode("recovery");
-        setNote("");
-        fail("");
-      }
     });
-    return () => data.subscription.unsubscribe();
+    return () => {
+      mounted = false;
+      data.subscription.unsubscribe();
+    };
   }, []);
   async function enter(event) {
     event.preventDefault();
@@ -215,7 +229,7 @@ export function Workspace({ children, initial }) {
           </fieldset>
           <p className="swap">
             <button type="button" onClick={() => setMode("reset")}>
-              Forgot password?
+              Set or reset password
             </button>
           </p>
           {error && <p role="alert">{error}</p>}

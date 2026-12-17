@@ -1,0 +1,576 @@
+{
+  "films": [
+    {
+      "title": "The Inevitable Journey to Find a Wedding Dress",
+      "slug": "the-inevitable-journey-to-find-a-wedding-dress",
+      "format": "Feature",
+      "year": "2024",
+      "image": "/assets/wskrs/archive/the-inevitable-journey-to-find-a-wedding-dress.webp",
+      "intro": "Warda’s frantic search for a wedding dress on the eve of the ceremony transforms into a journey of self-discovery, challenging her relationship with Cairo and her own identity.",
+      "contribution": "Editorial",
+      "credits": "Genre · Feature, Comedy, Drama\nRuntime · 1h 40m\nEditor · Sara Abdallah\nWriter · Jaylan Auf\nActors · Yasmin Raeis, Asmaa Galal, Ahmad Khaled Saleh",
+      "imdb": "https://www.imdb.com/title/tt33364781/",
+      "trailer": "https://youtu.be/padq8CnwyVk?si=KD6XI-FiZzGnHvET"
+    },
+    {
+      "title": "Madonna",
+      "slug": "madonna",
+      "format": "Short",
+      "year": "TBC",
+      "image": "/assets/wskrs/archive/madonna.webp",
+      "intro": "In Egypt, an iconic archaeological painting by an Italian artist is stolen, and the abbots deliberately conceal the crime to avoid scandal. This incident reignites an old conflict between Father Maurice and Father Francis, stemming from their differing views on life. Suspicion falls on Suad, the monastery’s chef, as her daughter urgently needs an unaffordable surgery, prompting Maurice to suspect her involvement.\n\nDespite the investigation leading nowhere, internal tensions escalate. Suspicion also lingers over Father Francis due to Suad’s daughter’s surgery needs.",
+      "contribution": "Editorial",
+      "credits": "Runtime · 15 min\nGenre · Drama, Thriller\nDirector · John Fareed Zaki\nActors · Abd El Aziz Makhyoun , Karim Kassem, Gerorge Sassine\nEditor · Sara Abdallah",
+      "imdb": "https://www.imdb.com/title/tt44895217/",
+      "trailer": "https://www.youtube.com/watch?v=XA4ihHBiLso"
+    },
+    {
+      "title": "The Matchmaker",
+      "slug": "the-matchmaker",
+      "format": "Feature",
+      "year": "TBC",
+      "image": "/assets/wskrs/archive/the-matchmaker.webp",
+      "intro": "When an office worker becomes powerfully infatuated with his beautiful intern, he follows her to a desert resort overrun with bizarre forces.",
+      "contribution": "Editorial",
+      "credits": "Runtime · 81 min\nGenre · Drama, Mystery, Thriller\nDirector · Abdulmohsen Aldhabaan\nActors · Husam AlHarthi, Asem Alawad, Reem AlHabib\nEditor · Sara Abdallah",
+      "imdb": "https://www.imdb.com/title/tt22497824/",
+      "trailer": "https://www.youtube.com/watch?v=d3klao3BCUw"
+    },
+    {
+      "title": "My Festival",
+      "slug": "my-festival",
+      "format": "Short",
+      "year": "TBC",
+      "image": "/assets/wskrs/archive/my-festival.webp",
+      "intro": "First day in a job could be intimidating, but for new comer cinema usher Fathi it is a whole new world. As a film buff he is eager to attend one of the big blockbusters but in stead he is stuck ‘chaperoning’ two young lovers who e…",
+      "contribution": "Editorial",
+      "credits": "Runtime · 8 min\nGenre · Short, Fantasy, Mystery\nDirector · Jaylan Auf\nWriter · Jaylan Auf\nActors · Mohamed Hatem, Mahmoud Younes\nEditor · Sara Abdallah",
+      "imdb": "https://www.imdb.com/title/tt9471822/",
+      "trailer": ""
+    },
+    {
+      "title": "The Ditch",
+      "slug": "the-ditch",
+      "format": "Short",
+      "year": "TBC",
+      "image": "/assets/wskrs/archive/the-ditch.webp",
+      "intro": "When the car stops in a remote wilderness by a large ditch, the game starts between two brothers who are stuck within their relationship, Ahmed, a method-actor who prepares for a new role, and Mohamed, the altruistic brother. A role-play game in which Ahmed is kidnapped and Mohamed plays the kidnapper. However, when the game goes beyond the limits of Mohamed, he tries to escape from the role of the aggressor, while Ahmed pushes his brother further until the whole situation reaches a point of no return.",
+      "contribution": "Editorial",
+      "credits": "Runtime · 15 min\nGenre · Short, Drama\nDirector · Amr Abed\nWriter · Amr Abed\nActors · Yousef Elrashidy, Sedky Sakhr\nEditor · Sara Abdallah",
+      "imdb": "https://www.imdb.com/title/tt15418392/",
+      "trailer": ""
+    },
+    {
+      "title": "In the Shadow of a Man",
+      "slug": "in-the-shadow-of-a-man",
+      "format": "Documentary",
+      "year": "2011",
+      "image": "/assets/wskrs/archive/in-the-shadow-of-a-man.webp",
+      "intro": "In the wake of the Egyptian revolution, four women speak of their fight for the future and what it means to be a woman in Egypt. In the Shadow of a Man weaves through their worlds as they tell us their stories of marriage, divorce, love and resistance, mirroring their lives with Egypt’s greater struggle for freedom and self-determination.",
+      "contribution": "Editorial",
+      "credits": "Runtime · 65 min\nGenre · Documentary, Drama\nDirector · Hanan Abdalla\nEditor · Sara Abdallah",
+      "imdb": "https://www.imdb.com/title/tt2235561/",
+      "trailer": "https://www.youtube.com/watch?v=29RIGhSd3pU",
+      "alternate": "/assets/wskrs/archive/in-the-shadow-of-a-man-alternate.webp"
+    },
+    {
+      "title": "Lift Like a Girl",
+      "slug": "lift-like-a-girl",
+      "format": "Documentary",
+      "year": "2020",
+      "image": "/assets/wskrs/archive/lift-like-a-girl.webp",
+      "intro": "From a scrappy, vacant-lot training site in Alexandria, Egypt to the Olympic Games, 14 year-old Zebiba (“raisin” in Arabic) stands at the precipice between childhood and weightlifting champion – guided only by her dedicated yet relentless coach, Captain Ramadan, and her own competitive edge. Can she make the leap?",
+      "contribution": "Editorial",
+      "credits": "Runtime · 92 min\nGenre · Documentary\nDirector · Mayye Zayed\nWriter · Mayye Zayed\nEditor · Sara Abdallah",
+      "imdb": "https://www.imdb.com/title/tt7240536/",
+      "trailer": "https://www.youtube.com/watch?v=kniTJrexyNM"
+    },
+    {
+      "title": "Spring Came on Laughing",
+      "slug": "spring-came-on-laughing",
+      "format": "Feature",
+      "year": "2024",
+      "image": "/assets/wskrs/archive/spring-came-on-laughing.webp",
+      "intro": "Four tales unfold during the Spring, a season notorious for its cruel nature, unearthing secrets, anger, sorrows, and hidden tears parmi seemingly joyful laughter.",
+      "contribution": "Editorial",
+      "credits": "Runtime · 90 min\nGenre · Drama\nDirector · Noha Adel\nWriter · Noha Adel\nActors · Sally Abdou, Carol Ackad, Passant Ahmed\nEditor · Sara Abdallah",
+      "imdb": "https://www.imdb.com/title/tt28538211/",
+      "trailer": "https://vimeo.com/1051492691",
+      "alternate": "/assets/wskrs/archive/spring-came-on-laughing-alternate.webp"
+    },
+    {
+      "title": "Leil Khargi",
+      "slug": "leil-khargi",
+      "format": "Feature",
+      "year": "TBC",
+      "image": "/assets/wskrs/archive/leil-khargi.webp",
+      "intro": "Three people had to live together for one night.",
+      "contribution": "Editorial",
+      "credits": "Runtime · 95 min\nGenre · Adventure, Biography, Drama\nDirector · Ahmad Abdalla\nWriter · Sherif el Alfy\nActors · Karim Kassem, Mona Hala, Sherief El Desouky\nEditor · Sara Abdallah",
+      "imdb": "https://www.imdb.com/title/tt8526164/",
+      "trailer": "https://www.youtube.com/watch?v=IseFT3tzz7Y"
+    },
+    {
+      "title": "Seif Tagreeby",
+      "slug": "seif-tagreeby",
+      "format": "Feature",
+      "year": "TBC",
+      "image": "/assets/wskrs/archive/seif-tagreeby.webp",
+      "intro": "“Experimental Summer” is a fantasy journey into the world of filmmaking, which follows Mahmoud and Zainab in their search of the original version of the first Egyptian independent film, Experimental Summer produced in the year 6220 of the Ancient Egyptian Calendar. All copies of the film were either destroyed or confiscated by the Government Film Agency, an institute that governs the production and distribution of any film at the time. And In response, Egyptian filmmakers created their own versions of the film all under the name “Experimental Summer”, in commemoration of the early independent filmmakers. The importance of “Experimental Summer” not only comes from it being the first independently produced film, but also because of its alternative and guerilla form of distribution. To fight the Government Film Agency the filmmakers screened the film in café’s, window shops and video clubs without any state permits. In their search the two friends find that twenty-three different versions existed, all of them shot in winter and following a girl hearing answering machine messages. But despite their journey they cannot confirm that the original version was shot in winter, but it can be assured it was produced before the invention of the answering machine. The search continued for many years, and while unaware of it, Mahmoud and Zainab are also making their version of “Experimental Summer”, in continuation of the legacy. The film is a tribute, a fantasy, a creative homage to the independent filmmakers in a state where the production and distribution of films is controlled and censored by the government Film Agency.",
+      "contribution": "Editorial",
+      "credits": "Runtime · 69 min\nGenre · Drama\nDirector · Mahmoud Lotfy\nWriter · Mahmoud Lotfy\nActors · Mahmoud Eissa, Essam Esmail, Tamer Hamid\nEditor · Adham Yehia",
+      "imdb": "https://www.imdb.com/title/tt6482130/",
+      "trailer": "https://www.youtube.com/watch?v=rIE6SZOoftY"
+    },
+    {
+      "title": "Turning Ten",
+      "slug": "turning-ten",
+      "format": "Short",
+      "year": "TBC",
+      "image": "/assets/wskrs/archive/turning-ten.webp",
+      "intro": "A ten minute wait in a medical clinic forces a young mother and her daughter to collude together at a pivotal point in time that will shape both their lives together.",
+      "contribution": "Editorial",
+      "credits": "Genre · Short, Drama\nRuntime · 13 min\nEditor · Sara Abdallah\nWriter · Jaylan Auf\nActors · Sarah Abdulrahman, Sedky Sakhr, Mariam Tamer",
+      "imdb": "https://www.imdb.com/title/tt9471824/",
+      "trailer": "https://vimeo.com/510207917"
+    },
+    {
+      "title": "Hani",
+      "slug": "hani",
+      "format": "Feature",
+      "year": "TBC",
+      "image": "/assets/wskrs/archive/hani.webp",
+      "intro": "After two years of Hani’s disappearance in 1998, Sahar finds his private video tapes and decides to watch them to get to know more about him and their relationship as the search continues.",
+      "contribution": "Editorial",
+      "credits": "Editor · Adham Yehia\nRuntime · 61 min\nDirector · Mohamed Allam\nWriter · AbdelRahman Denewer",
+      "imdb": "https://www.imdb.com/title/tt33332561/",
+      "trailer": ""
+    },
+    {
+      "title": "Intact",
+      "slug": "intact",
+      "format": "Short",
+      "year": "TBC",
+      "image": "/assets/wskrs/archive/intact.webp",
+      "intro": "A closed society always make us break its rules",
+      "contribution": "Editorial",
+      "credits": "Genre · Short, Drama\nRuntime · 10 min\nEditor · Adham Yehia\nWriter · Ehab Abdo\nActors · Bassam Abdallah, Batool Elhadad, Nagham Saleh",
+      "imdb": "https://www.imdb.com/title/tt4962662/",
+      "trailer": ""
+    },
+    {
+      "title": "Memento Mare",
+      "slug": "memento-mare",
+      "format": "Short",
+      "year": "TBC",
+      "image": "/assets/wskrs/archive/memento-mare.webp",
+      "intro": "A young man happens upon a matriarch in an abandoned building. She recites poems of a sea unknown. The matriarch teaches the young man her stories, igniting his imagination. According to her, only stories can overcome oblivion. To…",
+      "contribution": "Editorial",
+      "credits": "Editor · Adham Yehia\nRuntime · 11 min\nDirector · Hala Elkoussy\nActors · Menha Batraoui, Ahmed Malek",
+      "imdb": "https://www.imdb.com/title/tt16371462/",
+      "trailer": "https://www.youtube.com/watch?v=SryVY2l6yYM"
+    },
+    {
+      "title": "East of Noon",
+      "slug": "east-of-noon",
+      "format": "Feature",
+      "year": "2024",
+      "image": "/assets/wskrs/archive/east-of-noon.webp",
+      "intro": "A fable about musician Abdo, who rebels against his elders, seeking freedom through his art in a confined world outside of time.",
+      "contribution": "Editorial",
+      "credits": "Genre · Comedy, Drama\nRuntime · 109 min\nDirector · Hala Elkoussy\nWriter · Hala Elkoussy\nActors · Menha Batraoui, Ahmed Kamal, Omar Rozek\nEditor · Adham Yehia",
+      "imdb": "https://www.imdb.com/title/tt27907999/",
+      "trailer": "",
+      "alternate": "/assets/wskrs/archive/east-of-noon-alternate.webp"
+    },
+    {
+      "title": "Decor",
+      "slug": "decor",
+      "format": "Feature",
+      "year": "2014",
+      "image": "/assets/wskrs/archive/decor.webp",
+      "intro": "This unique black and white film is a psychological drama about an Egyptian production designer named Maha. The film takes an unnerving turn when she finds herself transported into a completely different persona-a married housewife. This original piece remarkably captures the loneliness faced by some sufferers of mental illness, as well as the challenges faced by their loved ones. Filmmaker Ahmad Abdalla (Rags and Tatters, LFF 2013) fashions a beautiful tribute to the golden era of 1940s and 1950s Egyptian cinema. Abdalla shows plenty of aesthetic invention that has rightly seen him hailed as the leader of the critically acclaimed new independent Egyptian cinema.",
+      "contribution": "Editorial",
+      "credits": "Genre · Drama\nRuntime · 105 min\nDirector · Ahmad Abdalla\nWriter · Mohamed Diab, Sheren Diab\nActors · Kal Naga, Maged El-Kidwani, Houria Farghally\nEditor · Sara Abdallah",
+      "imdb": "https://www.imdb.com/title/tt3394564/",
+      "trailer": "https://www.youtube.com/watch?v=Cq88Zmfkjww",
+      "alternate": "/assets/wskrs/archive/decor-alternate.webp"
+    },
+    {
+      "title": "Qafla",
+      "slug": "qafla",
+      "format": "Short",
+      "year": "TBC",
+      "image": "/assets/wskrs/archive/qafla.webp",
+      "intro": "The film takes place at dawn on the eve of Eid, in a residential building where a family faces a sudden health crisis as their grandfather falls gravely ill. The male members of the family leave urgently to find a doctor but do no…",
+      "contribution": "Editorial",
+      "credits": "Genre · Short, Drama\nEditor · Sara Abdallah\nDirector · Ahmed El Zoghby\nWriter · Ahmed El Zoghby\nActors · Gihan El Shamashergy, Malek Emad, Yara Gubran",
+      "imdb": "https://www.imdb.com/title/tt35769644/",
+      "trailer": "https://www.youtube.com/watch?v=YTCaruQE2e8",
+      "alternate": "/assets/wskrs/archive/qafla-alternate.webp"
+    },
+    {
+      "title": "2 Talaat Harb",
+      "slug": "2-talaat-harb",
+      "format": "Feature",
+      "year": "TBC",
+      "image": "/assets/wskrs/archive/2-talaat-harb.webp",
+      "intro": "Four stories take place in a furnished apartment that we follow through the doorman and his family who live on top of the building in a miserable room. In the first story, a doctor tries to treat a figure with a political position…",
+      "contribution": "Editorial",
+      "credits": "Genre · Drama\nRuntime · 115 min\nEditor · Sara Abdallah\nWriter · Mohsen Alam El Din, Henzada Fekry\nActors · Samir Sabri, Mahmoud Qabeil, Abeer Sabry",
+      "imdb": "https://www.imdb.com/title/tt22393194",
+      "trailer": "https://www.youtube.com/watch?v=0obiOBUy2pU"
+    },
+    {
+      "title": "One More Show",
+      "slug": "one-more-show",
+      "format": "Documentary",
+      "year": "TBC",
+      "image": "/assets/wskrs/archive/one-more-show.webp",
+      "intro": "In war-torn Gaza, a brave circus group brings moments of joy to local children, showcasing the power of art and human spirit to shine even in the darkest times.",
+      "contribution": "Editorial",
+      "credits": "Genre · Documentary\nDirector · Ahmed Al Danaf, Mai Saad\nEditor · Adham Yehia",
+      "imdb": "https://www.imdb.com/title/tt38933379/",
+      "trailer": "https://www.youtube.com/watch?v=67VpdaGBUnw",
+      "alternate": "/assets/wskrs/archive/one-more-show-alternate.webp"
+    },
+    {
+      "title": "The Man Who Swallowed the Radio",
+      "slug": "the-man-who-swallowed-the-radio",
+      "format": "Short",
+      "year": "2020",
+      "image": "/assets/wskrs/archive/the-man-who-swallowed-the-radio.webp",
+      "intro": "A medical mistake results in severe danger when a precious radio falls inside a patient’s stomach.",
+      "contribution": "Editorial",
+      "credits": "Type · movie\nYear · 2020\nReleased · 08 Oct 2020\nGenre · Short, Comedy\nDirector · Yasser Shafiey\nWriter · Yasser Shafiey\nLanguage · Arabic\nCountry · Egypt\nEditor · Sara Abdallah",
+      "imdb": "https://www.imdb.com/title/tt31452202/",
+      "trailer": "https://www.youtube.com/watch?v=vwUyMNgBFIU"
+    },
+    {
+      "title": "19B",
+      "slug": "19b",
+      "format": "Feature",
+      "year": "2022",
+      "image": "/assets/wskrs/archive/19b.webp",
+      "intro": "in an abandoned villa in a once-refined neighborhood, an old guard has been living since the 1960s. when suddenly, this world is turned upside down by an overzealous young man forcing him to face his fears, his past.",
+      "contribution": "Editorial",
+      "credits": "Genre · Drama\nRuntime · 90 min\nDirector · Ahmad Abdalla\nProducer · Film Clinic\nEditor · Sara Abdallah\nWriter · Ahmad Abdalla\nActors · Sayed Ragab, Nahed El Sebaï, Ahmad Khaled Saleh",
+      "imdb": "https://www.imdb.com/title/tt23148648/",
+      "trailer": "https://www.youtube.com/watch?v=2yQFjRJEAU0"
+    },
+    {
+      "title": "J’ai le Cafard (Bint Werdan)",
+      "slug": "jai-le-cafard",
+      "format": "Short",
+      "year": "TBC",
+      "image": "/assets/wskrs/archive/jai-le-cafard.webp",
+      "intro": "A woman with depression struggles to keep up appearances in front of her chirpy and driven office colleagues. An encounter with a dying cockroach in the office toilet develops into an absurd friendship, becoming the comforting companion she needs until she realizes its destructive effects on her life.",
+      "contribution": "Editorial",
+      "credits": "Genre · Short, Comedy, Drama\nRuntime · 14 min\nEditor · Sara Abdallah\nWriter · Maysaa Almumin\nActors · Enas El Fallal, Sedky Sakhr, Sandy Sawiris",
+      "imdb": "https://www.imdb.com/title/tt13672670/",
+      "trailer": "https://www.youtube.com/watch?v=mtjd0uXg0wM"
+    },
+    {
+      "title": "BerleeN_",
+      "slug": "berleen",
+      "format": "Upcoming",
+      "year": "TBC",
+      "image": "/assets/wskrs/archive/berleen.webp",
+      "intro": "In Berlin, Maha is mistaken for a dead woman, Hana’s camera reveals alternate realities, and Hassan hears voices from trash cans as he pursues vengeance for his brother’s death. The lives of three Arab immigrants intertwine as they seek new beginnings. One Long Day in the lives of three Arabs from different countries, social classes, culture and background sharing the experience of creating a new life in Berlin. Their lives intertwine as they navigate their individual paths. May, a Syrian cooking influencer who moved recently to Berlin, encounters a mysterious man who mistakes her for someone else called Razan who died 10 years ago in Aleppo. Hana, a divorced young Egyptian woman, discovers a peculiar vintage camera with a glitch that shows glimpses of alternate realities, the same day of her ex’s wedding in Cairo. Hassan, an Iraqi waiter finds himself captivated and concerned by the peculiar music emanating from trash cans, needs a gun to protect himself while searching for a Turkish human trafficker and faces threats from Turkish and Lebanese gangs.",
+      "contribution": "Editorial",
+      "credits": "Type · movie\nDirector · Ahmad Abdalla\nEditor · Sara Abdallah\nWriter · Ahmad Abdalla\nActors · Menna Shalabi, Yousra El Lozy",
+      "imdb": "https://www.imdb.com/title/tt34588603/",
+      "trailer": ""
+    },
+    {
+      "title": "May It All End Well",
+      "slug": "may-it-ends-well",
+      "format": "Upcoming",
+      "year": "TBC",
+      "image": "/assets/wskrs/archive/may-it-ends-well.webp",
+      "intro": "",
+      "contribution": "Editorial",
+      "credits": "Editor · Wskrs Studio",
+      "imdb": "",
+      "trailer": ""
+    },
+    {
+      "title": "My Dream To Fly",
+      "slug": "my-dream-to-fly",
+      "format": "Upcoming",
+      "year": "TBC",
+      "image": "/assets/wskrs/archive/my-dream-to-fly.webp",
+      "intro": "",
+      "contribution": "Editorial",
+      "credits": "Editor · Sara Abdallah",
+      "imdb": "",
+      "trailer": ""
+    }
+  ],
+  "team": [
+    {
+      "name": "Sara Abdallah",
+      "role": "Lead Editor / Post Producer",
+      "bio": "Sara Abdallah is an Egyptian film editor known for her work across both fiction and documentary cinema. She began her career with In the Shadow of a Man (2011), which premiered at the Berlin Film Festival in 2012. Since then, she has edited numerous acclaimed films, including Decor (2014), Exterior/Night, 19B, Lift Like a Girl, and The Matchmaker. Her recent projects include The Inevitable Journey to Find a Wedding Dress (2024), which premiered at El Gouna Film Festival, and Spring Came on Laughing (2024), which won three awards at the Cairo International Film Festival.",
+      "photo": "/assets/wskrs/archive/team-0.webp",
+      "founder": true
+    },
+    {
+      "name": "Adham Yehia",
+      "role": "Editing Lead",
+      "bio": "Adham Yehia is a Cairo-based filmmaker and editor whose work spans fiction, documentary, and experimental cinema. Active since 2012, he is best known for editing East of Noon (Cannes 2024), Memento Mare (2022), and Hani (2021). His earlier projects include Experimental Summer (Berlin Film Festival, Forum Expanded) and Batool (2014). As a director and writer, he has made several short films, including What We Don’t See (2022), and developed his first feature project, Not a Happy Background (2015–2018). With experience in editing, directing, and scriptwriting, Yehia’s work reflects a strong foundation in independent and experimental filmmaking.",
+      "photo": "/assets/wskrs/archive/team-1.webp",
+      "founder": true
+    },
+    {
+      "name": "Ayman Shabrawy",
+      "role": "Creative Director",
+      "bio": "Ayman is a multidisciplinary artist and founder of 3KG MENA and Conetent, both specializing in advertising and content production. With a background in design, creative direction, and filmmaking, he began his career collaborating with BBC, Universal Sports, and various independent films. Over the past decade, Ayman has built a diverse portfolio spanning animation, VFX, advertising, and creative production. His work reflects a seamless blend of storytelling and design, marked by precision, emotional depth, and a relentless pursuit of creative excellence.",
+      "photo": "/assets/wskrs/archive/team-2.webp",
+      "founder": true
+    },
+    {
+      "name": "Zeina Belasy",
+      "role": "Editor",
+      "bio": "Zeina Belasy is an Egyptian filmmaker working across fiction, documentary, video art, and web series, taking on roles including directing, producing, shooting, and editing. Her films have screened at regional women’s and feminist festivals, with Sharbat (2024) winning the Audience Award at the two.five competition.",
+      "photo": "/assets/wskrs/archive/team-3.webp",
+      "founder": false
+    },
+    {
+      "name": "Alaa Ehab",
+      "role": "Editor",
+      "bio": "Alaa Ehab is a Mass Communication graduate and visual artist specializing in film and visual storytelling. With professional experience in creative direction and video editing, she has contributed to advertising campaigns, theatre productions, and branded content projects. Alaa has also worked as an assistant editor on films, refining her craft within collaborative cinematic environments. Alongside commercial work, she develops independent experimental projects, continuously expanding her voice as a filmmaker and visual storyteller.",
+      "photo": "/assets/wskrs/archive/team-4.webp",
+      "founder": false
+    }
+  ],
+  "about": "WSKRS is a full service post-production house founded by Sara Abdallah, Adham Yehia, and Ayman Shabrawy. We bring your vision to life from the first cut to the final frame. Handling editing, coloring, VFX, GFX, sound mixing, mastering, and DCP creation all under one roof. With a blend of technical expertise and creative precision, we ensure every project is crafted to perfection.",
+  "collaborators": [
+    "Ahmed Ali AKA ‘Magic’ is a seasoned colorist with 10+ years of experience across commercials, music videos, short films, and feature films. His work includes Cannes-recognized projects and cinema-grade workflows. WSKRS collaborators transform raw footage into a refined visual experience, enhancing the material and giving it a distinct look and personality that fits the film. The process covers color correction, grading, skin tone refinement, look development, and shot matching for a cohesive final result.",
+    "Micheal Youssef is an Egyptian film editor working across documentary and independent cinema, trained at the Jesuit Film School in Cairo. His films, including Mother of the Unborn and Roshmia, have screened at major festivals like IDFA, Rotterdam, and Sheffield DocFest.",
+    "Moustafa Shaaban is an Egyptian sound designer and production sound mixer whose work spans major festivals including Cannes and Berlin, with credits such as Soad (2021), The Brink of Dreams (2024), In the Last Days of the City (2016), and One More Show (2025), a Cairo International Film Festival winner edited at WSKRS. Sound: WSKRS collaborators deliver end-to-end sound design, creating and blending sound effects, foley, and ambient layers to elevate each scene. Dialogue is refined and balanced for clarity, then all audio elements are mixed into a seamless, immersive final track, tailored for optimal playback across all platforms, from stereo to 5.1 sound."
+  ],
+  "festivals": [
+    {
+      "name": "BFF",
+      "image": "/assets/wskrs/archive/festival-78.webp"
+    },
+    {
+      "name": "CFF",
+      "image": "/assets/wskrs/archive/festival-79.webp"
+    },
+    {
+      "name": "GFF",
+      "image": "/assets/wskrs/archive/festival-80.webp"
+    },
+    {
+      "name": "clermont",
+      "image": "/assets/wskrs/archive/festival-81.webp"
+    },
+    {
+      "name": "jcc",
+      "image": "/assets/wskrs/archive/festival-82.webp"
+    },
+    {
+      "name": "BFI",
+      "image": "/assets/wskrs/archive/festival-83.webp"
+    },
+    {
+      "name": "ADFF",
+      "image": "/assets/wskrs/archive/festival-84.webp"
+    },
+    {
+      "name": "MAFF",
+      "image": "/assets/wskrs/archive/festival-85.webp"
+    },
+    {
+      "name": "CIFF",
+      "image": "/assets/wskrs/archive/festival-86.webp"
+    }
+  ],
+  "posts": [
+    {
+      "url": "https://www.instagram.com/reel/DgIo0vNxruA/",
+      "caption": "That's a conclusion to Ahmad Abdalla's BerleeN_ journey at Cairo International Film Festival @cairofilms .\n\nThank you for an extraordinary experience, and to the audiences who embraced our vision.\n\n#ciffawards #ciff #ahmadabdullah",
+      "image": "/assets/wskrs/archive/post-0.webp"
+    },
+    {
+      "url": "https://www.instagram.com/p/DgArFYWCBht/",
+      "caption": "​A moment of celebration for Ahmad Abdalla’s BerleeN winning the Youssef Cherif Rizkallah Audience Award\n\n​Director & Writer: Ahmad Abdalla @ahmada2\nActor: Hayder Helo @helohayder\nEditor: Our very own Sara Abdalla @sara3abdalla\n\nThe film is ​produced by @seerafilms & @filmclinic\n\nCo-produced by @wskrsstudio, @redseafilm, Heidelberg Partners, @mennashalaby, @yosraellozyofficial, @helohayder, and @mmdhatem\n\n​#cairofilmfestival #ciffawards #berleen",
+      "image": "/assets/wskrs/archive/post-1.webp"
+    },
+    {
+      "url": "https://www.instagram.com/reel/Df7cS1dP6t3/",
+      "caption": "​We caught up with BerleeN's crew at its Cairo International Film Festival @cairofilms premiere: Director & Writer Ahmad Abdalla @ahmada2, Producer Kesmat El Sayed @kesmatelsayed, and DOP Mostafa Sheshtawy @msheshtawy_\n\nThe film is produced by @seerafilms & @filmclinic.\n\nCo-produced by @wskrsstudio, @redseafilm, Heidelberg Partners, @mennashalaby, @yosraellozyofficial, @helohayder, and @mmdhatem.\n\nThe film stars: @mennashalaby - @yosraellozyoffical - @helohayder - @mmdhatem - @fodiamelodia - @gehadhossameldin - @galeleooo - @kell_el",
+      "image": "/assets/wskrs/archive/post-2.webp"
+    },
+    {
+      "url": "https://www.instagram.com/reel/Df43iMlPfHH/",
+      "caption": "A recap of memorable moments with the cast & crew of BerleeN_ at its premiere at the Cairo International Film Festival @cairofilms.\n\nThe cast: @mennashalaby - @yosraellozyoffical - @helohayder - @mmdhatem - @fodiamelodia - @gehadhossameldin - @galeleooo - @kell_el \n\nProduced by @seerafilms and @filmclinic.\nCo-produced by @wskrsstudio, @redseafilm, Heidelberg Partners, @mennashalaby, @yosraellozyofficial, @helohayder, and @mmdhatem.\n\nWritten & Directed by:@ahmada2\n1st AD: @marwan7arb - @mariammekiwi\n2nd AD: @nadeemoag\n3rd AD: @hazemsale28 - Rahman Yasari - Shehab Gamal - Sara Hatem\n\nDOP: @msheshtawy_\nCamera Team:\n2nd Camera Operator: @omarzaki\n1st AC: @karim_berlin - @maxsiemund\n2nd AC:@zeneiny - @annacrylicfilms\nScript Supervisor: @ahmedaomarr\n\nProducers: @mohefzy - @kesmatelsayed\nExecutive Producer: @yassou____\nCreative Producer: @_maisaad_\nLine Producer: @doakland\nPre-production Line Producer: Nancy Sabbagh\nProduction & Set managers: @adamelnabli - Pietro Venier\nProduction Coordinator: @ahmedsherin95\n\nMake-up: Rama Alrached @rama_alrached_official\nSet Designer: Amer Okdeh @amer.okdeh\nSet Design Assistant: @ann.a.es\nSalam AlHassan @salamalhassan\nCostume Designer: @nadaadelt\nCostume Design Assistant: @linda.karok\nHussein Zaki @hhhh.zhhs\n\nWSKRS Team:\nEditor & Post-Producer : @sara3abdalla\nVFX: @lotfywithatwist - @emergent_phenomena\nAssistant Editors: @mayarattia - @Kenzakazouz\n\nColoring Studio: @11th.film\nColorist: @magicolors__\nAssistant Colorist: @yousefabuelmaty\n\nProduction Sound Mixer: @shadifg\nAssistant Sound Mixer: @jonideges\nSound Designer: @mohamedsalah_sd\nMusic Score: @amirnkhalaf\n\nDistribution: @filmclinicid - @arabiapictures\n\nSupported by:  @egyptair - @rosalux_northafrica",
+      "image": "/assets/wskrs/archive/post-3.webp"
+    },
+    {
+      "url": "https://www.instagram.com/p/Df0WYvEke1F/",
+      "caption": "Little red carpet moments at the Cairo International Film Festival @cairofilms for the premiere of Ahmed Abdalla’s @ahmada2 BerleeN_ .\n\nThe cast: @mennashalaby - @yosraellozyoffical - @helohayder - @mmdhatem - @fodiamelodia - @gehadhossameldin - @galeleooo - @kell_el \n\nProduced by @seerafilms and @filmclinic.\nCo-produced by @wskrsstudio, @redseafilm, Heidelberg Partners, @mennashalaby, @yosraellozyofficial, @helohayder, and @mmdhatem.\n\nWritten & Directed by:@ahmada2\n1st AD: @marwan7arb - @mariammekiwi\n2nd AD: @nadeemoag\n3rd AD: @hazemsale28 - Rahman Yasari - Shehab Gamal - Sara Hatem\n\nDOP: @msheshtawy_\nCamera Team:\n2nd Camera Operator: @omarzaki\n1st AC: @karim_berlin - @maxsiemund\n2nd AC:@zeneiny - @annacrylicfilms\nScript Supervisor: @ahmedaomarr\n\nProducers: @mohefzy - @kesmatelsayed\nExecutive Producer: @yassou____\nCreative Producer: @_maisaad_\nLine Producer: @doakland\nPre-production Line Producer: Nancy Sabbagh\nProduction & Set managers: @adamelnabli - Pietro Venier\nProduction Coordinator: @ahmedsherin95\n\nMake-up: Rama Alrached @rama_alrached_official\nSet Designer: Amer Okdeh @amer.okdeh\nSet Design Assistant: @ann.a.es\nSalam AlHassan @salamalhassan\nCostume Designer: @nadaadelt\nCostume Design Assistant: @linda.karok\nHussein Zaki @hhhh.zhhs\n\nWSKRS Team:\nEditor & Post-Producer : @sara3abdalla\nVFX: @lotfywithatwist - @emergent_phenomena\nAssistant Editors: @mayarattia - @Kenzakazouz\n\nColoring Studio: @11th.film\nColorist: @magicolors__\nAssistant Colorist: @yousefabuelmaty\n\nProduction Sound Mixer: @shadifg\nAssistant Sound Mixer: @jonideges\nSound Designer: @mohamedsalah_sd\nMusic Score: @amirnkhalaf\n\nDistribution: @filmclinicid - @arabiapictures\n\nSupported by:  @egyptair - @rosalux_northafrica",
+      "image": "/assets/wskrs/archive/post-4.webp"
+    },
+    {
+      "url": "https://www.instagram.com/p/DffQNJToUD5/",
+      "caption": "Ahmad Abdalla’s latest film, “BerleeN_”, takes us to Berlin, where the lives of three Arab immigrants cross paths as they search for new beginnings.\n\n“BerleeN_” premieres at the Cairo International Film Festival CIFF @cairofilms, at the Grand Hall, on Friday, November 13th, at 7 PM.\n\nThe film stars @mennashalaby - @yosraellozyoffical - @helohayder - @mmdhatem - @fodiamelodia - @gehadhossameldin\n@galeleooo\n\nProduced by @seerafilms and @filmclinic.\nCo-produced by @wskrsstudio, @redseafilm, Heidelberg Partners, @mennashalaby, @yosraellozyofficial, @helohayder, and @mmdhatem.",
+      "image": "/assets/wskrs/archive/post-5.webp"
+    },
+    {
+      "url": "https://www.instagram.com/p/DfZ99-6iBIr/",
+      "caption": "We're proud to have been a part of shaping the inspiring story of free Gaza Circus @free.gaza.circus and it’s amazing artists in “One More Show” . Catch its screenings at Zawya Cinema @zawyacinema\nDirected by: Mai Saad @_maisaad_ - Ahmed El Danaf @ahmed_al_danaf \nDOP: Ahmed El Danaf @ahmed_al_danaf - Yousef Mashharawi @yousefmashharawi - Mahmoud Al Mashharawi @mahmoud_mashharawi \n\nProducers: Baho Bakhsh @bahobakhsh - Safi Eldin Mahmoud @safei_redstar\nCo-Producers: Film Clinic @filmclinic - Mohmed Hefzy @mohefzy \nExecutive Producer:  Red Star @redstaregypt - Ahmed Nouh @ahmednouh2020 - Film Clinic’s Jessica Khoury @yassou____ \nProduction coordinator : Amina Allam @amina_allam \n\nWSKRS Team:\nEditor : Sara Abdallah @sara3abdalla\n\nColorist: Ahmed Abuelfadl @abuelfadl.is.ahmed \n\nSound Mix & Design: Moustafa Shaaban Abdelhamid @moustafashaabanabdelhamed \n\nDistribution: FCID @filmclinicid",
+      "image": "/assets/wskrs/archive/post-6.webp"
+    },
+    {
+      "url": "https://www.instagram.com/p/DfFs5l-AHed/",
+      "caption": "We’re happy to announce that “One More Show” will be screening at Zawya @zawyacinema tomorrow on Friday 30th at 7 PM, followed by a Q&A moderated by Soleil Gharbieh @soleil.gharbieh \n\nOne more show is a feature documentary. Amidst the devastation of the genocide carried by Israel in Gaza, a group of circus performers refuse to let despair take center stage. One More Show  follows The Free Gaza troupe; Youssef, Batout, Ismail, Mohamed and Just, after being displaced from northern to southern Gaza , as they turn their craft into an act of defiance, resilience, and hope. As death hovers in the background, the troupe performs for children in shelters and on the streets, offering moments of joy in the darkest of times.\n\nDirected by: Mai Saad @_maisaad_ - Ahmed El Danaf @ahmed_al_danaf \nDOP: Ahmed El Danaf @ahmed_al_danaf - Yousef Mashharawi @yousefmashharawi - Mahmoud Al Mashharawi @mahmoud_mashharawi \n\nProducers: Baho Bakhsh @bahobakhsh - Safi Eldin Mahmoud @safei_redstar\nCo-Producers: Film Clinic @filmclinic - Mohmed Hefzy @mohefzy \nExecutive Producer:  Red Star @redstaregypt - Ahmed Nouh @ahmednouh2020 - Film Clinic’s Jessica Khoury @yassou____ \nProduction coordinator : Amina Allam @amina_allam \n\nWSKRS Team:\nEditor : Sara Abdallah @sara3abdalla\n\nColorist: Ahmed Abuelfadl @abuelfadl.is.ahmed \n\nSound Mix & Design: Moustafa Shaaban Abdelhamid @moustafashaabanabdelhamed \n\nDistribution: FCID @filmclinicid \n\nTrailer: Dalia El Sayed Sadiq @daliasadiq \n\nPoster Design: George Azmy @georgeazmy",
+      "image": "/assets/wskrs/archive/post-7.webp"
+    },
+    {
+      "url": "https://www.instagram.com/p/DeZ_8WWEQVZ/",
+      "caption": "We are pleased to announce that Ahmad Abdalla’s latest film “BerleeN_” will premiere as part of the International Competition at Cairo International Film Festival. \n\n\"BerleeN_\" is produced by @seerafilms and @filmclinic and coproduced by WSKRS @wskrsstudio\n\nThe film stars @mennashalaby - @yosraellozyoffical - @helohayder - @mmdhatem - @fodiamelodia - @gehadhossameldin\n@galeleooo\n\nWritten & Directed by: Ahmad Abdalla @ahmada2\n1st AD: @marwan7arb - @mariammekiwi \n2nd AD: @nadeemoag \n3rd AD: @hazemsale28 - Rahman Yasari - Shehab Gamal - Sara Hatem\n\nDOP: Mostafa El Sheshtawy @msheshtawy_\nCamera Team:\n2nd Camera Operator: @omarzaki \n1st AC: @karim_berlin - @maxsiemund \n2nd AC: Dina El-Zeneiny @zeneiny - Anna-Lena Preuss @annacrylicfilms\nScript Supervisor: @ahmedaomarr \n\nProducers: Mohmed Hefzy @mohefzy - Kesmat El Sayed @kesmatelsayed\nExecutive Producer: Jessica Khoury @yassou____ \nCreative Producer: Mai Saad @_maisaad_\nLine Producer: Daniel Haingartner @doakland\nPre-production Line Producer: Nancy Sabbagh nancysabbagh \nProduction & Set managers: Adam El Nabil @adamelnabli - Pietro Venier \nProduction Coordinator: @ahmedsherin95\n\nMake-up: Rama Alrached @rama_alrached_official \nSet Designer: Amer Okdeh @amer.okdeh \nSet Design Assistant: Anna Eskandar @ann.a.es\nSalam AlHassan @salamalhassan \nCostume Designer: Nada Adel @nadaadelt \nCostume Design Assistant: Linda Karok @linda.karok \nHussein Zaki @hhhh.zhhs \n\nCo-Producers : Red Sea Film Fund @redseafilm - @wskrsstudio -  Heidelberg Partners - @mennashalaby - @yosraellozyofficial - @helohayder - @mmdhatem \n\nWSKRS Team:\nEditor & Post-Producer : Sara Abdallah @sara3abdalla\nVFX: Mohamed Osama Lotfy @lotfywithatwist - Sheihab El Din @emergent_phenomena\nAssistant Editors: Mayar Attia @mayarattia - Kenz @Kenzakazouz \n\nColoring Studio: @11th.film \nColorist: @magicolors__ \nAssistant Colorist: @yousefabuelmaty \n\nProduction Sound Mixer: Shady Farid @shadifg\nAssistant Sound Mixer: Jonathan Lubasch @jonideges \nSound Designer: @mohamedsalah_sd \nMusic Score: @amirnkhalaf \n\nDistribution: FCID @filmclinicid - APG @arabiapictures \n\nSupported by:  @egyptair - @rosalux_northafrica",
+      "image": "/assets/wskrs/archive/post-8.webp"
+    },
+    {
+      "url": "https://www.instagram.com/p/DZpr1onI1lV/",
+      "caption": "WSKRS would love to congratulate the filmmakers of “One More Show - ضايل عنا عرض”\n\n“One More Show - ضايل عنا عرض” has won the Golden Hawk Award for Documentary Feature Film @rotterdamarabfilmfestival \n\nDirected by: @_maisaad_ @ahmed_al_danaf \nProduced by: @redstaregypt @safei_redstar @bahobakhsh @filmclinic \nEdited by: WSKRS, @sara3abdalla",
+      "image": "/assets/wskrs/archive/post-9.webp"
+    },
+    {
+      "url": "https://www.instagram.com/p/DYkQRPsiMHF/",
+      "caption": "WSKRS is proud to announce that we will be joining this year’s Post-Production In-Kind Grant Sponsors for @manassatfilmfest \n\nWSKRS will be providing access to post-production facilities & an editing consultant.\n\nThe Festival takes place from May 20 till May 23 in Downtown Cairo. \n\n​يفخر استوديو WSKRS بالإعلان عن انضمامه لرعاة المنح العينية لمرحلة ما بعد الإنتاج في الدورة الحالية من @manassatfilmfest \n\n​سيوفر WSKRS إمكانية استخدام مساحات أعمال ما بعد الإنتاج، بالإضافة إلى توفير استشارات فنية في المونتاج.\n\n​تُقام فعاليات المهرجان من 20 إلى 23 مايو بوسط البلد، القاهرة",
+      "image": "/assets/wskrs/archive/post-10.webp"
+    },
+    {
+      "url": "https://www.instagram.com/p/DX94BLtoP4L/",
+      "caption": "What a special night at the Egyptian Catholic Center Cinema Festival.\nProud of our lead editor, @sara3abdalla  for taking home the Best Editing award.\nBig wins for @springcameonlaughing including awards from Best Film.\nSpecial Mention for Producer  @kawthar_younis & Ahmed Youssef\nSpecial Mention for Sound Engineer Ahmed Abou El Saad\nSpecial Mention for Best Camera man @ali.rozik \nBest Production Design @salma_taimour \nBest Supporting Actress @carolackad \nBest Supporting Actor Dr. Mokhtar Younis \nBest Actress @rehab.anan \nBest Director & Best screenwriter @nohaadel75 \nدخل_الربيع_يضحك #springcameonlaughing #المركز_الكاثوليكي_المصري_للسينما#",
+      "image": "/assets/wskrs/archive/post-11.webp"
+    },
+    {
+      "url": "https://www.instagram.com/p/DWUJWOwiMgT/",
+      "caption": "Proud to have collaborated with this incredible cast and crew on the latest short film “May It All Ends Well – ربنا يتمم بخير.”\n\nDirector: @mohsen_hadid \nWriter: @peter.elmasry.33 \nDOP: @lotfy_666 \nProducer: @re74605 \nCo-Production: @hassala_films \n\nDirecting Team: @ahmed_zafan \nFocus Puller: abo_isma3il\nCast: @ali.tifa @joliesalimofficial \n\nColoring: Attia Amen \n@marvellous__studios by @waelfarageldib \n\nSound Engineer: @moustafashaabanabdelhamed \n\nWSKRS Team: \nEditor: @adham.yihia \nPost-Producer: @sara3abdalla\nAssistant Editor: @lil0.mp4",
+      "image": "/assets/wskrs/archive/post-12.webp"
+    },
+    {
+      "url": "https://www.instagram.com/p/DQ90OP4iEOQ/",
+      "caption": "Cairo Standstill by Amr Abed\nWe’re proud of our lead editor Sara Abdallah, whose work Cairo Standstill will screen at @cairofilms \nDirected by: @amrabedd \nProduced by: @aymmad11 \nPart of the Egyptian Panorama, the film captures a rare moment when Cairo comes to a complete halt. #CIFF46",
+      "image": "/assets/wskrs/archive/post-13.webp"
+    },
+    {
+      "url": "https://www.instagram.com/p/DQ7BYWAiBCh/",
+      "caption": "Blackout by Ahmed Moustafa El Zoghby\nProud moment for our lead editor Sara Abdallah! \nDirected by: @zoghbyyy \nProduced by: @hindmetwalli \nThe film Blackout will be screened at @cairofilms as part of\nthe Egyptian Panorama a story where a city-wide\nblackout reveals what the dark hides.\n#CIFF46",
+      "image": "/assets/wskrs/archive/post-14.webp"
+    },
+    {
+      "url": "https://www.instagram.com/p/DQ4wwidgLG2/",
+      "caption": "One More Show by Mai Saad & Ahmed el danaf \nWe’re proud that WSKRS handled the editing work for One More Show through our lead editor, Sara Abdallah.\nDirected by: @_maisaad_ @ahmed_al_danaf \nProduced by: @redstaregypt @safei_redstar @bahobakhsh \nA heartfelt documentary about “Free Gaza Circus Center” a Gazan circus troupe.\nScreening at @cairofilms \n#CIFF46",
+      "image": "/assets/wskrs/archive/post-15.webp"
+    },
+    {
+      "url": "https://www.instagram.com/p/DQmaggpiKdt/",
+      "caption": "Big applause to our very own Sara Abdallah editor of دخل الربيع يضحك \nNow showing @zawyacinema , the film tells four stories set in spring  where behind every smile lies a hidden truth.",
+      "image": "/assets/wskrs/archive/post-16.webp"
+    },
+    {
+      "url": "https://www.instagram.com/p/DQZ4EtKiFHD/",
+      "caption": "WSKERS went to El Gouna 🌞\nA little sun, a lot of cinema, and endless inspiration for what’s next.\nSpecial thanks to Gemini Africa and the British Council for the incredible opportunity! ✨",
+      "image": "/assets/wskrs/archive/post-17.webp"
+    },
+    {
+      "url": "https://www.instagram.com/p/DP_ML5qiCBA/",
+      "caption": "Meet the minds behind Wskrs, Sara Abdallah, Adham Yehia and Ayman Shabrawy, each bringing a unique craft, perspective, and passion to the heart of what we do.",
+      "image": "/assets/wskrs/archive/post-18.webp"
+    },
+    {
+      "url": "https://www.instagram.com/p/DP6r7bGCOuc/",
+      "caption": "Come find us at Salon de Marché\nduring El Gouna Film Festival, taking\nplace from October 17th to 23rd.",
+      "image": "/assets/wskrs/archive/post-19.webp"
+    }
+  ],
+  "services": {
+    "editorial": {
+      "icon": "/assets/wskrs/archive/editorial.webp",
+      "items": [
+        [
+          "Film Editing (Short & Feature Films)",
+          "Narrative shaping, pacing control, and cinematic structure for long and short-form storytelling."
+        ],
+        [
+          "Documentary & Fiction Editing",
+          "Performance-driven sequencing and story architecture for scripted and non-scripted productions."
+        ],
+        [
+          "Commercials & Social Media Content",
+          "High-impact cuts built for campaign rollout, platform-specific attention, and fast delivery cycles."
+        ],
+        [
+          "Full Post-Production Workflow",
+          "End-to-end workflow from ingest and offline through online finishing and release-ready outputs."
+        ]
+      ]
+    },
+    "vfx": {
+      "icon": "/assets/wskrs/archive/vfx.webp",
+      "items": [
+        [
+          "CGI (Computer-Generated Imagery)",
+          "Photoreal and stylized computer-generated assets integrated seamlessly into live-action plates."
+        ],
+        [
+          "Compositing",
+          "Layer-accurate compositing for depth consistency, realism, and visually coherent final shots."
+        ],
+        [
+          "Motion Graphics",
+          "Cinematic title and motion systems supporting narrative, brand, and visual continuity."
+        ],
+        [
+          "Object Removal & Clean-Up",
+          "Frame-level cleanup, continuity fixes, and environment restoration with invisible results."
+        ]
+      ]
+    },
+    "mastering": {
+      "icon": "/assets/wskrs/archive/mastering.webp",
+      "items": [
+        [
+          "Final Picture Mastering",
+          "Picture lock conformance, final finishing checks, and release-grade master generation."
+        ],
+        [
+          "Format & Delivery",
+          "Targeted output packaging for OTT, broadcast, cinema, archive, and client handoff."
+        ],
+        [
+          "Quality Control (QC)",
+          "Technical and creative QC to ensure playback reliability, legal compliance, and consistency."
+        ]
+      ]
+    },
+    "delivery": {
+      "icon": "/assets/wskrs/archive/delivery.webp",
+      "items": [
+        [
+          "DCP Creation",
+          "Digital Cinema Package authoring aligned with theatrical projection standards and workflows."
+        ],
+        [
+          "Encoding & Formatting",
+          "Reliable encoding and package formatting optimized for secure and stable playback."
+        ],
+        [
+          "Subtitles & Localization",
+          "Localized subtitle integration supporting international screenings and multilingual distribution."
+        ],
+        [
+          "Testing & Validation",
+          "Technical validation and projection tests to confirm integrity before final cinema delivery."
+        ]
+      ]
+    }
+  },
+  "overview": "A precision-built finishing pipeline for cinema, streaming, and branded work. Editorial clarity, advanced VFX, final mastering, and DCP delivery under one roof."
+}

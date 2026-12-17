@@ -3,7 +3,7 @@ const fields = {
   Projects: "title slug image format year intro credits contribution selected",
   "Featured films": "slug director",
   Services: "title description image",
-  Team: "title role bio image founder",
+  Team: "title role bio image founder summary portfolio",
   Collaborations: "title role bio credit gallery",
   Awards: "title slug festival status",
   "About studio": "title description",

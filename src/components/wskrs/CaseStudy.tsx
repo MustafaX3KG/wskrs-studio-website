@@ -30,14 +30,14 @@ export function CaseStudy({ project }: { project: Project }) {
             t={`${project.format.toUpperCase()}${project.year === "TBC" ? "" : " · " + project.year}`}
             className="absolute left-3 top-20 text-paper/80 md:left-6"
           />
-          <h1 className="absolute bottom-6 left-3 font-display text-[16vw] leading-[0.75] tracking-[-0.06em] text-paper md:left-6 md:text-[10vw]">
+          <h1 className="absolute bottom-6 left-3 font-display max-w-[95%] text-[12vw] leading-[0.75] tracking-[-0.06em] text-paper md:left-6 md:text-[8vw]">
             {project.title}
           </h1>
         </section>
 
         <section className="mx-auto grid max-w-[1800px] gap-10 px-5 py-24 md:grid-cols-12 md:px-10 md:py-36">
-          <p className="text-[7.5vw] font-medium leading-[1.05] tracking-[-0.03em] md:col-span-8 md:text-[3.6vw]">
-            {project.intro}
+          <p className="whitespace-pre-line text-2xl font-medium leading-[1.05] tracking-[-0.03em] md:col-span-8 md:text-4xl">
+            {project.intro || project.title}
           </p>
           <dl className="space-y-6 text-lg md:col-span-3 md:col-start-10">
             <div>
@@ -50,6 +50,18 @@ export function CaseStudy({ project }: { project: Project }) {
                 {project.format} {project.year !== "TBC" && "· " + project.year}
               </dd>
             </div>
+            <div className="flex flex-wrap gap-5 text-amber">
+              {project.imdb && (
+                <a href={project.imdb} target="_blank" rel="noreferrer">
+                  IMDb ↗
+                </a>
+              )}
+              {project.trailer && (
+                <a href={project.trailer} target="_blank" rel="noreferrer">
+                  Watch video ↗
+                </a>
+              )}
+            </div>
           </dl>
         </section>
 
@@ -58,12 +70,13 @@ export function CaseStudy({ project }: { project: Project }) {
             key={src}
             src={src}
             alt={`${project.title}, frame ${i + 1}`}
-            className="reveal mb-6 w-full"
+            className="reveal mb-6 max-h-[95svh] w-full object-contain"
             loading="lazy"
           />
         ))}
         <section className="mx-auto max-w-[1800px] px-5 py-20 text-sm md:px-10">
-          <p className="text-ink-soft">Credits: {project.credits}</p>
+          <h2 className="font-display text-5xl mb-4">Credits</h2>
+          <p className="whitespace-pre-line text-lg leading-relaxed">{project.credits}</p>
         </section>
 
         <Link
@@ -78,7 +91,7 @@ export function CaseStudy({ project }: { project: Project }) {
           />
           <div className="relative flex h-full flex-col justify-end p-5 md:p-10">
             <span className="text-xl">Next film →</span>
-            <span className="font-display text-[14vw] leading-[0.8] tracking-[-0.05em] group-hover:text-amber md:text-[10vw]">
+            <span className="font-display text-[14vw] leading-[0.8] tracking-[-0.05em] group-hover:text-amber md:text-[8vw]">
               {next.title}
             </span>
           </div>

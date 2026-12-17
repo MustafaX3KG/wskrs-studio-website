@@ -97,7 +97,7 @@ export function publisher({ folder, admin, assets, authorize, gateFile }) {
         if (
           !active ||
           (!["/", "/index.html", "/work", "/contact"].includes(path) &&
-            !/^\/work\/[\w-]+$/.test(path))
+            !/^\/(?:work|team)\/[\w%-]+$/.test(path))
         )
           return send(404, "No release available.", "text/plain");
         return send(

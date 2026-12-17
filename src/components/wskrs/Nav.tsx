@@ -96,6 +96,7 @@ export function Footer() {
       </div>
       <div className="endline">
         <small>{draft?.Contact[0]?.location ?? "Cairo, Egypt"}</small>
+        <a href="https://threekg.com">© WSKRS Studio · By 3KG</a>
         <a href="#main">Back to top ↑</a>
       </div>
       <Link className="closing-logo" to="/" aria-label="WSKRS home">

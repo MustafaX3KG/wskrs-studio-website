@@ -145,6 +145,15 @@ function Contact() {
                 {draft?.Contact[0]?.location ?? "Cairo, Egypt"}
               </p>
             </div>
+            <div className="card-round bg-muted p-8">
+              <h2 className="font-display text-4xl">Careers</h2>
+              <p className="my-4">
+                Tell us which position interests you and attach your CV to your email.
+              </p>
+              <a className="text-amber" href={`mailto:${EMAIL}?subject=Career%20enquiry`}>
+                Email your CV ↗
+              </a>
+            </div>
           </aside>
         </div>
       </main>

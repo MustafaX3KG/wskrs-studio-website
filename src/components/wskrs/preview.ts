@@ -3,7 +3,14 @@ import type { Project } from "./data";
 type Named = { title: string };
 type Draft = {
   Projects: (Project & { selected: string })[];
-  Team: (Named & { role: string; image: string; bio: string; founder: string })[];
+  Team: (Named & {
+    role: string;
+    image: string;
+    bio: string;
+    founder: string;
+    summary?: string;
+    portfolio?: string;
+  })[];
   Collaborations: (Named & { role: string; credit: string; bio: string; gallery: string })[];
   Services: (Named & { image: string; description: string })[];
   Awards: (Named & { slug: string; festival: string; status: string })[];

@@ -3,6 +3,15 @@ import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
 import { Chapter } from "./Chapter";
 import { services, serviceImage } from "./catalog";
 
+const examples = new Map([
+  ["Editorial", "Features · Documentaries · Commercials"],
+  ["Color", "Skin tones · Contrast · Shot continuity"],
+  ["VFX & GFX", "CGI · Object removal · Title sequences"],
+  ["Sound finishing", "Foley · Ambience · Stereo and 5.1 mixes"],
+  ["Mastering", "Streaming · Broadcast · Archive masters"],
+  ["DCP & delivery", "Encoding · Subtitles · Projection tests"],
+]);
+
 const count = services.length;
 const number = (n: number) => String(n).padStart(2, "0");
 const smooth = (x: number) => {
@@ -135,6 +144,9 @@ export function Services() {
                 )}
                 <strong>{name}</strong>
                 <span>{note}</span>
+                {examples.has(name) && (
+                  <span className="service-examples">{examples.get(name)}</span>
+                )}
               </button>
             ))}
           </div>

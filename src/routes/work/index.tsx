@@ -25,13 +25,19 @@ export const Route = createFileRoute("/work/")({
   component: WorkIndex,
 });
 
-type Filter = "All" | "Feature" | "Documentary" | "Short";
-const filters: Filter[] = ["All", "Feature", "Documentary", "Short"];
+type Filter = "All" | "Feature" | "Documentary" | "Short" | "Upcoming";
+const filters: Filter[] = ["All", "Feature", "Documentary", "Short", "Upcoming"];
 const isMatch = (p: Project, f: Filter) => f === "All" || p.format === f;
 
 function WorkIndex() {
   const [f, setF] = useState<Filter>("All");
-  const shown = projects.filter((p) => isMatch(p, f));
+  const [editor, setEditor] = useState("");
+  const editors = [
+    ...new Set(projects.flatMap((p) => p.credits.match(/^Editor · (.+)$/m)?.[1] ?? [])),
+  ];
+  const shown = projects.filter(
+    (p) => isMatch(p, f) && (!editor || p.credits.split("\n").includes("Editor · " + editor)),
+  );
   return (
     <>
       <Nav tone="dark" />
@@ -42,6 +48,17 @@ function WorkIndex() {
             The latest <span className="text-amber">cut</span>
           </h1>
           <div className="flex flex-wrap gap-2 pb-3" role="group" aria-label="Filter by format">
+            <select
+              aria-label="Filter by editor"
+              className="rounded-full bg-screen border px-4 py-2"
+              value={editor}
+              onChange={(e) => setEditor(e.target.value)}
+            >
+              <option value="">All editors</option>
+              {editors.map((name) => (
+                <option key={name}>{name}</option>
+              ))}
+            </select>
             {filters.map((x) => (
               <button
                 key={x}
@@ -55,6 +72,7 @@ function WorkIndex() {
           </div>
         </div>
         <div className="work-grid mt-12 pb-28">
+          {!shown.length && <p>No films match these filters.</p>}
           {shown.map((p) => (
             <WorkCard key={p.slug} slug={p.slug} />
           ))}

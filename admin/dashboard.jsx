@@ -1,3 +1,4 @@
+import archive from "../src/components/wskrs/archive.json";
 import { History } from "lucide-react";
 import { Releases } from "./Releases.jsx";
 import { checkpoint } from "./releases.mjs";
@@ -39,7 +40,13 @@ import {
 } from "lucide-react";
 import { projects, films, PHONE, EMAIL } from "../src/components/wskrs/data";
 import { Website } from "./Website";
-import { team, services, collaborators } from "../src/components/wskrs/catalog";
+import {
+  team,
+  services,
+  collaborators,
+  portfolioFor,
+  profileSlug,
+} from "../src/components/wskrs/catalog";
 
 const work = "Projects",
   featured = "Featured films",
@@ -93,12 +100,14 @@ const initial = {
     description,
     image: "/assets/wskrs/services/" + file + ".png",
   })),
-  Team: team.map(({ name, role, bio, photo, founder }) => ({
+  Team: team.map(({ name, role, bio, photo, founder, summary }) => ({
     title: name,
     role,
     bio,
     image: photo || "",
     founder: founder ? "Yes" : "No",
+    summary,
+    portfolio: "",
   })),
   Collaborations: collaborators.map(({ name, role, bio, credit }, i) => ({
     gallery: ["Color", "Editing", "Sound"][i],
@@ -116,8 +125,7 @@ const initial = {
   "About studio": [
     {
       title: "Everything after “Cut.”",
-      description:
-        "WSKRS is a Cairo post-production studio. We work with filmmakers from the first assembly to the final cinema master.",
+      description: archive.about,
     },
   ],
   Contact: [{ location: "Cairo, Egypt", email: EMAIL, phone: PHONE }],
@@ -279,6 +287,8 @@ function App({ session }) {
     );
     tell("");
     setFile(null);
+    if (section === "Team" && !row.summary)
+      row.summary = team.find((m) => m.name === row.title)?.summary || "";
     setEdit({ section, i, row: { ...row } });
   }
   function update(k, v) {
@@ -300,6 +310,12 @@ function App({ session }) {
     }
     if (section === featured && list.some((f, j) => j !== i && f.slug === row.slug))
       return tell("That film is already featured.");
+    if (
+      section === "Team" &&
+      (!profileSlug(row.title) ||
+        list.some((p, j) => j !== i && profileSlug(p.title) === profileSlug(row.title)))
+    )
+      return tell("Choose a unique team member name.");
     list[i] = row;
     save({ ...data, [section]: list }, edit);
   }
@@ -607,7 +623,36 @@ function App({ session }) {
           <form onSubmit={submit}>
             <fieldset disabled={busy} style={{ border: 0, padding: 0, minWidth: 0 }}>
               {Object.entries(edit.row).map(([k, v]) =>
-                k === "slug" && edit.section === work ? null : (
+                k === "portfolio" ? (
+                  <details key={k} className="portfolio-picker">
+                    <summary>
+                      Portfolio projects ({portfolioFor(edit.row.title, v, data.Projects).length})
+                    </summary>
+                    <button type="button" onClick={() => update(k, "")}>
+                      Use film credits automatically
+                    </button>
+                    {data.Projects.map((project) => {
+                      const selected = portfolioFor(edit.row.title, v, data.Projects).map(
+                        (f) => f.slug,
+                      );
+                      return (
+                        <label key={project.slug}>
+                          <input
+                            type="checkbox"
+                            checked={selected.includes(project.slug)}
+                            onChange={(e) => {
+                              const next = e.target.checked
+                                ? [...selected, project.slug]
+                                : selected.filter((slug) => slug !== project.slug);
+                              update(k, next.join(",") || "-");
+                            }}
+                          />
+                          {project.title}
+                        </label>
+                      );
+                    })}
+                  </details>
+                ) : k === "slug" && edit.section === work ? null : (
                   <label key={k}>
                     {k === "selected"
                       ? "Selected work position (blank to hide)"
@@ -663,6 +708,7 @@ function App({ session }) {
                     ) : (
                       <input
                         required={k === "title"}
+                        maxLength={k === "summary" ? 95 : undefined}
                         min={k === "selected" ? 1 : undefined}
                         type={
                           k === "selected"

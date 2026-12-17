@@ -1,17 +1,11 @@
 // Generates public/sitemap.xml from the project list. Runs before each build.
-import { writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
-// Keep in sync with src/components/wskrs/data.ts (importing TS from node is not set up).
 const SITE = "https://wskrs.studio";
-const slugs = [
-  "madonna",
-  "the-matchmaker",
-  "lift-like-a-girl",
-  "east-of-noon",
-  "19b",
-  "jai-le-cafard",
-];
+const slugs = JSON.parse(
+  readFileSync(new URL("../src/components/wskrs/archive.json", import.meta.url), "utf8"),
+).films.map((f) => f.slug);
 
 const urls = [
   { loc: "/", priority: "1.0" },
