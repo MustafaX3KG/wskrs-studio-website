@@ -1,0 +1,11 @@
+import { readFileSync, mkdirSync, writeFileSync, copyFileSync } from 'node:fs';
+import { fields, extraFields } from '../releases.mjs';
+const config = JSON.parse(readFileSync("admin/dist/edge-config.json"));
+if (!config.url || !config.key?.startsWith("sb_publishable_")) throw Error("Build the cloud dashboard first");
+const target = "admin/dist/cpanel";
+const site = target + "/public_html/preview.wskrs.studio";
+mkdirSync(site, {recursive:true});
+mkdirSync(target + "/wskrs-releases", {recursive:true});
+writeFileSync(target + "/wskrs-releases/config.json", JSON.stringify({...config,fields,optional:Object.keys(extraFields)}));
+copyFileSync("admin/cpanel/studio.php", site + "/studio.php");
+copyFileSync("admin/cpanel/htaccess", site + "/.htaccess");

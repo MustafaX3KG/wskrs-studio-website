@@ -48,3 +48,11 @@ node admin/cloudflare/local.mjs
 The local Worker listens on http://127.0.0.1:4180/ and serves the dashboard at /admin/. It starts with the original portfolio until a local release exists. Cloud sign-in and draft writes still use the real Lovable project. The demo.html file is isolated for practice. Local releases and their media persist in admin/releases.local/edge, separately from the Node publisher on port 4179. The Worker stores release content, so reinstating it applies the current site renderer. Production deployment is not part of this rehearsal.
 
 The Worker entry is admin/cloudflare/worker.mjs. The LEDGER binding targets the SQLite Durable Object StudioLedger. ASSETS must expose only admin/dist/edge. STUDIO_URL and STUDIO_KEY use the same Lovable browser URL and publishable key as the admin build. Never expose the parent dist directory, draft history or server credentials. Verify account entitlements and runtime limits before deploying. Each publication snapshots referenced uploads again. Historical releases remain stored, so monitor usage and define retention before a production launch.
+
+## cPanel staging deployment
+
+The dashboard at https://preview.wskrs.studio/admin/ uses the existing Lovable editor login. Versions publishes only to the preview host. Saving a draft updates the shared cloud draft. The original static index.html remains the fallback for revision 11.
+
+Run `node admin/build.mjs` and then `node admin/cpanel/build.mjs` from the repository root. Upload the studio-static folder under admin/dist/edge to the preview document root. Deploy the contents of admin/dist/cpanel relative to the cPanel account home, including the hidden .htaccess. The preview document root must contain the matching assets/wskrs tree and original revision 11 index.html. This layout assumes PHP 8 with cURL and fileinfo, Apache rewrite support and a PHP process running as the account owner.
+
+Keep wskrs-releases outside public_html. Back up this folder along with the static site. Preserve current.json, the release directories and the initial site across updates. Replace only config.json and the application files. The config uses the public browser key. Never put cPanel credentials or service keys there. Invalidate cached studio-static assets after replacing them.

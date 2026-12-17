@@ -9,7 +9,7 @@ export const extraFields = {
   "Studio news": "title caption url image",
   "Sound credits": "title year",
 };
-const fields = {
+export const fields = {
   ...extraFields,
   Projects: "title slug image format year intro credits contribution selected imdb trailer framing",
   "Featured films": "slug director",
