@@ -4,7 +4,6 @@ ini_set('display_errors', '0');
 umask(0077);
 header('Cache-Control: private, no-store');
 header('X-Robots-Tag: noindex');
-header('X-Content-Type-Options: nosniff');
 header('X-Frame-Options: DENY');
 header('Content-Type: application/json');
 set_exception_handler(function ($error) {
@@ -86,11 +85,15 @@ function projectContent(array $draft, string $dir): array {
 $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 $method = $_SERVER['REQUEST_METHOD'];
 if ($_SERVER['HTTP_HOST'] !== 'preview.wskrs.studio' || $path === '/studio.php') fail(404);
+$nonce = base64_encode(random_bytes(24));
+$root = dirname(__DIR__,2).'/wskrs-releases';
+$admin = $path === '/admin/' || $path === '/admin';
+$connect = $admin ? loadJson($root.'/config.json')['url'] : '';
+header("Content-Security-Policy: default-src 'none'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'nonce-$nonce'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' data: blob: $connect; frame-src 'self'; worker-src 'self' blob:; upgrade-insecure-requests");
 if ($path === '/admin/' || $path === '/admin') {
     header('Content-Type: text/html; charset=utf-8');
-    exit('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WSKRS Studio dashboard</title><link rel="stylesheet" href="/studio-static/dashboard.css"><div id="root"></div><script type="module" src="/studio-static/dashboard.js"></script>');
+    exit('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WSKRS Studio dashboard</title><link rel="stylesheet" href="/studio-static/dashboard.css"><div id="root"></div><script nonce="'.$nonce.'" type="module" src="/studio-static/dashboard.js?v='.filemtime(__DIR__.'/studio-static/dashboard.js').'"></script>');
 }
-$root = dirname(__DIR__,2).'/wskrs-releases';
 $current = $root.'/current.json';
 function active() {
     global $current;
@@ -106,18 +109,45 @@ if ($path !== '/api/status' && $path !== '/api/publish') {
         exit;
     }
     header('Content-Type: text/html; charset=utf-8');
-    if ($id === 'initial') { readfile(__DIR__.'/index.html'); exit; }
+    if ($id === 'initial') {
+        exit(str_replace('<script>window.isRelease=', '<script nonce="'.$nonce.'">window.isRelease=', file_get_contents(__DIR__.'/index.html')));
+    }
     $data = file_get_contents($root.'/'.$id.'/content.json');
     if (!$data) fail(500);
-    echo '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content=""><title>WSKRS Studio</title><link rel="stylesheet" href="/studio-static/site.css"><div id="site"></div><script>window.isRelease=true;window.art={};window.studioDraft=', $data, '</script><script type="module" src="/studio-static/site.js"></script>';
+    echo '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content=""><title>WSKRS Studio</title><link rel="stylesheet" href="/studio-static/site.css"><div id="site"></div><script nonce="',$nonce,'">window.isRelease=true;window.art={};window.studioDraft=', $data, '</script><script type="module" src="/studio-static/site.js"></script>';
     exit;
 }
 if ($method !== ($path === '/api/status' ? 'GET' : 'POST')) fail(405);
+// Bound upstream auth requests and publication work across PHP workers.
+function throttle(string $scope, int $limit) {
+    global $root;
+    $file = fopen($root.'/limits.json','c+');
+    if (!$file || !flock($file,LOCK_EX)) fail(503);
+    $now = time();
+    $counts = json_decode(stream_get_contents($file),true) ?: [];
+    $counts = array_filter($counts,fn($item)=>$item[0]>$now);
+    $key = hash('sha256',$scope);
+    if (!isset($counts[$key]) && count($counts)>=4096) fail(429);
+    $counts[$key] ??= [$now+60,0];
+    if (++$counts[$key][1] > $limit) {
+        header('Retry-After: '.($counts[$key][0]-$now));
+        fail(429);
+    }
+    $json = json_encode($counts,JSON_THROW_ON_ERROR);
+    if (!rewind($file) || !ftruncate($file,0) || fwrite($file,$json)!==strlen($json)) fail(503);
+    fclose($file);
+}
+$ip = $_SERVER['REMOTE_ADDR'] ?? 'local';
+throttle($path.':'.$ip, $method === 'POST' ? 12 : 60);
 $auth = $_SERVER['HTTP_AUTHORIZATION'] ?? $_SERVER['REDIRECT_HTTP_AUTHORIZATION'] ?? '';
 if (!preg_match('/^Bearer [A-Za-z0-9._-]+$/D',$auth)) fail(403);
 $config = loadJson($root.'/config.json');
 if (trim(cloud('/rest/v1/rpc/is_studio_editor',true)) !== 'true') fail(403);
+// The RPC authenticates this exact bearer token before we check its assurance level.
+$claims = json_decode(base64_decode(strtr(explode('.', $auth)[1] ?? '', '-_', '+/')), true);
+if (($claims['aal'] ?? '') !== 'aal2') fail(403);
 if ($path === '/api/status') exit(json_encode(active()));
+throttle('studio-publish', 6);
 $lock = fopen($root.'/publish.lock','c');
 if (!$lock || !flock($lock,LOCK_EX|LOCK_NB)) fail(409);
 $old = active();

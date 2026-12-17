@@ -56,3 +56,13 @@ The dashboard at https://preview.wskrs.studio/admin/ uses the existing Lovable e
 Run `node admin/build.mjs` and then `node admin/cpanel/build.mjs` from the repository root. Upload the studio-static folder under admin/dist/edge to the preview document root. Deploy the contents of admin/dist/cpanel relative to the cPanel account home, including the hidden .htaccess. The preview document root must contain the matching assets/wskrs tree and original revision 11 index.html. This layout assumes PHP 8 with cURL and fileinfo, Apache rewrite support and a PHP process running as the account owner.
 
 Keep wskrs-releases outside public_html. Back up this folder along with the static site. Preserve current.json, the release directories and the initial site across updates. Replace only config.json and the application files. The config uses the public browser key. Never put cPanel credentials or service keys there. Invalidate cached studio-static assets after replacing them.
+
+### Security requirements for the preview
+
+The managed Lovable database must require both editor membership and an aal2 session in public.is_studio_editor(). This check protects drafts, media and publication. The deployment uses authenticator codes, so enable TOTP enrollment and verification on the identity provider. Verify provider throttling on sign-in and recovery separately. Those endpoints receive requests directly from the browser.
+
+On first sign-in, enroll privately with an authenticator app. Keep a protected backup of the authenticator account. Losing the only verified factor requires identity verification and administrator assistance. Password reset alone does not restore editor access.
+
+The PHP publisher limits each remote address to 12 publication requests and 60 status requests per minute. It also allows six authenticated publish attempts per minute across the studio. Configure the server to restore client addresses from trusted proxies only. Keep the private releases directory writable by the account owner. Deploy the dashboard script before updating studio.php. The script URL uses its modification time for cache invalidation.
+
+Run `node --test admin/cpanel/security.check.mjs` with PHP 8 installed to check nonce rotation, access controls and rate limiting in a temporary directory.

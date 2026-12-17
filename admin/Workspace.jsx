@@ -4,6 +4,7 @@ const linkType = new URLSearchParams(window.location.hash.slice(1)).get("type");
 const passwordLink = ["invite", "recovery"].includes(linkType) || /[#&]error=/.test(location.hash);
 const client = clientFor(window.studioConfig, passwordLink);
 export function Workspace({ children, initial }) {
+  const [factor, setFactor] = useState(null);
   const [session, setSession] = useState(null),
     [error, fail] = useState(""),
     [pending, wait] = useState(false),
@@ -35,7 +36,10 @@ export function Workspace({ children, initial }) {
       });
     }
     const { data } = client.auth.onAuthStateChange((event) => {
-      if (event === "SIGNED_OUT") setSession(null);
+      if (event === "SIGNED_OUT") {
+        setFactor(null);
+        setSession(null);
+      }
     });
     return () => {
       mounted = false;
@@ -61,27 +65,76 @@ export function Workspace({ children, initial }) {
       wait(false);
     }
   }
+  async function requireCode(recovery = false) {
+    const mfa = client.auth.mfa;
+    const { data, error } = await mfa.listFactors();
+    if (error) throw Error("Could not check two-step verification. Please retry.");
+    let entry = data.totp.find((item) => item.status === "verified");
+    if (!entry && recovery) return false;
+    if (!entry) {
+      for (const item of data.all.filter(
+        (f) => f.factor_type === "totp" && f.status === "unverified",
+      )) {
+        await mfa.unenroll({ factorId: item.id });
+      }
+      const result = await mfa.enroll({ factorType: "totp", issuer: "WSKRS Studio" });
+      if (result.error)
+        throw Error("Authenticator setup unavailable. Contact the studio administrator.");
+      entry = result.data;
+    }
+    // Never let an enrollment secret become a relative URL or reach access logs.
+    let qr = entry.totp?.qr_code;
+    if (qr) {
+      if (qr.startsWith("data:image/svg+xml;utf-8,")) qr = qr.slice(qr.indexOf(",") + 1);
+      if (qr.trimStart().startsWith("<"))
+        qr = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(qr);
+      if (!qr.startsWith("data:image/")) throw Error("Invalid authenticator setup image.");
+    }
+    setFactor({ id: entry.id, qr, recovery });
+    return true;
+  }
+  async function verify(event) {
+    event.preventDefault();
+    wait(true);
+    fail("");
+    try {
+      const code = new FormData(event.currentTarget).get("code");
+      const result = await client.auth.mfa.challengeAndVerify({ factorId: factor.id, code });
+      if (result.error) throw Error("Verification failed. Try a fresh code or sign in again.");
+      if (factor.recovery) {
+        await updatePassword(factor.password);
+      } else {
+        const { data, error } = await client.auth.getUser();
+        if (error) throw Error("Please sign in again.");
+        const snapshot = await loadOrImport(client, initial);
+        setSession({ client, user: data.user, ...snapshot, logout: cancel });
+      }
+      setFactor(null);
+    } catch (e) {
+      fail(e.message);
+    } finally {
+      wait(false);
+    }
+  }
+  async function cancel() {
+    setSession(null);
+    setFactor(null);
+    setMode("form");
+    fail("");
+    await client.auth.signOut({ scope: "local" });
+  }
   async function signIn(event) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
     wait(true);
     fail("");
     try {
-      const { data, error } = await client.auth.signInWithPassword({
+      const { error } = await client.auth.signInWithPassword({
         email: form.get("email").trim(),
         password: form.get("password"),
       });
       if (error) throw Error("Sign-in failed. Check your email and password.");
-      const snapshot = await loadOrImport(client, initial);
-      setSession({
-        client,
-        user: data.user,
-        ...snapshot,
-        logout: () => {
-          setSession(null);
-          client.auth.signOut({ scope: "local" });
-        },
-      });
+      await requireCode();
     } catch (e) {
       fail(e.message);
       await client.auth.signOut({ scope: "local" });
@@ -120,18 +173,23 @@ export function Workspace({ children, initial }) {
     wait(true);
     fail("");
     try {
-      const { error } = await client.auth.updateUser({
-        password: form.get("password"),
-      });
-      if (error) throw Error("Could not set the password. Ask for a fresh reset link.");
-      setMode("form");
-      setNote("Password updated. Sign in with your email and new password.");
-      await client.auth.signOut({ scope: "local" });
+      if (await requireCode(true)) {
+        setFactor((value) => ({ ...value, password: form.get("password") }));
+        return;
+      }
+      await updatePassword(form.get("password"));
     } catch (e) {
       fail(e.message);
     } finally {
       wait(false);
     }
+  }
+  async function updatePassword(password) {
+    const { error } = await client.auth.updateUser({ password });
+    if (error) throw Error("Could not set the password. Ask for a fresh reset link.");
+    setMode("form");
+    setNote("Password updated. Sign in with your email and new password.");
+    await client.auth.signOut({ scope: "local" });
   }
   if (gate === "locked")
     return (
@@ -163,7 +221,42 @@ export function Workspace({ children, initial }) {
     );
   return (
     <div className="gate">
-      {mode === "recovery" ? (
+      {factor ? (
+        <form className="box" onSubmit={verify}>
+          <h1>Two-step verification</h1>
+          {factor.qr && (
+            <>
+              <p>
+                Scan this private QR code with your authenticator app. Keep access to the app for
+                future sign-ins.
+              </p>
+              <img
+                width="200"
+                style={{ background: "white", padding: 8 }}
+                src={factor.qr}
+                alt="Authenticator setup code"
+              />
+            </>
+          )}
+          <fieldset disabled={pending}>
+            <label>
+              Six-digit authenticator code
+              <input
+                name="code"
+                inputMode="numeric"
+                pattern="[0-9]{6}"
+                required
+                autoComplete="one-time-code"
+              />
+            </label>
+            <button className="gold">Verify</button>
+            <button type="button" onClick={cancel}>
+              Back to sign in
+            </button>
+          </fieldset>
+          {error && <p role="alert">{error}</p>}
+        </form>
+      ) : mode === "recovery" ? (
         <form className="box" onSubmit={setNewPassword}>
           <img width="136" src={window.art["/assets/wskrs/logo-colored.webp"]} alt="WSKRS" />
           <h1>Set a new password</h1>
@@ -171,11 +264,23 @@ export function Workspace({ children, initial }) {
           <fieldset disabled={pending}>
             <label>
               New password
-              <input type="password" name="password" required minLength={8} autoComplete="new-password" />
+              <input
+                type="password"
+                name="password"
+                required
+                minLength={8}
+                autoComplete="new-password"
+              />
             </label>
             <label>
               Repeat it
-              <input type="password" name="confirm" required minLength={8} autoComplete="new-password" />
+              <input
+                type="password"
+                name="confirm"
+                required
+                minLength={8}
+                autoComplete="new-password"
+              />
             </label>
             <button className="gold">{pending ? "Saving…" : "Save password"}</button>
           </fieldset>
