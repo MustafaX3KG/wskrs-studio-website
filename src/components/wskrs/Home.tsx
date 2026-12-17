@@ -1,5 +1,5 @@
 import { draft } from "./preview";
-import { services, serviceImage } from "./catalog";
+import { Services } from "./Services";
 import { Team } from "./Team";
 import { Collaborations } from "./Collaborations";
 import { WorkCard } from "./WorkCard";
@@ -90,60 +90,6 @@ function Work() {
   );
 }
 
-function Services() {
-  const [active, setActive] = useState(Math.min(1, services.length - 1));
-  const [paused, setPaused] = useState(true);
-  useEffect(() => {
-    const q = matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => setPaused(q.matches);
-    update();
-    q.addEventListener("change", update);
-    return () => q.removeEventListener("change", update);
-  }, []);
-  const [name, file, note] = services[active]!;
-  const loop = !file.startsWith("data:") && !!file;
-  return (
-    <section id="services" className="sheet">
-      <Chapter label="Services" number={4} />
-      <div className="service-layout">
-        <div>
-          <h2>
-            What we <em>do</em>
-          </h2>
-          <div className="service-list">
-            {services.map(([title], i) => (
-              <button
-                key={title}
-                type="button"
-                aria-pressed={i === active}
-                onMouseEnter={() => setActive(i)}
-                onFocus={() => setActive(i)}
-                onClick={() => setActive(i)}
-              >
-                {title}
-                <small>0{i + 1}</small>
-              </button>
-            ))}
-          </div>
-        </div>
-        <figure>
-          {file && (
-            <img src={serviceImage(file, paused)} alt="" width="640" height="440" loading="lazy" />
-          )}
-          <figcaption>
-            <small>{name}</small>
-            {loop && (
-              <button onClick={() => setPaused(!paused)}>
-                {paused ? "Play" : "Pause"} loop&emsp;/&emsp;02.34 s
-              </button>
-            )}
-          </figcaption>
-          <p>{note}</p>
-        </figure>
-      </div>
-    </section>
-  );
-}
 function Festivals() {
   return (
     <section id="festivals" className="sheet">

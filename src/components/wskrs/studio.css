@@ -12,8 +12,7 @@ html.lenis {
 }
 .sheet h2,
 .slate-heading,
-.award h3,
-.service-list button {
+.award h3 {
   font: 600 clamp(48px, 5.84vw, 116px)/0.93 var(--font-display);
   text-transform: uppercase;
   letter-spacing: -0.012em;
@@ -31,8 +30,6 @@ html.lenis {
 .closing-main,
 .endline,
 .work-card h3,
-.service-list button,
-.service-layout figcaption,
 .paging {
   display: flex;
   align-items: center;
@@ -43,7 +40,6 @@ html.lenis {
 .ticket,
 .sheet small,
 .work-card small,
-.service-layout figcaption button,
 .endline {
   font: 600 clamp(12px, 0.91vw, 16px)/1.32 var(--font-mono);
   letter-spacing: 0.065em;
@@ -60,8 +56,7 @@ html.lenis {
 }
 .chapter-id,
 .ticket,
-.award small,
-.service-layout figcaption small {
+.award small {
   color: var(--amber);
 }
 .ticket,
@@ -156,8 +151,7 @@ html.lenis {
 }
 .work-card > div,
 .portrait,
-.award img,
-.service-layout figure img {
+.award img {
   overflow: hidden;
   border-radius: clamp(14px, 1.65vw, 36px);
 }
@@ -187,45 +181,6 @@ html.lenis {
 }
 .work-card:hover h3 {
   color: var(--amber);
-}
-.service-layout {
-  display: grid;
-  grid-template-columns: 40% 56%;
-  justify-content: space-between;
-}
-.service-list {
-  margin-top: clamp(26px, 3.5vw, 72px);
-}
-.service-list button {
-  width: 100%;
-  border-top: 1px solid #fff5;
-  padding: clamp(14px, 1.38vw, 30px) 0;
-  font-size: clamp(28px, 2.74vw, 60px);
-  line-height: 1.04;
-  color: #aaa;
-  text-align: left;
-  cursor: pointer;
-}
-.service-list button[aria-pressed="true"] {
-  color: var(--amber);
-}
-.service-list button[aria-pressed="true"] small:before {
-  content: "━━━━　↗　";
-  color: var(--red);
-}
-.service-layout figure img {
-  width: 100%;
-  border: 1px solid #555;
-}
-.service-layout figcaption {
-  margin: 22px 0;
-}
-.service-layout figcaption button {
-  padding: 10px 0;
-  cursor: pointer;
-}
-.service-layout figure p {
-  min-height: 2.4em;
 }
 .people {
   background: #eaeae7;
@@ -338,9 +293,6 @@ html.lenis {
   .chapter > span:nth-child(2) {
     display: none;
   }
-  .service-list button[aria-pressed="true"] small:before {
-    content: "↗ ";
-  }
   .intro-row small {
     display: none;
   }
@@ -356,9 +308,6 @@ html.lenis {
   .sheet .statement {
     font-size: 11.5vw;
   }
-  .service-layout {
-    grid-template-columns: 42% 54%;
-  }
 }
 @media (max-width: 680px) {
   .chapter {
@@ -371,8 +320,7 @@ html.lenis {
   .sheet small,
   .work-card small,
   .ticket,
-  .endline,
-  .service-layout figcaption button {
+  .endline {
     font-size: 10px;
     letter-spacing: 0.035em;
   }
@@ -412,27 +360,6 @@ html.lenis {
   .work-card h3,
   .team-rail .member-name {
     margin-top: 12px;
-  }
-  .service-layout {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-  }
-  .service-list {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    column-gap: 14px;
-  }
-  .service-list button {
-    font-size: clamp(19px, 5vw, 28px);
-    gap: 0;
-    padding: 14px 0;
-  }
-  .service-list button[aria-pressed="true"] small:before {
-    content: "";
-  }
-  .service-layout figcaption {
-    margin: 6px 0;
   }
 
   .team-rail .member-name {
@@ -478,9 +405,6 @@ html.lenis {
   .sheet-title {
     flex-wrap: wrap;
   }
-  .service-list button small {
-    display: none;
-  }
   .chapter-id:before {
     display: none;
   }
@@ -493,8 +417,175 @@ html.lenis {
   }
 }
 
-@media (max-width: 680px) {
-  .service-list button {
-    min-height: 48px;
+﻿.service-scene {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: clip;
+  margin-inline: calc(-1 * var(--gutter));
+  background: radial-gradient(ellipse at 50% 55%, #40221966, transparent 66%);
+}
+.service-intro {
+  position: absolute;
+  top: 50%;
+  left: var(--gutter);
+  width: 42%;
+
+  transform: translateY(-50%) translateX(calc(var(--deal, 0) * -30%));
+  opacity: calc(1 - var(--deal, 0) * 2);
+}
+.service-intro h2 {
+  font-size: clamp(64px, 9vw, 160px);
+}
+.service-scene h2 em {
+  display: block;
+}
+.service-deck {
+  position: absolute;
+  inset: 0 0 6%;
+}
+.service-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: stretch;
+  width: min(76vw, 51svh, 560px);
+  aspect-ratio: 0.74;
+  border: 1px solid #71655c;
+  border-radius: 5% / 3.7%;
+  background: #161515;
+  box-shadow: 0 18px 44px #0009;
+  padding: min(4.8vw, 3.4svh, 36px);
+  text-align: left;
+  cursor: pointer;
+}
+.service-card[aria-pressed="true"] {
+  border-color: var(--amber);
+}
+.service-card small {
+  display: flex;
+  justify-content: space-between;
+  color: var(--amber);
+}
+.service-card small span + span {
+  color: #eee;
+}
+.service-card img {
+  width: 100%;
+  aspect-ratio: 640/440;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.service-card strong {
+  font: 600 min(10vw, 6.3svh, 70px)/0.97 var(--font-display);
+  text-transform: uppercase;
+  color: var(--amber);
+  text-wrap: balance;
+}
+.service-card > span {
+  font-size: clamp(14px, min(3.7vw, 2.1svh), 22px);
+  line-height: 1.3;
+  min-height: 2.6em;
+  color: #ddd;
+}
+.deck-controls {
+  position: absolute;
+  bottom: 4svh;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  white-space: nowrap;
+}
+.deck-controls button {
+  border: 1px solid #ffffff59;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.deck-controls svg {
+  width: 18px;
+}
+.deck-controls button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.deck-controls button:hover:not(:disabled) {
+  background: var(--amber);
+  color: #111;
+}
+@media (max-width: 699px) {
+  .service-intro {
+    top: 10%;
+    left: 0;
+    text-align: center;
+    width: 100%;
+  }
+  .service-intro h2 {
+    font-size: 12vw;
+  }
+  .service-scene h2 em {
+    display: inline;
+  }
+}
+@media (max-height: 530px) {
+  .service-card {
+    width: min(66vw, 53svh);
+    padding: 2.2svh;
+  }
+  .service-card img {
+    height: 28svh;
+    object-fit: contain;
+  }
+  .service-card small,
+  .service-card > span {
+    font-size: clamp(10px, 3svh, 14px);
+  }
+  .deck-controls {
+    bottom: 1svh;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .service-stage {
+    height: auto !important;
+  }
+  .service-scene {
+    position: relative;
+    height: auto;
+    padding-bottom: 28px;
+  }
+  .service-intro {
+    position: static;
+    transform: none;
+    text-align: center;
+    width: auto;
+  }
+  .service-intro h2 {
+    font-size: 48px;
+  }
+  .service-scene h2 em {
+    display: inline;
+  }
+  .service-deck,
+  .deck-controls {
+    position: static;
+    transform: none;
+    justify-content: center;
+  }
+  .service-card {
+    position: static;
+    transform: none;
+    margin: 24px auto;
+  }
+  .service-card[aria-pressed="false"] {
+    display: none;
   }
 }
